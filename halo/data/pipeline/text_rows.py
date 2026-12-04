@@ -220,8 +220,10 @@ def build_text_batch_processor(
         encode = functools.partial(
             _encode_batch if issubclass(type(tokenizer), PreTrainedTokenizerBase) else _encode_each, tokenizer
         )
+    if encode_int32 is not None and add_eos and not 0 <= eos_id < 2**31:
+        encode_int32 = None  # an EOS id past int32 takes the list path, which widens the column
     rejected_int32 = np.asarray(rejected_ids, dtype=np.int32).tobytes()
-    eos_int32 = np.asarray([eos_id], dtype=np.int32).tobytes() if add_eos else b""
+    eos_int32 = np.asarray([eos_id], dtype=np.int32).tobytes() if add_eos and encode_int32 is not None else b""
 
     def int32_ids(texts: list, kept: list[int]) -> pa.ListArray:
         """The ids column from the encoder's int32 bytes: one join, no Python int per token."""
