@@ -216,9 +216,14 @@ def build_text_batch_processor(
             if cap is not None and len(ids) > cap:
                 ids = ids[:cap]
             rows[index] = list(ids) + [eos_id] if add_eos else list(ids)
-        input_ids = pa.array(rows, type=pa.list_(pa.int64()))
+        # The widths datasets gives these two columns when a row map returns Python lists: int32 ids (int64 past it)
+        # and an int8 mask.
+        try:
+            input_ids = pa.array(rows, type=pa.list_(pa.int32()))
+        except (pa.ArrowInvalid, OverflowError):
+            input_ids = pa.array(rows, type=pa.list_(pa.int64()))
         offsets = input_ids.offsets
-        mask = np.ones(len(input_ids.values), dtype=np.int64)
+        mask = np.ones(len(input_ids.values), dtype=np.int8)
         if len(kept) < len(texts):
             starts = offsets.to_numpy()
             for index in set(range(len(texts))) - set(kept):

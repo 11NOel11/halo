@@ -108,6 +108,18 @@ def test_valid_token_rows_matches_is_valid_example():
     assert valid_token_rows(no_mask) == [is_valid_example({"input_ids": row["input_ids"]}) for row in rows]
 
 
+def test_batch_processor_widens_ids_past_int32():
+    class _BigIds:
+        eos_token_id = 2**40
+
+        def __call__(self, text, add_special_tokens=True, truncation=False, **kwargs):
+            return {"input_ids": [2**33 for _ in text.split()]}
+
+    table = build_text_batch_processor(_BigIds(), max_length=8)(pa.table({"text": ["two words"]}))
+    assert table.column("input_ids").type == pa.list_(pa.int64())
+    assert table.to_pylist() == [{"input_ids": [2**33, 2**33, 2**40], "attention_mask": [1, 1, 1]}]
+
+
 def test_is_token_list_column():
     dataset = Dataset.from_dict({"input_ids": [[1, 2]], "text": ["a"]})
     assert is_token_list_column(dataset, "input_ids")
@@ -133,7 +145,9 @@ def test_tokenize_dataset_text_mode_keeps_the_per_row_rows(hf_tokenizer, num_pro
         for row in _row_map(hf_tokenizer, texts, max_length=16, truncate=not pack_sequences)
         if is_valid_example(row)
     ]
+    stock = Dataset.from_dict({"text": texts}).map(
+        build_text_row_processor(hf_tokenizer, max_length=16, truncate=not pack_sequences), remove_columns=["text"]
+    )
     assert tokenized.column_names == ["input_ids", "attention_mask"]
     assert tokenized.to_list() == expected
-    reference = Dataset.from_list(expected)
-    assert tokenized.features == reference.features
+    assert tokenized.features == stock.features
