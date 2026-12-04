@@ -20,6 +20,7 @@ from halo.data.conversation import (
     reject_image_content,
     resolve_json_value,
 )
+from halo.data.pipeline.piece_cache import build_piece_cache_encoder
 from halo.data.pipeline.rejected_rows import build_rejection_row
 from halo.models.introspection.context_window import is_bounded_length
 
@@ -202,9 +203,21 @@ def build_text_batch_processor(
     # type(), not isinstance(): a backend proxy spoofs __class__, and only an HF tokenizer is known to take a list.
     takes_batches = issubclass(type(tokenizer), PreTrainedTokenizerBase)
 
+    # Where the cut is proven exact for this tokenizer, each distinct word is encoded once per worker.
+    cached = build_piece_cache_encoder(tokenizer)
+
     def encode(texts: list[str]) -> list[list[int]]:
+        if cached is not None:
+            return cached(texts)
         if takes_batches:
-            return tokenizer(texts, add_special_tokens=False, truncation=False)["input_ids"]
+            # Only the ids: the mask and type ids the call would also build per row are rebuilt from the offsets.
+            return tokenizer(
+                texts,
+                add_special_tokens=False,
+                truncation=False,
+                return_attention_mask=False,
+                return_token_type_ids=False,
+            )["input_ids"]
         return [tokenizer(text, add_special_tokens=False, truncation=False)["input_ids"] for text in texts]
 
     def process_batch(batch: pa.Table) -> pa.Table:

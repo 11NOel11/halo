@@ -8,6 +8,7 @@ from datasets import Dataset
 from tokenizers import Tokenizer, models, normalizers, pre_tokenizers, trainers
 from transformers import PreTrainedTokenizerFast
 
+from halo.data.pipeline.piece_cache import build_piece_cache_encoder, piece_pattern
 from halo.data.pipeline.rejected_rows import is_token_list_column, is_valid_example, valid_token_rows
 from halo.data.pipeline.text_rows import build_text_batch_processor, build_text_row_processor
 from halo.data.preprocessed.metadata import PreprocessingConfig
@@ -151,3 +152,32 @@ def test_tokenize_dataset_text_mode_keeps_the_per_row_rows(hf_tokenizer, num_pro
     assert tokenized.column_names == ["input_ids", "attention_mask"]
     assert tokenized.to_list() == expected
     assert tokenized.features == stock.features
+
+
+def test_piece_cache_encoder_gives_the_tokenizer_ids(hf_tokenizer):
+    """The Gemma-shaped tokenizer qualifies, and the cached pieces join to its ids on every text, twice (cold, warm)."""
+    assert piece_pattern(hf_tokenizer) is not None
+    encode = build_piece_cache_encoder(hf_tokenizer)
+    texts = [text for text in _texts() if text] + ["a  b", " x", "x>  </y>", "\n\n a\n", "▁lit▁eral ▁▁"]
+    expected = hf_tokenizer(texts, add_special_tokens=False)["input_ids"]
+    assert encode(texts) == expected
+    assert encode(texts) == expected
+
+
+def test_piece_cache_refuses_a_tokenizer_it_cannot_cut(hf_tokenizer):
+    """A pre-tokenizer that splits, or a vocabulary token joining a newline to a letter, leaves the stock path."""
+    splitting = PreTrainedTokenizerFast(tokenizer_object=Tokenizer.from_str(hf_tokenizer.backend_tokenizer.to_str()))
+    splitting.backend_tokenizer.pre_tokenizer = pre_tokenizers.Whitespace()
+    assert piece_pattern(splitting) is None
+
+    joining = PreTrainedTokenizerFast(tokenizer_object=Tokenizer.from_str(hf_tokenizer.backend_tokenizer.to_str()))
+    joining.backend_tokenizer.model = models.BPE(
+        vocab={**joining.backend_tokenizer.get_vocab(with_added_tokens=False), "a\nb": 10_000}, merges=[],
+        unk_token="<unk>", byte_fallback=True,
+    )
+    assert piece_pattern(joining) is None
+
+    class _NotHF:
+        eos_token_id = 1
+
+    assert piece_pattern(_NotHF()) is None
