@@ -188,10 +188,13 @@ def test_piece_cache_refuses_a_tokenizer_it_cannot_cut(hf_tokenizer):
     assert piece_pattern(_NotHF()) is None
 
 
-def test_piece_cache_survives_pickling_and_ignores_backend_truncation(hf_tokenizer):
-    """A worker in another process rebuilds the Rust tokenizer from the pickle; truncation left on the backend by an
-    earlier call is not applied, as the HF call with truncation=False does not apply it."""
-    import pickle
+def test_piece_cache_survives_pickling_and_ignores_backend_truncation(hf_tokenizer, monkeypatch):
+    """A worker that did not fork from the builder rebuilds the Rust tokenizer from the pickle, a forked one takes the
+    parent's; truncation left on the backend by an earlier call is not applied, as the HF call with truncation=False
+    does not apply it."""
+    from multiprocess.reduction import ForkingPickler
+
+    from halo.data.pipeline import piece_cache
 
     texts = [text for text in _texts() if text]
     expected = hf_tokenizer(texts, add_special_tokens=False)["input_ids"]
@@ -201,13 +204,7 @@ def test_piece_cache_survives_pickling_and_ignores_backend_truncation(hf_tokeniz
         assert encode(texts) == expected
     finally:
         hf_tokenizer.backend_tokenizer.no_truncation()
-    payload = pickle.dumps(encode.__closure__[[c.cell_contents.__class__.__name__ for c in encode.__closure__].index("_SharedTokenizer")].cell_contents)
-    from halo.data.pipeline import piece_cache
-
-    restored = pickle.loads(payload)
-    assert restored.backend is not None
-    piece_cache._SHARED.clear()  # a process that did not fork from the builder
-    rebuilt = pickle.loads(payload)
-    assert rebuilt.backend.encode("a few words", add_special_tokens=False).ids == hf_tokenizer(
-        "a few words", add_special_tokens=False
-    )["input_ids"]
+    payload = bytes(ForkingPickler.dumps(encode))
+    assert ForkingPickler.loads(payload)(texts) == expected  # the parent's tokenizer, by key
+    monkeypatch.setattr(piece_cache, "_SHARED", type(piece_cache._SHARED)())
+    assert ForkingPickler.loads(payload)(texts) == expected  # rebuilt from the JSON

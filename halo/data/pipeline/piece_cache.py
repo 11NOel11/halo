@@ -21,6 +21,27 @@ from tokenizers import Tokenizer
 from transformers import PreTrainedTokenizerBase
 
 _METASPACE = "▁"
+# The Rust tokenizers of live encoders, by key: a forked map worker finds its parent's here, already built.
+_SHARED: "weakref.WeakValueDictionary[str, _SharedTokenizer]" = weakref.WeakValueDictionary()
+
+
+class _SharedTokenizer:
+    """A Rust tokenizer that pickles as its JSON and a key. A forked worker, which inherits the parent's memory, takes
+    the parent's tokenizer by the key and skips rebuilding it from the JSON (seconds per worker for a large
+    vocabulary); any other process rebuilds it."""
+
+    def __init__(self, backend: Tokenizer, key: str | None = None):
+        self.backend = backend
+        self.key = key or uuid.uuid4().hex
+        _SHARED[self.key] = self
+
+    def __reduce__(self):
+        return _restore_shared, (self.key, self.backend.to_str())
+
+
+def _restore_shared(key: str, serialized: str) -> "_SharedTokenizer":
+    shared = _SHARED.get(key)
+    return shared if shared is not None else _SharedTokenizer(Tokenizer.from_str(serialized), key)
 
 
 def _component(component) -> dict | None:
