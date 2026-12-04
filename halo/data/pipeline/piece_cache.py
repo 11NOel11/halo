@@ -75,7 +75,9 @@ def piece_pattern(tokenizer) -> re.Pattern | None:
 
 def build_piece_cache_encoder(tokenizer) -> Callable[[list[str]], list[list[int]]] | None:
     """A batch encoder giving ``tokenizer(texts, add_special_tokens=False)["input_ids"]``, or None where
-    :func:`piece_pattern` does not apply. Each map worker fills its own cache."""
+    :func:`piece_pattern` does not apply. Each map worker fills its own cache. It holds the Rust tokenizer alone, not
+    the HF one: that pickles as its JSON in well under a second, where pickling the HF tokenizer for the map workers
+    took seconds."""
     pattern = piece_pattern(tokenizer)
     if pattern is None:
         return None
@@ -94,7 +96,7 @@ def build_piece_cache_encoder(tokenizer) -> Callable[[list[str]], list[list[int]
         rows = []
         for text, pieces in zip(texts, documents):
             if sum(map(len, pieces)) != len(text):  # a piece gap would drop text: never cut such a document
-                rows.append(tokenizer(text, add_special_tokens=False)["input_ids"])
+                rows.append(backend.encode(text, add_special_tokens=False).ids)
             else:
                 rows.append(list(chain.from_iterable(map(lookup, pieces))))
         return rows

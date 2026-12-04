@@ -185,6 +185,17 @@ def build_text_row_processor(
     return process_row
 
 
+def _encode_batch(tokenizer: PreTrainedTokenizer, texts: list[str]) -> list[list[int]]:
+    """The ids alone: the mask and type ids the call would also build per row are rebuilt from the offsets."""
+    return tokenizer(
+        texts, add_special_tokens=False, truncation=False, return_attention_mask=False, return_token_type_ids=False
+    )["input_ids"]
+
+
+def _encode_each(tokenizer, texts: list[str]) -> list[list[int]]:
+    return [tokenizer(text, add_special_tokens=False, truncation=False)["input_ids"] for text in texts]
+
+
 def build_text_batch_processor(
     tokenizer: PreTrainedTokenizer,
     max_length: int,
@@ -200,25 +211,14 @@ def build_text_batch_processor(
     add_eos = append_eos and eos_id is not None
     cap = (max_length - 1 if add_eos else max_length) if truncate else None
     rejected_ids = build_rejection_row()["input_ids"]
-    # type(), not isinstance(): a backend proxy spoofs __class__, and only an HF tokenizer is known to take a list.
-    takes_batches = issubclass(type(tokenizer), PreTrainedTokenizerBase)
-
-    # Where the cut is proven exact for this tokenizer, each distinct word is encoded once per worker.
-    cached = build_piece_cache_encoder(tokenizer)
-
-    def encode(texts: list[str]) -> list[list[int]]:
-        if cached is not None:
-            return cached(texts)
-        if takes_batches:
-            # Only the ids: the mask and type ids the call would also build per row are rebuilt from the offsets.
-            return tokenizer(
-                texts,
-                add_special_tokens=False,
-                truncation=False,
-                return_attention_mask=False,
-                return_token_type_ids=False,
-            )["input_ids"]
-        return [tokenizer(text, add_special_tokens=False, truncation=False)["input_ids"] for text in texts]
+    # Where the cut is proven exact for this tokenizer, each distinct word is encoded once per worker, and the
+    # workers receive the Rust tokenizer alone. type(), not isinstance(): a backend proxy spoofs __class__, and only
+    # an HF tokenizer is known to take a list.
+    encode = build_piece_cache_encoder(tokenizer)
+    if encode is None:
+        encode = functools.partial(
+            _encode_batch if issubclass(type(tokenizer), PreTrainedTokenizerBase) else _encode_each, tokenizer
+        )
 
     def process_batch(batch: pa.Table) -> pa.Table:
         texts = batch.column(text_field).to_pylist()
