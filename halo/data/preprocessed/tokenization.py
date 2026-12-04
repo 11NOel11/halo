@@ -22,8 +22,18 @@ from halo.data.completion_spans import (
 )
 from halo.data.conversation import TEMPLATE_COLUMN_KNOBS, reject_unsupported_media_parts, resolve_json_value
 from halo.data.pipeline.coordinated_map import coordinated_filter, coordinated_map, resolve_map_num_proc
-from halo.data.pipeline.rejected_rows import is_valid_example, report_rejected_rows
-from halo.data.pipeline.text_rows import build_chat_row_processor, build_text_row_processor, text_render_kwargs
+from halo.data.pipeline.rejected_rows import (
+    is_token_list_column,
+    is_valid_example,
+    report_rejected_rows,
+    valid_token_rows,
+)
+from halo.data.pipeline.text_rows import (
+    build_chat_row_processor,
+    build_text_batch_processor,
+    build_text_row_processor,
+    text_render_kwargs,
+)
 from halo.data.pipeline.vlm_rows import build_vlm_history
 from halo.data.preprocessed.metadata import PreprocessingConfig
 from halo.data.turn_markers import resolve_eos_token_ids, tokenize_response_template
@@ -114,12 +124,22 @@ def _drop_rejected_rows(
 ) -> Dataset:
     """Refuses a split that lost every row: a config error, and ``cause`` names the ones that apply to ``stage``."""
     original_len = len(tokenized)
-    tokenized = coordinated_filter(
-        tokenized,
-        is_valid_example,
-        desc=f"filtering {split_name}",
-        num_proc=resolve_map_num_proc(config.num_proc),
-    )
+    if is_token_list_column(tokenized, "input_ids"):
+        # The same rows is_valid_example keeps, judged on whole Arrow batches instead of one Python row at a time.
+        tokenized = coordinated_filter(
+            tokenized.with_format("arrow"),
+            valid_token_rows,
+            desc=f"filtering {split_name}",
+            num_proc=resolve_map_num_proc(config.num_proc),
+            batched=True,
+        ).with_format(None)
+    else:
+        tokenized = coordinated_filter(
+            tokenized,
+            is_valid_example,
+            desc=f"filtering {split_name}",
+            num_proc=resolve_map_num_proc(config.num_proc),
+        )
     filtered_len = len(tokenized)
 
     if original_len > 0 and filtered_len == 0:
@@ -231,14 +251,31 @@ def tokenize_dataset(
         eos_token_ids = resolve_label_eos_token_ids(config, tokenizer)
 
     logger.info(f"Tokenizing {split_name} split ({len(dataset)} examples)...")
-    tokenized = coordinated_map(
-        dataset,
-        _row_processor(config, tokenizer, eos_token_ids),
-        desc=f"tokenizing {split_name}",
-        num_proc=resolve_map_num_proc(config.num_proc),
-        # Every source column goes, as at runtime: a source `labels` column would otherwise be baked as targets.
-        remove_columns=list(dataset.column_names),
-    )
+    if config.mode == "text":
+        # Raw text maps whole Arrow batches: the rows build_text_row_processor gives, without a Python row each.
+        tokenized = coordinated_map(
+            dataset.with_format("arrow"),
+            build_text_batch_processor(
+                tokenizer=tokenizer,
+                max_length=config.max_length,
+                text_field=config.text_field,
+                append_eos=config.append_eos,
+                truncate=not config.pack_sequences,
+            ),
+            desc=f"tokenizing {split_name}",
+            num_proc=resolve_map_num_proc(config.num_proc),
+            batched=True,
+            remove_columns=list(dataset.column_names),
+        ).with_format(None)
+    else:
+        tokenized = coordinated_map(
+            dataset,
+            _row_processor(config, tokenizer, eos_token_ids),
+            desc=f"tokenizing {split_name}",
+            num_proc=resolve_map_num_proc(config.num_proc),
+            # Every source column goes, as at runtime: a source `labels` column would otherwise be baked as targets.
+            remove_columns=list(dataset.column_names),
+        )
     tokenized = _drop_rejected_rows(
         tokenized,
         config,

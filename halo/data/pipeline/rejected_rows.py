@@ -3,6 +3,9 @@
 import logging
 from typing import Any
 
+import numpy as np
+import pyarrow as pa
+import pyarrow.compute as pc
 from datasets import Dataset, DatasetDict
 
 from halo.data.conversation import TEXT_PART_TYPES
@@ -96,6 +99,30 @@ def is_valid_example(row: dict[str, Any], filter_field: str = "input_ids") -> bo
         return False
     mask = row.get("attention_mask")
     return mask is None or any(mask)
+
+
+def is_token_list_column(dataset: Dataset, column: str) -> bool:
+    """Whether ``column`` holds lists of integers, where :func:`valid_token_rows` judges rows as
+    :func:`is_valid_example` does."""
+    if column not in dataset.column_names:
+        return False
+    kind = dataset.data.schema.field(column).type
+    return (pa.types.is_list(kind) or pa.types.is_large_list(kind)) and pa.types.is_integer(kind.value_type)
+
+
+def valid_token_rows(batch: pa.Table, filter_field: str = "input_ids") -> list[bool]:
+    """:func:`is_valid_example` over a batch whose ``filter_field`` holds lists of integers, without a Python row:
+    a non-null, non-empty list, and an ``attention_mask``, where the batch has one, that is null or not all zero."""
+    ids = batch.column(filter_field).combine_chunks()
+    keep = pc.fill_null(pc.greater(pc.list_value_length(ids), 0), False).to_numpy(zero_copy_only=False)
+    if "attention_mask" in batch.column_names:
+        mask = batch.column("attention_mask").combine_chunks()
+        nonzero = pc.fill_null(pc.not_equal(pc.list_flatten(mask), 0), False).to_numpy(zero_copy_only=False)
+        lengths = pc.fill_null(pc.list_value_length(mask), 0).to_numpy(zero_copy_only=False)
+        rows = np.repeat(np.arange(len(mask)), lengths)
+        any_nonzero = np.bincount(rows[nonzero], minlength=len(mask)) > 0
+        keep &= any_nonzero | mask.is_null().to_numpy(zero_copy_only=False)
+    return keep.tolist()
 
 
 def dataset_total_size(dataset: Dataset | DatasetDict) -> int:

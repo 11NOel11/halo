@@ -1,0 +1,139 @@
+#!/usr/bin/env python
+"""The batched raw-text map and the vectorized rejected-row filter keep every row the per-row path gives: the same
+``input_ids`` and ``attention_mask`` per row, rejection rows for empty text, and the same rows dropped."""
+
+import pyarrow as pa
+import pytest
+from datasets import Dataset
+from tokenizers import Tokenizer, models, normalizers, pre_tokenizers, trainers
+from transformers import PreTrainedTokenizerFast
+
+from halo.data.pipeline.rejected_rows import is_token_list_column, is_valid_example, valid_token_rows
+from halo.data.pipeline.text_rows import build_text_batch_processor, build_text_row_processor
+from halo.data.preprocessed.metadata import PreprocessingConfig
+from halo.data.preprocessed.tokenization import tokenize_dataset
+
+_CORPUS = [
+    "The quick brown fox jumps over the lazy dog.",
+    "  Leading spaces, trailing spaces   ",
+    "Line one\n\nLine two\n with a space",
+    "Ünïcödé text: 中文字符 and an emoji 😀 too",
+    "x>  </y> z <eos> literal special",
+    "numbers 1,234.56 and symbols $%^&*()",
+    "a " * 300,
+]
+
+
+@pytest.fixture(autouse=True)
+def _isolated_datasets_cache(tmp_path, monkeypatch):
+    """A fresh coordinated-op cache: a stale hit would skip the map under test."""
+    monkeypatch.setenv("HF_DATASETS_CACHE", str(tmp_path / "hf_datasets"))
+
+
+@pytest.fixture(scope="module")
+def hf_tokenizer() -> PreTrainedTokenizerFast:
+    """A real fast tokenizer shaped like Gemma's: spaces normalized to a metaspace, BPE with byte fallback."""
+    backend = Tokenizer(models.BPE(unk_token="<unk>", byte_fallback=True))
+    backend.normalizer = normalizers.Replace(" ", "▁")
+    backend.pre_tokenizer = pre_tokenizers.Split(" ", "merged_with_previous")
+    bytes_ = [f"<0x{value:02X}>" for value in range(256)]
+    trainer = trainers.BpeTrainer(vocab_size=600, special_tokens=["<pad>", "<eos>", "<unk>", *bytes_])
+    backend.train_from_iterator(_CORPUS * 20, trainer)
+    return PreTrainedTokenizerFast(tokenizer_object=backend, pad_token="<pad>", eos_token="<eos>", unk_token="<unk>")
+
+
+def _texts() -> list:
+    """Real text, empty text and a null between them, in more rows than one batch."""
+    return [_CORPUS[index % len(_CORPUS)] if index % 11 else ("" if index % 2 else None) for index in range(2500)]
+
+
+def _row_map(tokenizer, texts, **kwargs) -> list[dict]:
+    process = build_text_row_processor(tokenizer, **kwargs)
+    return [process({"text": text}) for text in texts]
+
+
+def _batch_map(tokenizer, texts, batch_size=1000, **kwargs) -> list[dict]:
+    process = build_text_batch_processor(tokenizer, **kwargs)
+    table = pa.table({"text": pa.array(texts, type=pa.string())})
+    rows = []
+    for start in range(0, len(texts), batch_size):
+        rows += process(table.slice(start, batch_size)).to_pylist()
+    return rows
+
+
+@pytest.mark.parametrize(
+    "kwargs",
+    [
+        {"max_length": 4096, "truncate": False},
+        {"max_length": 16, "truncate": True},
+        {"max_length": 16, "truncate": True, "append_eos": False},
+        {"max_length": 1, "truncate": True},
+    ],
+)
+def test_batch_processor_gives_the_row_processor_rows(hf_tokenizer, kwargs):
+    texts = _texts()
+    assert _batch_map(hf_tokenizer, texts, **kwargs) == _row_map(hf_tokenizer, texts, **kwargs)
+
+
+def test_batch_processor_calls_a_non_hf_tokenizer_per_text():
+    """A tokenizer that takes one string at a time (a backend proxy, a test fake) still gets one string per call."""
+
+    class _OneString:
+        eos_token_id = 7
+
+        def __call__(self, text, add_special_tokens=True, truncation=False, **kwargs):
+            assert isinstance(text, str)
+            return {"input_ids": [2 + len(word) for word in text.split()]}
+
+    texts = _texts()
+    tokenizer = _OneString()
+    assert _batch_map(tokenizer, texts, max_length=8) == _row_map(tokenizer, texts, max_length=8)
+
+
+def test_valid_token_rows_matches_is_valid_example():
+    rows = [
+        {"input_ids": [1, 2, 3], "attention_mask": [1, 1, 1]},
+        {"input_ids": [0], "attention_mask": [0]},
+        {"input_ids": [], "attention_mask": []},
+        {"input_ids": None, "attention_mask": None},
+        {"input_ids": [5], "attention_mask": None},
+        {"input_ids": [5, 6], "attention_mask": [0, 1]},
+        {"input_ids": [5, 6], "attention_mask": [0, 0]},
+    ]
+    table = pa.Table.from_pylist(rows, schema=pa.schema({"input_ids": pa.list_(pa.int64()), "attention_mask": pa.list_(pa.int64())}))
+    assert valid_token_rows(table) == [is_valid_example(row) for row in rows]
+    # Sliced, as a worker's batch is, and without a mask column.
+    assert valid_token_rows(table.slice(2, 4)) == [is_valid_example(row) for row in rows[2:6]]
+    no_mask = table.drop_columns(["attention_mask"])
+    assert valid_token_rows(no_mask) == [is_valid_example({"input_ids": row["input_ids"]}) for row in rows]
+
+
+def test_is_token_list_column():
+    dataset = Dataset.from_dict({"input_ids": [[1, 2]], "text": ["a"]})
+    assert is_token_list_column(dataset, "input_ids")
+    assert not is_token_list_column(dataset, "text")
+    assert not is_token_list_column(dataset, "missing")
+
+
+@pytest.mark.parametrize("num_proc", [1, 3])
+@pytest.mark.parametrize("pack_sequences", [True, False])
+def test_tokenize_dataset_text_mode_keeps_the_per_row_rows(hf_tokenizer, num_proc, pack_sequences):
+    """End to end through tokenize_dataset, map workers included: the rows the per-row map and filter kept, in order,
+    with the per-row path's column types."""
+    texts = _texts()
+    dataset = Dataset.from_dict({"text": texts, "id": list(range(len(texts)))})
+    config = PreprocessingConfig(
+        model_name_or_path="fake/model", mode="text", max_length=16, num_proc=num_proc, pack_sequences=pack_sequences
+    )
+
+    tokenized = tokenize_dataset(dataset, hf_tokenizer, config)
+
+    expected = [
+        row
+        for row in _row_map(hf_tokenizer, texts, max_length=16, truncate=not pack_sequences)
+        if is_valid_example(row)
+    ]
+    assert tokenized.column_names == ["input_ids", "attention_mask"]
+    assert tokenized.to_list() == expected
+    reference = Dataset.from_list(expected)
+    assert tokenized.features == reference.features

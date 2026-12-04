@@ -4,7 +4,9 @@ import functools
 from collections.abc import Callable
 from typing import Any
 
-from transformers import PreTrainedTokenizer
+import numpy as np
+import pyarrow as pa
+from transformers import PreTrainedTokenizer, PreTrainedTokenizerBase
 
 from halo.data.chat_render import (
     render_chat_template,
@@ -180,3 +182,47 @@ def build_text_row_processor(
         return {"input_ids": ids, "attention_mask": [1] * len(ids)}
 
     return process_row
+
+
+def build_text_batch_processor(
+    tokenizer: PreTrainedTokenizer,
+    max_length: int,
+    text_field: str = "text",
+    append_eos: bool = True,
+    truncate: bool = True,
+) -> Callable[[pa.Table], pa.Table]:
+    """The batched, Arrow-in and Arrow-out twin of :func:`build_text_row_processor`: the same ``input_ids`` and
+    ``attention_mask`` per row, the rejection row for empty text included, from one tokenizer call per batch. The ids
+    go to Arrow in one conversion and the mask is built from the row offsets, so no per-row Python list is made or
+    re-read. Map it over an Arrow-formatted dataset with ``batched=True``."""
+    eos_id = tokenizer.eos_token_id
+    add_eos = append_eos and eos_id is not None
+    cap = (max_length - 1 if add_eos else max_length) if truncate else None
+    rejected_ids = build_rejection_row()["input_ids"]
+    # type(), not isinstance(): a backend proxy spoofs __class__, and only an HF tokenizer is known to take a list.
+    takes_batches = issubclass(type(tokenizer), PreTrainedTokenizerBase)
+
+    def encode(texts: list[str]) -> list[list[int]]:
+        if takes_batches:
+            return tokenizer(texts, add_special_tokens=False, truncation=False)["input_ids"]
+        return [tokenizer(text, add_special_tokens=False, truncation=False)["input_ids"] for text in texts]
+
+    def process_batch(batch: pa.Table) -> pa.Table:
+        texts = batch.column(text_field).to_pylist()
+        kept = [index for index, text in enumerate(texts) if isinstance(text, str) and text]
+        encoded = encode([texts[index] for index in kept])
+        rows = [rejected_ids] * len(texts)
+        for index, ids in zip(kept, encoded):
+            if cap is not None and len(ids) > cap:
+                ids = ids[:cap]
+            rows[index] = list(ids) + [eos_id] if add_eos else list(ids)
+        input_ids = pa.array(rows, type=pa.list_(pa.int64()))
+        offsets = input_ids.offsets
+        mask = np.ones(len(input_ids.values), dtype=np.int64)
+        if len(kept) < len(texts):
+            starts = offsets.to_numpy()
+            for index in set(range(len(texts))) - set(kept):
+                mask[starts[index] : starts[index + 1]] = 0
+        return pa.table({"input_ids": input_ids, "attention_mask": pa.ListArray.from_arrays(offsets, pa.array(mask))})
+
+    return process_batch
