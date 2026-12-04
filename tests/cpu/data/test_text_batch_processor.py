@@ -49,21 +49,15 @@ def hf_tokenizer() -> PreTrainedTokenizerFast:
 
 
 def test_a_batch_of_only_rejected_rows(hf_tokenizer):
-    """Every row of a batch empty or null: no tokenizer call on an empty list, only rejection rows."""
+    """Every row of a batch empty or null: no tokenizer call on an empty list (an HF tokenizer refuses one), only
+    rejection rows, through the piece cache and through the plain batch call alike."""
+    plain = PreTrainedTokenizerFast(tokenizer_object=Tokenizer.from_str(hf_tokenizer.backend_tokenizer.to_str()))
+    plain.backend_tokenizer.pre_tokenizer = pre_tokenizers.Whitespace()
+    plain.eos_token = "<eos>"
+    assert piece_pattern(plain) is None
     texts = ["", None, ""]
-    for tokenizer in (hf_tokenizer, _NotCached(hf_tokenizer)):
+    for tokenizer in (hf_tokenizer, plain):
         assert _batch_map(tokenizer, texts, max_length=16) == _row_map(tokenizer, texts, max_length=16)
-
-
-class _NotCached:
-    """An HF tokenizer seen through a class the piece cache does not take, so the plain batch call runs."""
-
-    def __init__(self, tokenizer):
-        self._tokenizer = tokenizer
-        self.eos_token_id = tokenizer.eos_token_id
-
-    def __call__(self, text, **kwargs):
-        return self._tokenizer(text, **kwargs)
 
 
 def _texts() -> list:
