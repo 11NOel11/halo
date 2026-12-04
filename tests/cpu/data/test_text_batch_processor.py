@@ -208,3 +208,17 @@ def test_piece_cache_survives_pickling_and_ignores_backend_truncation(hf_tokeniz
     assert ForkingPickler.loads(payload)(texts) == expected  # the parent's tokenizer, by key
     monkeypatch.setattr(piece_cache, "_SHARED", type(piece_cache._SHARED)())
     assert ForkingPickler.loads(payload)(texts) == expected  # rebuilt from the JSON
+
+
+def test_a_split_with_nothing_to_drop_skips_the_filter(hf_tokenizer, monkeypatch):
+    """No rejected row: the in-process scan decides it and no filter (nor its workers) runs; the rows are unchanged."""
+    import halo.data.preprocessed.tokenization as tokenization
+
+    def refuse(*args, **kwargs):
+        raise AssertionError("the filter ran on a split with nothing to drop")
+
+    monkeypatch.setattr(tokenization, "coordinated_filter", refuse)
+    texts = [text for text in _texts() if text]
+    config = PreprocessingConfig(model_name_or_path="fake/model", mode="text", max_length=16, num_proc=2)
+    tokenized = tokenize_dataset(Dataset.from_dict({"text": texts}), hf_tokenizer, config)
+    assert tokenized.to_list() == _row_map(hf_tokenizer, texts, max_length=16)

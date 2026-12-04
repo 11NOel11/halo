@@ -79,6 +79,8 @@ def piece_pattern(tokenizer) -> re.Pattern | None:
     joined = set()
     newline_joins = False
     for token in backend.get_vocab(with_added_tokens=False):
+        if "\n" not in token and _METASPACE not in token[1:]:
+            continue
         for index in range(1, len(token)):
             if token[index] == _METASPACE:
                 joined.add(token[index - 1])
@@ -104,7 +106,7 @@ def build_piece_cache_encoder(tokenizer) -> Callable[[list[str]], list[list[int]
     map worker fills its own cache. It holds the Rust tokenizer alone, not the HF one: that pickles as its JSON in well
     under a second, where pickling the HF tokenizer for the map workers took seconds."""
     pattern = piece_pattern(tokenizer)
-    if pattern is None or len(tokenizer.backend_tokenizer.get_vocab(with_added_tokens=True)) >= 2**31:
+    if pattern is None or tokenizer.backend_tokenizer.get_vocab_size(with_added_tokens=True) >= 2**31:
         return None
     find_pieces = pattern.findall
     shared = _SharedTokenizer(tokenizer.backend_tokenizer)

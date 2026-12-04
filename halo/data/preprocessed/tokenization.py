@@ -113,6 +113,17 @@ def resolve_label_eos_token_ids(config: PreprocessingConfig, tokenizer: PreTrain
     return resolve_eos_token_ids(tokenizer, hf_config, generation_config)
 
 
+# Rows per batch of the in-process scan that decides whether a tokenized split has any row to drop.
+_VALIDITY_SCAN_ROWS = 65_536
+
+
+def _has_rejected_token_rows(tokenized: Dataset) -> bool:
+    """Whether any row is one :func:`valid_token_rows` drops: one in-process pass over the memory-mapped columns, so
+    a split with nothing to drop skips the filter and its workers."""
+    batches = tokenized.with_format("arrow").iter(batch_size=_VALIDITY_SCAN_ROWS)
+    return not all(all(valid_token_rows(batch)) for batch in batches)
+
+
 def _drop_rejected_rows(
     tokenized: Dataset,
     config: PreprocessingConfig,
@@ -124,7 +135,14 @@ def _drop_rejected_rows(
 ) -> Dataset:
     """Refuses a split that lost every row: a config error, and ``cause`` names the ones that apply to ``stage``."""
     original_len = len(tokenized)
-    if is_token_list_column(tokenized, "input_ids"):
+    if not is_token_list_column(tokenized, "input_ids"):
+        tokenized = coordinated_filter(
+            tokenized,
+            is_valid_example,
+            desc=f"filtering {split_name}",
+            num_proc=resolve_map_num_proc(config.num_proc),
+        )
+    elif _has_rejected_token_rows(tokenized):
         # The same rows is_valid_example keeps, judged on whole Arrow batches instead of one Python row at a time.
         tokenized = coordinated_filter(
             tokenized.with_format("arrow"),
@@ -133,13 +151,6 @@ def _drop_rejected_rows(
             num_proc=resolve_map_num_proc(config.num_proc),
             batched=True,
         ).with_format(None)
-    else:
-        tokenized = coordinated_filter(
-            tokenized,
-            is_valid_example,
-            desc=f"filtering {split_name}",
-            num_proc=resolve_map_num_proc(config.num_proc),
-        )
     filtered_len = len(tokenized)
 
     if original_len > 0 and filtered_len == 0:
