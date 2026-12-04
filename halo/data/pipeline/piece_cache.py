@@ -64,9 +64,13 @@ def piece_pattern(tokenizer) -> re.Pattern | None:
         return None
     if _METASPACE in joined:
         joined.add(" ")
-    after = re.escape("".join(sorted(joined)))
-    continuation = f"[^ {_METASPACE}\\n]" + (f"|(?<=[{after}])[ {_METASPACE}]" if after else "")
-    return re.compile(f"\\n+|(?:[ {_METASPACE}]+|[^ {_METASPACE}\\n])(?:{continuation})*")
+    # A piece: a newline run, or a run of spaces and the word after it, carried on past a space that follows a
+    # character in ``joined``. A space run after "▁"-joining characters stays whole either way; cutting less is exact.
+    word = f"(?:[ {_METASPACE}]+[^ {_METASPACE}\\n]*|[^ {_METASPACE}\\n]+)"
+    carried = "".join(sorted(joined - {" ", _METASPACE}))
+    if carried:
+        word += f"(?:(?<=[{re.escape(carried)}])[ {_METASPACE}]+[^ {_METASPACE}\\n]*)*"
+    return re.compile(f"\\n+|{word}")
 
 
 def build_piece_cache_encoder(tokenizer) -> Callable[[list[str]], list[list[int]]] | None:
@@ -76,20 +80,16 @@ def build_piece_cache_encoder(tokenizer) -> Callable[[list[str]], list[list[int]
     if pattern is None:
         return None
     find_pieces = pattern.findall
+    backend = tokenizer.backend_tokenizer
     cache: dict[str, list[int]] = {}
 
     def encode(texts: list[str]) -> list[list[int]]:
         documents = [find_pieces(text) for text in texts]
         missing = list({piece: None for pieces in documents for piece in pieces if piece not in cache})
         if missing:
-            encoded = tokenizer(
-                missing,
-                add_special_tokens=False,
-                truncation=False,
-                return_attention_mask=False,
-                return_token_type_ids=False,
-            )["input_ids"]
-            cache.update(zip(missing, encoded))
+            # The Rust tokenizer itself, which the HF call runs for these arguments, without its per-text Python.
+            encoded = backend.encode_batch_fast(missing, add_special_tokens=False)
+            cache.update(zip(missing, (encoding.ids for encoding in encoded)))
         lookup = cache.__getitem__
         rows = []
         for text, pieces in zip(texts, documents):

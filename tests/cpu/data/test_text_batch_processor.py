@@ -36,10 +36,15 @@ def hf_tokenizer() -> PreTrainedTokenizerFast:
     """A real fast tokenizer shaped like Gemma's: spaces normalized to a metaspace, BPE with byte fallback."""
     backend = Tokenizer(models.BPE(unk_token="<unk>", byte_fallback=True))
     backend.normalizer = normalizers.Replace(" ", "▁")
-    backend.pre_tokenizer = pre_tokenizers.Split(" ", "merged_with_previous")
+    # Trained on words, as SentencePiece trains, so no token joins a newline to a letter or a letter to a "▁" (but
+    # "▁" runs); then the converted pre-tokenizer, which splits nothing once spaces are "▁".
+    backend.pre_tokenizer = pre_tokenizers.Sequence(
+        [pre_tokenizers.Split("\n", "isolated"), pre_tokenizers.Split("▁", "merged_with_next")]
+    )
     bytes_ = [f"<0x{value:02X}>" for value in range(256)]
     trainer = trainers.BpeTrainer(vocab_size=600, special_tokens=["<pad>", "<eos>", "<unk>", *bytes_])
     backend.train_from_iterator(_CORPUS * 20, trainer)
+    backend.pre_tokenizer = pre_tokenizers.Split(" ", "merged_with_previous")
     return PreTrainedTokenizerFast(tokenizer_object=backend, pad_token="<pad>", eos_token="<eos>", unk_token="<unk>")
 
 
