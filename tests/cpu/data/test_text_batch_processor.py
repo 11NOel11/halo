@@ -48,6 +48,24 @@ def hf_tokenizer() -> PreTrainedTokenizerFast:
     return PreTrainedTokenizerFast(tokenizer_object=backend, pad_token="<pad>", eos_token="<eos>", unk_token="<unk>")
 
 
+def test_a_batch_of_only_rejected_rows(hf_tokenizer):
+    """Every row of a batch empty or null: no tokenizer call on an empty list, only rejection rows."""
+    texts = ["", None, ""]
+    for tokenizer in (hf_tokenizer, _NotCached(hf_tokenizer)):
+        assert _batch_map(tokenizer, texts, max_length=16) == _row_map(tokenizer, texts, max_length=16)
+
+
+class _NotCached:
+    """An HF tokenizer seen through a class the piece cache does not take, so the plain batch call runs."""
+
+    def __init__(self, tokenizer):
+        self._tokenizer = tokenizer
+        self.eos_token_id = tokenizer.eos_token_id
+
+    def __call__(self, text, **kwargs):
+        return self._tokenizer(text, **kwargs)
+
+
 def _texts() -> list:
     """Real text, empty text and a null between them, in more rows than one batch."""
     return [_CORPUS[index % len(_CORPUS)] if index % 11 else ("" if index % 2 else None) for index in range(2500)]

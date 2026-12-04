@@ -186,7 +186,10 @@ def build_text_row_processor(
 
 
 def _encode_batch(tokenizer: PreTrainedTokenizer, texts: list[str]) -> list[list[int]]:
-    """The ids alone: the mask and type ids the call would also build per row are rebuilt from the offsets."""
+    """The ids alone: the mask and type ids the call would also build per row are rebuilt from the offsets. An HF
+    tokenizer refuses an empty list, which a batch of rejected rows leaves."""
+    if not texts:
+        return []
     return tokenizer(
         texts, add_special_tokens=False, truncation=False, return_attention_mask=False, return_token_type_ids=False
     )["input_ids"]
