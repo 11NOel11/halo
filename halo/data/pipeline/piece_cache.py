@@ -12,9 +12,12 @@ with the tokenizer itself and joins the cached ids.
 
 import json
 import re
+import uuid
+import weakref
 from collections.abc import Callable
 from itertools import chain
 
+from tokenizers import Tokenizer
 from transformers import PreTrainedTokenizerBase
 
 _METASPACE = "▁"
@@ -82,10 +85,16 @@ def build_piece_cache_encoder(tokenizer) -> Callable[[list[str]], list[list[int]
     if pattern is None:
         return None
     find_pieces = pattern.findall
-    backend = tokenizer.backend_tokenizer
+    shared = _SharedTokenizer(tokenizer.backend_tokenizer)
     cache: dict[str, list[int]] = {}
 
     def encode(texts: list[str]) -> list[list[int]]:
+        backend = shared.backend
+        # What the HF call sets for truncation=False and no padding, which a later HF call may have changed.
+        if backend.truncation is not None:
+            backend.no_truncation()
+        if backend.padding is not None:
+            backend.no_padding()
         documents = [find_pieces(text) for text in texts]
         missing = list({piece: None for pieces in documents for piece in pieces if piece not in cache})
         if missing:
