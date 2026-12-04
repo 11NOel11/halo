@@ -215,26 +215,45 @@ def build_text_batch_processor(
     # workers receive the Rust tokenizer alone. type(), not isinstance(): a backend proxy spoofs __class__, and only
     # an HF tokenizer is known to take a list.
     encode = build_piece_cache_encoder(tokenizer)
+    encode_int32 = getattr(encode, "int32", None)
     if encode is None:
         encode = functools.partial(
             _encode_batch if issubclass(type(tokenizer), PreTrainedTokenizerBase) else _encode_each, tokenizer
         )
+    rejected_int32 = np.asarray(rejected_ids, dtype=np.int32).tobytes()
+    eos_int32 = np.asarray([eos_id], dtype=np.int32).tobytes() if add_eos else b""
 
-    def process_batch(batch: pa.Table) -> pa.Table:
-        texts = batch.column(text_field).to_pylist()
-        kept = [index for index, text in enumerate(texts) if isinstance(text, str) and text]
-        encoded = encode([texts[index] for index in kept])
+    def int32_ids(texts: list, kept: list[int]) -> pa.ListArray:
+        """The ids column from the encoder's int32 bytes: one join, no Python int per token."""
+        rows = [rejected_int32] * len(texts)
+        for index, ids in zip(kept, encode_int32([texts[index] for index in kept])):
+            if cap is not None and len(ids) > 4 * cap:
+                ids = ids[: 4 * cap]
+            rows[index] = ids + eos_int32
+        offsets = np.zeros(len(rows) + 1, dtype=np.int32)
+        np.cumsum(np.fromiter(map(len, rows), dtype=np.int64, count=len(rows)) // 4, out=offsets[1:])
+        values = pa.Array.from_buffers(pa.int32(), int(offsets[-1]), [None, pa.py_buffer(b"".join(rows))])
+        return pa.ListArray.from_arrays(pa.array(offsets), values)
+
+    def list_ids(texts: list, kept: list[int]) -> pa.ListArray:
         rows = [rejected_ids] * len(texts)
-        for index, ids in zip(kept, encoded):
+        for index, ids in zip(kept, encode([texts[index] for index in kept])):
             if cap is not None and len(ids) > cap:
                 ids = ids[:cap]
             rows[index] = list(ids) + [eos_id] if add_eos else list(ids)
         # The widths datasets gives these two columns when a row map returns Python lists: int32 ids (int64 past it)
         # and an int8 mask.
         try:
-            input_ids = pa.array(rows, type=pa.list_(pa.int32()))
+            return pa.array(rows, type=pa.list_(pa.int32()))
         except (pa.ArrowInvalid, OverflowError):
-            input_ids = pa.array(rows, type=pa.list_(pa.int64()))
+            return pa.array(rows, type=pa.list_(pa.int64()))
+
+    build_ids = int32_ids if encode_int32 is not None else list_ids
+
+    def process_batch(batch: pa.Table) -> pa.Table:
+        texts = batch.column(text_field).to_pylist()
+        kept = [index for index, text in enumerate(texts) if isinstance(text, str) and text]
+        input_ids = build_ids(texts, kept)
         offsets = input_ids.offsets
         mask = np.ones(len(input_ids.values), dtype=np.int8)
         if len(kept) < len(texts):

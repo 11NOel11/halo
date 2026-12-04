@@ -15,8 +15,8 @@ import re
 import uuid
 import weakref
 from collections.abc import Callable
-from itertools import chain
 
+import numpy as np
 from tokenizers import Tokenizer
 from transformers import PreTrainedTokenizerBase
 
@@ -99,17 +99,18 @@ def piece_pattern(tokenizer) -> re.Pattern | None:
 
 def build_piece_cache_encoder(tokenizer) -> Callable[[list[str]], list[list[int]]] | None:
     """A batch encoder giving ``tokenizer(texts, add_special_tokens=False)["input_ids"]``, or None where
-    :func:`piece_pattern` does not apply. Each map worker fills its own cache. It holds the Rust tokenizer alone, not
-    the HF one: that pickles as its JSON in well under a second, where pickling the HF tokenizer for the map workers
-    took seconds."""
+    :func:`piece_pattern` does not apply. Its ``int32`` attribute gives each text's ids as native int32 bytes instead,
+    joined from bytes cached per piece, for a caller that builds an Arrow column without a Python int per token. Each
+    map worker fills its own cache. It holds the Rust tokenizer alone, not the HF one: that pickles as its JSON in well
+    under a second, where pickling the HF tokenizer for the map workers took seconds."""
     pattern = piece_pattern(tokenizer)
-    if pattern is None:
+    if pattern is None or len(tokenizer.backend_tokenizer.get_vocab(with_added_tokens=True)) >= 2**31:
         return None
     find_pieces = pattern.findall
     shared = _SharedTokenizer(tokenizer.backend_tokenizer)
-    cache: dict[str, list[int]] = {}
+    cache: dict[str, bytes] = {}
 
-    def encode(texts: list[str]) -> list[list[int]]:
+    def encode_int32(texts: list[str]) -> list[bytes]:
         backend = shared.backend
         # What the HF call sets for truncation=False and no padding, which a later HF call may have changed.
         if backend.truncation is not None:
@@ -121,14 +122,18 @@ def build_piece_cache_encoder(tokenizer) -> Callable[[list[str]], list[list[int]
         if missing:
             # The Rust tokenizer itself, which the HF call runs for these arguments, without its per-text Python.
             encoded = backend.encode_batch_fast(missing, add_special_tokens=False)
-            cache.update(zip(missing, (encoding.ids for encoding in encoded)))
+            cache.update(zip(missing, (np.asarray(encoding.ids, dtype=np.int32).tobytes() for encoding in encoded)))
         lookup = cache.__getitem__
         rows = []
         for text, pieces in zip(texts, documents):
             if sum(map(len, pieces)) != len(text):  # a piece gap would drop text: never cut such a document
-                rows.append(backend.encode(text, add_special_tokens=False).ids)
+                rows.append(np.asarray(backend.encode(text, add_special_tokens=False).ids, dtype=np.int32).tobytes())
             else:
-                rows.append(list(chain.from_iterable(map(lookup, pieces))))
+                rows.append(b"".join(map(lookup, pieces)))
         return rows
 
+    def encode(texts: list[str]) -> list[list[int]]:
+        return [np.frombuffer(row, dtype=np.int32).tolist() for row in encode_int32(texts)]
+
+    encode.int32 = encode_int32
     return encode
