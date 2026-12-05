@@ -17,7 +17,7 @@ Mini checkpoint's LoRA load in vLLM).
 Halo's own vLLM image cannot serve Mini. Checked on 6 Dec 2026 on Modal, CPU only, with the same Mini checkpoint config:
 | Image | vLLM | Mini architecture `Inkling2LoopForConditionalGeneration` registered |
 |---|---|---|
-| `public.ecr.aws/whitecircle/halo:vllm-0.1.dev25249-1.3.0` | 0.1.dev25249+gb974b306f | no (it lists `Inkling2ForConditionalGeneration` only) |
+| `public.ecr.aws/whitecircle/halo:vllm-0.1.dev25249-1.3.0` | 0.1.dev25249+gb974b306f | no (its Inkling 2 classes are `Inkling2ForConditionalGeneration` and `Inkling2DSparkModel`) |
 | `vllm/vllm-openai@sha256:c2dc759f...` (ours) | 0.1.dev25855+g7cb5dae22 | yes |
 (scripts and raw output: `competition/ft-inkling/eval/probe/`.)
 
