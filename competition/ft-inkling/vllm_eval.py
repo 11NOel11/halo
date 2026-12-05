@@ -13,7 +13,8 @@ import modal
 
 app = modal.App("halo-inkling-eval")
 volume = modal.Volume.from_name("halo-runs", version=2)
-image = (modal.Image.from_registry("vllm/vllm-openai@sha256:c2dc759f5984f69c1e2418c6af7c26eb756f5ed2a8934c768ae1253645d1449e")  # = tag inkling-2-mini, last pushed 2026-11-20, used by every run.entrypoint([])
+# vllm/vllm-openai@sha256:c2dc759f... = tag inkling-2-mini, last pushed 2026-11-20, used by every run
+image = (modal.Image.from_registry("vllm/vllm-openai@sha256:c2dc759f5984f69c1e2418c6af7c26eb756f5ed2a8934c768ae1253645d1449e").entrypoint([])
          .run_commands("ln -sf \"$(command -v python3)\" /usr/local/bin/python || true", "python --version")
          .env({"HF_HOME": "/mnt/halo/hf", "HF_HUB_OFFLINE": "1"}))
 MODEL = "thinkingmachines/Inkling-2-Mini"
