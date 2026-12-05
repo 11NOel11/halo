@@ -13,7 +13,7 @@ import modal
 
 app = modal.App("halo-inkling-eval")
 volume = modal.Volume.from_name("halo-runs", version=2)
-image = (modal.Image.from_registry("vllm/vllm-openai:inkling-2-mini").entrypoint([])
+image = (modal.Image.from_registry("vllm/vllm-openai@sha256:c2dc759f5984f69c1e2418c6af7c26eb756f5ed2a8934c768ae1253645d1449e")  # = tag inkling-2-mini, last pushed 2026-11-20, used by every run.entrypoint([])
          .run_commands("ln -sf \"$(command -v python3)\" /usr/local/bin/python || true", "python --version")
          .env({"HF_HOME": "/mnt/halo/hf", "HF_HUB_OFFLINE": "1"}))
 MODEL = "thinkingmachines/Inkling-2-Mini"
@@ -90,7 +90,8 @@ def evaluate(items_jsonl: str, tag: str, adapter: str = "", max_tokens: int = 12
             fh.write(json.dumps({"id": r["id"], "kind": r.get("kind"), "rel": r.get("rel"), "name": r.get("name"),
                                  "answer": r["answer"], "tokens": x.usage.completion_tokens, "finished": finished,
                                  "reward": _reward(text, finished, r["answer"]), "content": text[-600:],
-                                 "reasoning_chars": len(reasoning)}) + "\n")
+                                 "reasoning_chars": len(reasoning),
+                                 **({"full_content": text, "full_reasoning": reasoning} if r.get("keep_full") else {})}) + "\n")
             fh.flush()
             stats["n"] += 1
             stats["tok"] += x.usage.completion_tokens
