@@ -1,0 +1,47 @@
+# Offline GRPO, Inkling-2-Mini, LoRA r32 on text attention, one H200 (EP1, bf16 experts).
+# This is the run behind the submitted adapter (mini-bake-v2, seed 42, checkpoint-120).
+# It mirrors halo_modal.py::_offline_cfg exactly; that file launched it through whitehalo on Halo 1.3.0
+# (public.ecr.aws/whitecircle/halo:hopper-1.3.0):
+#   modal run halo_modal.py::train --data data/train_offline_bake.jsonl --name mini-bake-v2 \
+#     --steps 120 --lr 1.5e-5 --kl-beta 0.05 --max-completion 12288 --seed 42
+# Dataset rows: {"prompt": [chat], "completions": [[assistant msg with reasoning_content]], "rewards": [...]}.
+# halo_modal.py strips every other column before training.
+
+model_name_or_path: thinkingmachines/Inkling-2-Mini
+pad_token: "<|endoftext|>"
+moe_balancing: none
+
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.0
+lora_target_modules: ".*language_model\\.layers\\.\\d+\\.self_attn\\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\\.linear"
+
+dataset:
+- data/train_offline_bake.jsonl
+
+advantage_method: z_norm
+loss_type: dapo
+kl_beta: 0.05
+initial_min_log_prob: -0.5
+drop_degenerate_groups: true
+use_chunked_grpo_logprobs: true
+
+max_prompt_length: 1024
+max_completion_length: 12288
+
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+gradient_checkpointing: true
+learning_rate: 1.5e-05
+lr_scheduler_type: constant
+max_steps: 120
+seed: 42
+bf16: true
+
+output_dir: checkpoints/mini-bake-v2
+logging_steps: 1
+save_strategy: steps
+save_steps: 40
+save_only_model: true
+report_to: none
