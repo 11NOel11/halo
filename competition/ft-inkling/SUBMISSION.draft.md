@@ -14,5 +14,12 @@ Our eval does the same for Mini with the sister tag: `vllm/vllm-openai@sha256:c2
 `--reasoning-parser inkling`. The adapter is exported to the engine's format by `halo_modal.py::export` (a patch that lets the
 Mini checkpoint's LoRA load in vLLM).
 
-[Pending the organizers' answer to the question posted in #post-training on 5 Dec. If they require the Halo image, the fallback is a
-transformers-generate eval inside it; not built yet.]
+Halo's own vLLM image cannot serve Mini. Checked on 6 Dec 2026 on Modal, CPU only, with the same Mini checkpoint config:
+| Image | vLLM | Mini architecture `Inkling2LoopForConditionalGeneration` registered |
+|---|---|---|
+| `public.ecr.aws/whitecircle/halo:vllm-0.1.dev25249-1.3.0` | 0.1.dev25249+gb974b306f | no (has `Inkling2ForConditionalGeneration`, the Small/Large class) |
+| `vllm/vllm-openai@sha256:c2dc759f...` (ours) | 0.1.dev25855+g7cb5dae22 | yes |
+(scripts and raw output: `competition/ft-inkling/eval/probe/`.)
+
+An organizer said on 5 Dec 2026 (#post-training, answering the same question from another team): "eval can use separate image (vllm one then)".
+So the eval uses a separate vLLM image, as allowed, and it has to be the upstream Mini build because Halo's build lacks the Mini model class.
