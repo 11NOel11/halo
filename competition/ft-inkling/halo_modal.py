@@ -50,7 +50,7 @@ def download():
     print(f"cached {MODEL} at {path}: {total / 1e9:.1f} GB")
 
 
-def _offline_cfg(data_path, out_dir, steps, lr, max_completion, kl_beta=0.0):
+def _offline_cfg(data_path, out_dir, steps, lr, max_completion, kl_beta=0.0, seed=42):
     import whitehalo as wh
     E = wh.ConfigEntry
     return wh.InlineConfig(
@@ -85,11 +85,12 @@ def _offline_cfg(data_path, out_dir, steps, lr, max_completion, kl_beta=0.0):
             E(key="save_only_model", value=True),
             E(key="report_to", value="none"),
             E(key="bf16", value=True),
+            E(key="seed", value=seed),
         ),
     )
 
 
-def _run_offline(rows_jsonl: str, name: str, steps: int, lr: float, max_completion: int, kl_beta: float = 0.0) -> int:
+def _run_offline(rows_jsonl: str, name: str, steps: int, lr: float, max_completion: int, kl_beta: float = 0.0, seed: int = 42) -> int:
     import os
     import whitehalo as wh
     from whitehalo.types import GrpoMode
@@ -98,7 +99,7 @@ def _run_offline(rows_jsonl: str, name: str, steps: int, lr: float, max_completi
     data = ROOT / "data" / f"{name}.jsonl"
     data.write_text(rows_jsonl)
     out = ROOT / "checkpoints" / name
-    res = wh.grpo(_offline_cfg(data, out, steps, lr, max_completion, kl_beta), mode=GrpoMode.OFFLINE)
+    res = wh.grpo(_offline_cfg(data, out, steps, lr, max_completion, kl_beta, seed), mode=GrpoMode.OFFLINE)
     volume.commit()
     print("return code", res.returncode)
     return res.returncode
@@ -110,8 +111,9 @@ def smoke_remote(rows_jsonl: str) -> int:
 
 
 @app.function(image=image, gpu="H200", volumes={"/mnt/halo": volume}, secrets=HF, timeout=10 * 3600)
-def train_remote(rows_jsonl: str, name: str, steps: int, lr: float, kl_beta: float = 0.0, max_completion: int = 8192) -> int:
-    return _run_offline(rows_jsonl, name, steps=steps, lr=lr, max_completion=max_completion, kl_beta=kl_beta)
+def train_remote(rows_jsonl: str, name: str, steps: int, lr: float, kl_beta: float = 0.0, max_completion: int = 8192, seed: int = 42) -> int:
+    print('training seed', seed)
+    return _run_offline(rows_jsonl, name, steps=steps, lr=lr, max_completion=max_completion, kl_beta=kl_beta, seed=seed)
 
 
 def _strip(path, limit=0):
@@ -133,8 +135,8 @@ def smoke(data: str = "data/smoke_offline.jsonl"):
 
 @app.local_entrypoint()
 def train(data: str = "data/train_offline.jsonl", name: str = "mini-evidence", steps: int = 60, lr: float = 1e-5,
-          kl_beta: float = 0.0, max_completion: int = 8192):
-    rc = train_remote.remote(_strip(data), name, steps, lr, kl_beta, max_completion)
+          kl_beta: float = 0.0, max_completion: int = 8192, seed: int = 42):
+    rc = train_remote.remote(_strip(data), name, steps, lr, kl_beta, max_completion, seed)
     raise SystemExit(rc)
 
 
@@ -281,3 +283,9 @@ def loopprobe(items: str = "data/loop_items.jsonl", passes: str = "1,2,3,4", ada
     res = loop_probe.remote(open(items).read(), [int(p) for p in passes.split(",")], adapter)
     json.dump(res, open(f"data/loop_probe_{tag}.json", "w"))
     print("saved", len(res["ids"]), "items")
+
+
+@app.local_entrypoint()
+def scale(src: str, dst: str, factor: float = 20.0):
+    """modal run halo_modal.py::scale --src checkpoints/X/checkpoint-N --dst checkpoints/X-x20 --factor 20"""
+    print(scale_adapter.remote(src, dst, factor))
