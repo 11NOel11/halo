@@ -19,11 +19,11 @@ Faster raw-text data preparation (tokenize, filter, pack, write) in Halo, with b
 
 ## Result
 
-rows per second over the whole pinned text sample, on 16 pinned CPUs: 2685.0 rows on the base commit (f872dce7), 3728.1 rows with the change, a
+rows per second over the whole pinned text sample, on 16 pinned CPUs: 2685.0 rows/s on the base commit (f872dce7), 3728.1 rows/s with the change, a
 1.389x speedup. Reference kit `compare.py run`, CPU only, 5 interleaved repeats per side after one warm-up launch each, noise
 margin 2.7%. Checks passed on every repeat: inputs, batch_digests, cold_launches, whole_launch.
 
-- whole sample: 2685.0 -> 3728.1 rows
+- whole sample: 2685.0 -> 3728.1 rows/s
 
 ## How to reproduce
 
