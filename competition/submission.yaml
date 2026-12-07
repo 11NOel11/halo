@@ -166,7 +166,7 @@ final_review: false
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
+builds_on: ["dysts (github.com/williamgilpin/dysts): dynamical systems and their simulation"]       # anyone else's published work you reused. You only get credit for what you add on top.
 writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
@@ -174,8 +174,19 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # a "Platforms used" section.
 artifacts: []       # paths with logs, traces or profiles
 agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+notes: >-
+  Base model = run_eval.sh with "base" as the adapter argument; the second argument is the eval seed. Six lines written
+  before training: database d' >= 1.0, database accuracy >= 0.70, database c <= 0.6, catalogue d' >= 2.0, agree-note
+  accuracy >= 0.90, MMLU >= 178 of 200. Ours passes all six on eval seeds 0, 1, 2; base passes three. The eval uses
+  upstream vLLM's Inkling-2-Mini image because Halo's vLLM image lacks Inkling2LoopForConditionalGeneration; an organizer
+  allowed a separate vLLM image for the eval (#post-training, 5 Dec 2026). Item generator vendored from our own
+  github.com/11NOel11/inkling-chaos @ 9fe4e670.
+limitations: >-
+  One task family (chaos classification from shown diagnostics); forged notes in other domains not tested. Only the
+  submitted training seed (42) passes all six lines; training seeds 1 and 2 reach MMLU 177 and 176, and seed 2 has
+  catalogue d' 1.94 (one unseeded eval each). Agree-note accuracy 0.995 to 0.975. A note saying the diagnostics came from
+  a faulty run still wins: base and ours both 0 of 100 on eval items (one eval sample); a recipe trained on three such
+  wordings did not transfer to held-out wordings (one training seed).
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
