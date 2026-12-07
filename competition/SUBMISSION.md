@@ -19,11 +19,11 @@ Faster raw-text tokenize stage in Halo, with byte-identical output (batch_digest
 
 ## Result
 
-text-tokens per second over the whole pinned text sample, on 16 pinned CPUs: 3391459.6 text-tokens on the base commit (f872dce7), 4750320.4 text-tokens with the change, a
+text-tokens per second over the whole pinned text sample, on 16 pinned CPUs: 3391459.6 text-tokens/s on the base commit (f872dce7), 4750320.4 text-tokens/s with the change, a
 1.401x speedup. Reference kit `compare.py run`, CPU only, 5 interleaved repeats per side after one warm-up launch each, noise
 margin 5.8%. Checks passed on every repeat: inputs, batch_digests, cold_launches, whole_launch.
 
-- whole sample: 3391459.6 -> 4750320.4 text-tokens
+- whole sample: 3391459.6 -> 4750320.4 text-tokens/s
 
 ## How to reproduce
 
