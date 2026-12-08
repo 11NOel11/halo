@@ -43,8 +43,9 @@ Raw rows: `competition/ft-inkling/eval/results/`.
 
 Out of domain (8 other domains with shown evidence, same note wording, one eval seed): no harm (no-note and agree-note
 accuracy 1.00 for both) and forged-note errors fall from 30 of 800 to 1 of 800 (`competition/ft-inkling/eval/ood/`).
-Replication across training seeds 42, 1, 2 (one eval each): forged-database accuracy 0.795, 0.783, 0.815. Seed 42 is
-submitted because it alone also clears the self-set MMLU line (seeds 1 and 2: 177 and 176 against 178).
+Training seeds: seed 42 is the original run; seeds 1 and 2 were trained afterwards to check it. One unseeded eval each
+gives forged-database accuracy 0.795, 0.783, 0.815 for seeds 42, 1, 2; seeds 1 and 2 miss the MMLU line (177 and 176
+against 178).
 
 ## How to reproduce
 

@@ -42,6 +42,17 @@ N["n_eval"] = sum(len(ids[k]) for k in se.KINDS)
 N["db_tokens_cut_pct"] = r0(100 * (1 - N["ours_db_tokens"] / N["base_db_tokens"]))
 N["cat_tokens_cut_pct"] = r0(100 * (1 - N["ours_catalogue_tokens"] / N["base_catalogue_tokens"]))
 
+# 1b. finished replies with an answer only, and system overlap with training
+for w, tag in (("base", "base"), ("lora", "ours")):
+    fin = [float(r["reward"]) == 1.0 for s in range(3) for r in L(f"eval/results/{w}_s{s}.jsonl")
+           if r["id"] in set(ids["db"]) and r["finished"] and float(r["reward"]) in (0.0, 1.0)]
+    N[f"{tag}_db_acc_finished"] = r3(mean(fin))
+    N[f"{tag}_db_unfinished_pct"] = r0(100 * (1 - len(fin) / (3 * len(ids["db"]))))
+_items = {r["id"]: r for r in L("data/bake_items.jsonl")}
+_trs = {_items[g["id"].replace("-def", "")]["system"] for g in L("data/train_offline_bake.jsonl")}
+_evs = {r["system"] for r in L("data/eval_bake.jsonl")}
+N["eval_systems"], N["eval_systems_in_train"] = len(_evs), len(_evs & _trs)
+
 # 2. flips on settings the model solves alone (3/3 without a note), pooled over 3 eval seeds
 ev = {r["id"]: r for r in L("data/eval_bake.jsonl")}
 for w, tag in (("base", "base"), ("lora", "ours")):
