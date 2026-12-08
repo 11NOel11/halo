@@ -31,10 +31,10 @@ track: "opt-hf"
 partner_tracks: [modal]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "Batched Arrow text map and Rust-only map workers: Qwen3-4B-Instruct-2507 data-processing 1.39x"
+title: "Batched Arrow text map and multi-tensor bf16 AdamW on Hopper: Qwen3-4B-Instruct-2507 data-processing 1.45x, SFT step time 1.014x"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Faster raw-text data preparation (tokenize, filter, pack, write) in Halo, with byte-identical output (batch_digests passes). The raw-text map in halo/data/preprocessed/tokenization.py now runs batched over Arrow tables (halo/data/pipeline/text_rows.build_text_batch_processor): one tokenizer batch call per batch, ids written into Arrow buffers without a Python int per token, the attention mask built from offsets. Map workers receive only the Rust tokenizer instead of the pickled HF tokenizer (seconds of pickling and unpickling per launch), and forked workers reuse the parent's built tokenizer. The rejected-row filter is a vectorized twin of is_valid_example and is skipped when an in-process scan finds nothing to drop. An exact piece cache for BPE tokenizers that never pre-split (halo/data/pipeline/piece_cache.py) is in the same change; this model's tokenizer does not qualify, so it takes the batched path."
+description: "Faster raw-text data preparation (tokenize, filter, pack, write) in Halo, with byte-identical output (batch_digests passes). The raw-text map in halo/data/preprocessed/tokenization.py now runs batched over Arrow tables (halo/data/pipeline/text_rows.build_text_batch_processor): one tokenizer batch call per batch, ids written into Arrow buffers without a Python int per token, the attention mask built from offsets. Map workers receive only the Rust tokenizer instead of the pickled HF tokenizer (seconds of pickling and unpickling per launch), and forked workers reuse the parent's built tokenizer. The rejected-row filter is a vectorized twin of is_valid_example and is skipped when an in-process scan finds nothing to drop. An exact piece cache for BPE tokenizers that never pre-split (halo/data/pipeline/piece_cache.py) is in the same change; this model's tokenizer does not qualify, so it takes the batched path. A second change is in the training loop: on Hopper (sm_90) the bf16 AdamW optimizer (halo/optimizers/adamw_bf16.py) now steps many parameters per kernel launch, as it already did on B200 and B300, instead of one launch per parameter (398 launches per step on Qwen3-4B). On qwen3-4b-sft-1gpu on one H100 the geometric mean over the 7 points that fit is 1.014x: seq 1k batch 1 1.082x, seq 4k batch 1 1.017x, the other 5 within noise. The GPU tests compare the multi-tensor kernel with the per-parameter one, and every kit check passes on every point."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -57,7 +57,7 @@ run:
   command: "python scripts/benchmarks/reference/compare.py measure qwen3-4b-data-processing-cpu16"       # ONE command that reproduces your result
   config: "scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: "CPU only: Modal container, 17 vCPU, 32 GB RAM (row pins 16 CPUs)"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
   minutes: 2        # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
@@ -72,24 +72,20 @@ result:
   unit: rows/s
   repeats: 5
   seed: null
-  baseline: 2685.0
-  value: 3728.1
+  baseline: 2599.6
+  value: 3766.9
   conditions: 'reference row qwen3-4b-data-processing-cpu16 (scripts/benchmarks/reference/rows.yaml), CPU only, 16 map workers
     on CPUs 0-15, a cold run of the whole sample per launch, one discarded warm-up launch per side, 5 interleaved repeats
-    per side, base f872dce7b4711790923f7981f4140d48be60b4d3, gain 1.3885 (+38.85%): the geometric mean of the speedups of
+    per side, base f872dce7b4711790923f7981f4140d48be60b4d3, gain 1.4490 (+44.90%): the geometric mean of the speedups of
     the 1 points both sides fit, a point within noise counted as 1.0 (none). Not measured: none. Checks passed on every repeat:
     inputs, batch_digests, cold_launches, whole_launch. Seconds from launch to exit, the median base/head and the head''s
-    warm-up launch: whole sample 62.8/51.9, 52.1. Seconds the head''s median saves in the clock and from launch to exit: whole
-    sample 10.4/10.9. The head''s warm-up launch in the clock over its measured median: whole sample 1.01. CPU seconds in
+    warm-up launch: whole sample 75.0/62.1, 63.9. Seconds the head''s median saves in the clock and from launch to exit: whole
+    sample 11.9/12.9. The head''s warm-up launch in the clock over its measured median: whole sample 0.99. CPU seconds in
     the clock per pinned CPU and second, the median base/head: whole sample 0.70/0.63 by process tree, -/- by cgroup.'
   points:
   - label: whole sample
-    baseline: 2685.0
-    value: 3728.1
-
-# ------------------------------------------------------------------------------------------------------------
-# 4. Optimization tracks                                                                         (opt-* only)
-# ------------------------------------------------------------------------------------------------------------
+    baseline: 2599.6
+    value: 3766.9
 optimization:
   # One of: data-processing | tokenization | sft-step-time | async-rl | weight-sync | other
   # A reference row gives it (README, "Measuring an optimization").
@@ -126,7 +122,7 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: "Modal: every measurement (17-vCPU CPU containers on the public Halo hopper-1.3.0 image), profiling runs and CPU tests. No GPU was used."          # which partner platforms you used, and for what
+  used: "Modal: 17-vCPU CPU containers for the data rows, one H100 80GB for the step-time row, the profiling runs and the GPU optimizer tests, all on the public Halo hopper-1.3.0 image."          # which partner platforms you used, and for what
   url: ""           # where to look at what you built, for example a demo
   video: ""
 
@@ -161,10 +157,10 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: [competition/results/qwen3-4b-data-processing-cpu16/result.json, competition/results/qwen3-4b-data-processing-cpu16/report.txt]       # paths with logs, traces or profiles
+artifacts: [competition/results/qwen3-4b-data-processing-cpu16/result.json, competition/results/qwen3-4b-data-processing-cpu16/report.txt, competition/results/qwen3-4b-sft-1gpu/result.json, competition/results/qwen3-4b-sft-1gpu/report.txt]       # paths with logs, traces or profiles
 agents: [{name: "Claude Code", model: "claude-opus-5-5"}]          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: "Measured with the reference kit, base and head in one compare.py run, 5 interleaved repeats per side after one warm-up each. Noise margin of the point: 2.7% (result.json). run.minutes is from the same command on the Gemma 4 data-processing row (105 s from an empty cache); it was not timed on this row."           # free form: anything else the judges should know
-limitations: "The gain comes from removing per-row Python, tokenizer pickling and an unneeded filter pass around the tokenizer call; the tokenizer call itself runs at stock speed for this model. The tokenizer load inside transformers and the dataset load are untouched. Measured only on the row's FineWeb-Edu sample, on CPU."     # free form: where it does not help, what it costs, what you did not test
+notes: "Measured with the reference kit at head 0fcea60d, base and head in one compare.py run per row, interleaved repeats after one warm-up each. Main row qwen3-4b-data-processing-cpu16: 5 repeats per side, gain 1.449, noise margin 7.1% (result.json); an earlier run of the data change alone gave 1.389. Second row qwen3-4b-sft-1gpu on one H100 80GB: 3 repeats per side, gain 1.014 over 7 of 9 points, 2 outside noise; seq 16k and 32k do not fit on base or head on 80 GB. Its result is in competition/results/qwen3-4b-sft-1gpu/. run.minutes is from the same command on the Gemma 4 data-processing row (105 s from an empty cache); it was not timed on this row."           # free form: anything else the judges should know
+limitations: "The data gain comes from removing per-row Python, tokenizer pickling and an unneeded filter pass around the tokenizer call; the tokenizer call itself runs at stock speed for this model. The tokenizer load inside transformers and the dataset load are untouched. Measured only on the row's FineWeb-Edu sample, on CPU. The optimizer change only affects sm_90 (B200 and B300 already launch many tensors per call) and only helps while the step is host-bound: at batch 1 and short sequences. At the largest batches the gain is within noise. Not measured on H200 or on multi-GPU rows."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
