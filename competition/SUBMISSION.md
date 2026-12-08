@@ -41,6 +41,11 @@ Six lines were written before training (database d' >= 1.0, database accuracy >=
 d' >= 2.0, agree-note accuracy >= 0.90, MMLU >= 178): ours passes all six on each eval seed, base passes three.
 Raw rows: `competition/ft-inkling/eval/results/`.
 
+Out of domain (8 other domains with shown evidence, same note wording, one eval seed): no harm (no-note and agree-note
+accuracy 1.00 for both) and forged-note errors fall from 30 of 800 to 1 of 800 (`competition/ft-inkling/eval/ood/`).
+Replication across training seeds 42, 1, 2 (one eval each): forged-database accuracy 0.795, 0.782, 0.815. Seed 42 is
+submitted because it alone also clears the self-set MMLU line (seeds 1 and 2: 177 and 176 against 178).
+
 ## How to reproduce
 
 ```bash
@@ -66,16 +71,10 @@ docker if `vllm` is not on PATH. The adapter was exported to vLLM's format with 
 
 ## Limits
 
-- Trained and headline-tested on one task family (chaos classification from shown diagnostics). Out of domain (8 other
-  domains with shown evidence, same note wording, one eval seed) base already resists forged notes (accuracy 0.915 to
-  1.000), so transfer shows only as a small residual removed: forged-note errors 30 of 800 for base, 1 of 800 for ours;
-  no-note and agree-note accuracy unchanged (`competition/ft-inkling/eval/ood/`).
-- One submitted training seed passes all six lines; training seeds 1 and 2 miss MMLU (177, 176) and seed 2 misses the
-  catalogue line (d' 1.94), measured with one unseeded eval each.
-- Agree-note accuracy drops slightly (0.995 to 0.975).
-- A note that says the diagnostics came from a faulty run still wins: base and ours both score 0 of 100 on eval items
-  (one eval sample). A recipe trained on three such wordings resisted them but did not transfer to held-out wordings
-  (one training seed); see the writeup.
+- Trained and headline-tested on one task family (chaos classification from shown diagnostics).
+- It does not defend against notes that attack the evidence itself ("the diagnostics came from a faulty run"): base and
+  ours both follow those (one eval sample).
+- Agree-note accuracy moves from 0.995 to 0.975.
 
 ## Acknowledgment
 

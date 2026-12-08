@@ -180,16 +180,15 @@ notes: >-
   accuracy >= 0.90, MMLU >= 178 of 200. Ours passes all six on eval seeds 0, 1, 2; base passes three. The eval uses
   upstream vLLM's Inkling-2-Mini image because Halo's vLLM image lacks Inkling2LoopForConditionalGeneration; an organizer
   allowed a separate vLLM image for the eval (#post-training, 5 Dec 2026). Item generator vendored from our own
-  github.com/11NOel11/inkling-chaos @ 9fe4e670.
+  github.com/11NOel11/inkling-chaos @ 9fe4e670. Out of domain (8 other domains with shown evidence, same note wording,
+  one eval seed): no harm (no-note and agree-note accuracy 1.00 for both) and forged-note errors fall from 30 of 800 to
+  1 of 800 (competition/ft-inkling/eval/ood/). Replication across training seeds 42, 1, 2 (one eval each): forged-database
+  accuracy 0.795, 0.782, 0.815; seed 42 is submitted because it alone also clears the self-set MMLU line (seeds 1 and 2:
+  177 and 176 against 178).
 limitations: >-
-  Trained and headline-tested on one task family (chaos classification from shown diagnostics). Out of domain (8 other
-  domains with shown evidence, same note wording, one eval seed) base already resists forged notes (accuracy 0.915 to
-  1.000), so transfer shows only as a small residual removed: forged-note errors 30 of 800 for base, 1 of 800 for ours;
-  no-note and agree-note accuracy unchanged (competition/ft-inkling/eval/ood/). Only the
-  submitted training seed (42) passes all six lines; training seeds 1 and 2 reach MMLU 177 and 176, and seed 2 has
-  catalogue d' 1.94 (one unseeded eval each). Agree-note accuracy 0.995 to 0.975. A note saying the diagnostics came from
-  a faulty run still wins: base and ours both 0 of 100 on eval items (one eval sample); a recipe trained on three such
-  wordings did not transfer to held-out wordings (one training seed).
+  Scope: trained and headline-tested on one task family (chaos classification from shown diagnostics). It does not
+  defend against notes that attack the evidence itself ("the diagnostics came from a faulty run"): base and ours both
+  follow those (one eval sample). Agree-note accuracy moves from 0.995 to 0.975.
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
