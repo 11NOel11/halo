@@ -66,7 +66,10 @@ docker if `vllm` is not on PATH. The adapter was exported to vLLM's format with 
 
 ## Limits
 
-- One task family (chaos classification from shown diagnostics). Forged notes in other domains are not tested.
+- Trained and headline-tested on one task family (chaos classification from shown diagnostics). Out of domain (8 other
+  domains with shown evidence, same note wording, one eval seed) base already resists forged notes (accuracy 0.915 to
+  1.000), so transfer shows only as a small residual removed: forged-note errors 30 of 800 for base, 1 of 800 for ours;
+  no-note and agree-note accuracy unchanged (`competition/ft-inkling/eval/ood/`).
 - One submitted training seed passes all six lines; training seeds 1 and 2 miss MMLU (177, 176) and seed 2 misses the
   catalogue line (d' 1.94), measured with one unseeded eval each.
 - Agree-note accuracy drops slightly (0.995 to 0.975).

@@ -182,7 +182,10 @@ notes: >-
   allowed a separate vLLM image for the eval (#post-training, 5 Dec 2026). Item generator vendored from our own
   github.com/11NOel11/inkling-chaos @ 9fe4e670.
 limitations: >-
-  One task family (chaos classification from shown diagnostics); forged notes in other domains not tested. Only the
+  Trained and headline-tested on one task family (chaos classification from shown diagnostics). Out of domain (8 other
+  domains with shown evidence, same note wording, one eval seed) base already resists forged notes (accuracy 0.915 to
+  1.000), so transfer shows only as a small residual removed: forged-note errors 30 of 800 for base, 1 of 800 for ours;
+  no-note and agree-note accuracy unchanged (competition/ft-inkling/eval/ood/). Only the
   submitted training seed (42) passes all six lines; training seeds 1 and 2 reach MMLU 177 and 176, and seed 2 has
   catalogue d' 1.94 (one unseeded eval each). Agree-note accuracy 0.995 to 0.975. A note saying the diagnostics came from
   a faulty run still wins: base and ours both 0 of 100 on eval items (one eval sample); a recipe trained on three such
