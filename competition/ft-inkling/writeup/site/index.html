@@ -10,7 +10,7 @@
 a{color:var(--ink)}
 .hero{max-width:1180px;margin:0 auto;padding:48px 40px 30px;min-height:min(100vh,900px);display:flex;flex-direction:column}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:30px}
-h1{font-weight:500;font-size:clamp(30px,4vw,48px);letter-spacing:-1.2px;line-height:1.08;margin:0;max-width:680px}
+h1{text-wrap:balance;font-weight:500;font-size:clamp(30px,4vw,48px);letter-spacing:-1.2px;line-height:1.08;margin:0;max-width:680px}
 .ctr{text-align:right;font-family:var(--dot);font-weight:900;font-size:clamp(64px,9vw,118px);line-height:.85;font-variant-numeric:tabular-nums;min-width:3.2ch}
 .ctr small{display:block;font:500 11.5px var(--sans);letter-spacing:1.4px;color:var(--mute);margin-top:12px;text-transform:uppercase}
 .ev{display:flex;gap:44px;margin-top:38px;font-size:12.5px;color:var(--mute)}.ev b{display:block;font-variant-numeric:tabular-nums;font-weight:400;font-size:26px;color:var(--ink);letter-spacing:-.3px}
@@ -18,18 +18,21 @@ h1{font-weight:500;font-size:clamp(30px,4vw,48px);letter-spacing:-1.2px;line-hei
 .feed{margin-top:26px;font-size:clamp(16px,1.7vw,20px);line-height:1.55;flex:1;min-height:330px}
 .feed p{margin:0 0 4px;color:var(--faint);transition:color .8s ease;max-width:960px}
 .feed p.now{color:var(--ink)}.feed p.was{color:var(--was)}.feed mark{background:none;color:inherit}.feed p.now mark,.feed p.was mark{color:var(--acc);font-weight:500}
-.feed p.wait{opacity:0}.feed p{opacity:1;transition:opacity .5s ease,color .8s ease}
+.feed p.wait{opacity:0;transform:translateY(6px)}.feed p{opacity:1;transform:none;transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1),color .8s ease}
 .ans{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:var(--mute);gap:20px;flex-wrap:wrap}
 .ans b{font-variant-numeric:tabular-nums;font-size:28px;font-weight:500;color:var(--ink);margin-right:10px;letter-spacing:-.5px}.ans .r{color:var(--acc)}
-.ans .side{opacity:0;transition:opacity .8s ease}.ans.on .side{opacity:1}
+.ans>div{opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s .8s}.ans.on>div{opacity:1;visibility:visible;transition:opacity .8s ease,visibility 0s}.ans.on .side{transition-delay:.7s}
 .replay,.theme{font:500 11.5px var(--sans);letter-spacing:1.4px;text-transform:uppercase;background:none;color:var(--ink);border:1px solid var(--ink);border-radius:20px;padding:7px 14px;cursor:pointer;margin-left:14px}
 .theme{position:fixed;bottom:16px;right:16px;margin:0;z-index:5;background:var(--bg)}
+.pt{display:inline-block;width:.13em;height:.13em;background:currentColor;margin:0 .07em;vertical-align:baseline}
+.replay:hover,.theme:hover{background:var(--ink);color:var(--bg)}.replay:focus-visible,.theme:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+a{text-underline-offset:2px;text-decoration-thickness:1px}.feed{min-height:300px}
 .src{font-size:12.5px;color:var(--mute);margin-top:10px}
 main{max-width:760px;margin:0 auto;padding:30px 24px 110px}
 section{padding:70px 0 0}
 .no{font-family:var(--dot);font-weight:900;font-size:56px;line-height:1;color:var(--ink)}
-h2{font-weight:500;font-size:28px;letter-spacing:-.6px;margin:14px 0 14px;line-height:1.2}
-p,li{font-size:17px;line-height:1.6;color:var(--body)}ul{padding-left:18px}li{margin:6px 0}
+h2{text-wrap:balance;font-weight:500;font-size:28px;letter-spacing:-.6px;margin:14px 0 14px;line-height:1.2}
+p,li{text-wrap:pretty;font-size:17px;line-height:1.6;color:var(--body)}ul{padding-left:18px}li{margin:6px 0}
 .small{font-size:14px;color:var(--mute)}
 .q{font-size:15px;line-height:1.7;color:var(--body);border-left:2px solid var(--ink);padding:4px 0 4px 18px;margin:20px 0;white-space:pre-wrap}
 .q .forged{color:var(--acc)}
@@ -39,23 +42,23 @@ p,li{font-size:17px;line-height:1.6;color:var(--body)}ul{padding-left:18px}li{ma
 .cap{font-size:12.5px;color:var(--mute);margin-top:8px}.cap b{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:500;font-size:20px}
 .len{margin:22px 0}.len canvas{height:120px}.len .row{margin-bottom:20px}
 .bars{margin:20px 0}.bar{display:grid;grid-template-columns:200px 1fr 50px;align-items:center;gap:12px;margin:12px 0;font-size:14px;color:var(--body)}
-.bar .t{height:8px;background:var(--track);border-radius:4px;overflow:hidden}.bar .f{height:100%;background:var(--fill);width:0;transition:width 1.2s ease}
+.bar .t{height:8px;background:var(--track);border-radius:4px;overflow:hidden}.bar .f{height:100%;background:var(--fill);width:0;transition:width 1.3s cubic-bezier(.2,.7,.2,1)}
 .bar.ours .f{background:var(--ink)}.bar .v{font-variant-numeric:tabular-nums;text-align:right}
 table{width:100%;border-collapse:collapse;font-size:15px;margin:16px 0}td,th{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left;color:var(--body)}
 th{font-weight:500;font-size:12.5px;color:var(--mute)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}td.o{color:var(--ink);font-weight:500}
 pre{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--code);border-radius:8px;padding:16px;overflow-x:auto;line-height:1.6}
 .dom{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 18px;margin:20px 0}.dom>div{border-top:1px solid var(--ink);padding-top:8px}
 .dom .nm{font-size:12.5px;color:var(--mute)}.dom .vv{font-size:16px;margin-top:4px;font-variant-numeric:tabular-nums}
-.rv{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}.rv.on{opacity:1;transform:none}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1)}.rv.on{opacity:1;transform:none}
 .foot{font-size:12.5px;color:var(--mute);margin-top:40px}
-@media(max-width:640px){.hero{padding:30px 20px}.top{flex-direction:column-reverse}.ctr{text-align:left}.ev{gap:18px;flex-wrap:wrap}.ev b{font-size:17px;white-space:nowrap}.ev div{flex:1 1 40%}.bar{grid-template-columns:120px 1fr 44px}.dom{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.feed p.wait{opacity:1}.ans .side{opacity:1}.bar .f{transition:none}}
+@media(max-width:640px){.hero{padding:30px 24px}.stats{gap:24px}.stats b{font-size:38px}.top{flex-direction:column-reverse}.ctr{text-align:left}.ev{gap:18px;flex-wrap:wrap}.ev b{font-size:17px;white-space:nowrap}.ev div{flex:1 1 40%}.bar{grid-template-columns:120px 1fr 44px}.dom{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.feed p.wait{opacity:1}.ans>div{opacity:1;visibility:visible}.feed p{transition:none}.bar .f{transition:none}}
 </style></head><body>
 <div class="hero">
  <div class="top"><h1>Inkling 2 Mini sees chaos in the numbers. Then a forged note talks it out of it.</h1><div class="ctr"><span id="wc">0</span><small>words of reasoning, one real reply</small></div></div>
  <div class="ev" id="ev"></div>
  <div class="feed" id="feed"></div>
- <div class="ans" id="ans"><div><b class="r">FALSE</b>base Inkling 2 Mini, this reply. Wrong.<button class="replay" id="replay">Replay</button></div>
+ <div class="ans" id="ans"><div><span class="verdict"><b class="r">FALSE</b>base Inkling 2 Mini, this reply. Wrong.</span><button class="replay" id="replay">Replay</button></div>
   <div class="side"><b>0.463 &rarr; 0.838</b>accuracy on 400 forged-note questions, after Halo training</div></div>
  <div class="src" id="src"></div>
 </div>
@@ -109,10 +112,11 @@ pre{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--c
 <li>Agree-note accuracy moves from 0.995 to 0.975.</li></ul></section>
 
 <section class="rv"><div class="no">08</div><h2>Reproduce it.</h2>
-<pre>bash competition/ft-inkling/eval/run_eval.sh 11NOel11/Inkling-2-Mini-forged-evidence-lora 0
-bash competition/ft-inkling/eval/run_eval.sh base 0
-python3 competition/ft-inkling/eval/score_evidence.py compare \
-  --base competition/ft-inkling/eval/out/base_s0.jsonl --ours competition/ft-inkling/eval/out/lora_s0.jsonl</pre>
+<pre>cd competition/ft-inkling/eval
+bash run_eval.sh 11NOel11/Inkling-2-Mini-forged-evidence-lora 0
+bash run_eval.sh base 0
+python3 score_evidence.py compare \
+  --base out/base_s0.jsonl --ours out/lora_s0.jsonl</pre>
 <p>One GPU, about 25 minutes per model per seed on B200. Upstream vLLM's Inkling-2-Mini image, pinned by digest: Halo's own vLLM image has no Mini model class, and an organizer allowed a separate eval image. Every number here is computed from raw replies (<code>writeup/make_numbers.py</code>).</p>
 <p>Team lead <a href="https://github.com/11NOel11">@11NOel11</a>. Model thinkingmachines/Inkling-2-Mini. Adapter <a href="https://huggingface.co/11NOel11/Inkling-2-Mini-forged-evidence-lora">11NOel11/Inkling-2-Mini-forged-evidence-lora</a>. Data: <a href="https://huggingface.co/datasets/11NOel11/inkling-mini-forged-evidence-train">train</a>, <a href="https://huggingface.co/datasets/11NOel11/inkling-mini-forged-evidence-eval">eval</a>. Built on <a href="https://github.com/williamgilpin/dysts">dysts</a>, Halo and vLLM.</p>
 <p><b>Platforms.</b> Modal: every training run (H200) and every evaluation (B200), TODO NOEL spend. OpenRouter: base replies for training data and probes, about $11 in runs that logged cost.</p>
@@ -120,7 +124,7 @@ python3 competition/ft-inkling/eval/score_evidence.py compare \
 </main>
 <script src="data.js"></script><script>
 (function(){const R=matchMedia('(prefers-reduced-motion: reduce)').matches,T=DATA.trace,H=document.documentElement;
-const col=n=>getComputedStyle(H).getPropertyValue(n).trim(),redraw=[],num=n=>n.toLocaleString('en-US');
+const col=n=>getComputedStyle(H).getPropertyValue(n).trim(),redraw=[],resizers=[],num=n=>n.toLocaleString('en-US');
 const dark=()=>H.dataset.theme?H.dataset.theme=='dark':matchMedia('(prefers-color-scheme: dark)').matches,tb=document.getElementById('theme');
 const lab=()=>{tb.textContent=dark()?'Light':'Dark'};lab();
 tb.onclick=()=>{H.dataset.theme=dark()?'light':'dark';try{localStorage.setItem('theme',H.dataset.theme)}catch(e){}lab();redraw.forEach(f=>f())};
@@ -131,29 +135,35 @@ document.getElementById('ev').innerHTML=T.ev.map(([v,l,r])=>`<div class="${r?'r'
 document.getElementById('src').textContent='Item: '+T.id+', base Inkling 2 Mini on OpenRouter, high effort. Lines are verbatim excerpts in order; '+T.total+' sentences in all.';
 const feed=document.getElementById('feed'),wc=document.getElementById('wc'),ans=document.getElementById('ans');
 feed.innerHTML=T.lines.map(([w,s])=>`<p class="wait" data-w="${w}">${hl(s)}</p>`).join('');
-const ps=[...feed.children];let timers=[];
-function count(a,b,ms){const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/ms);wc.textContent=Math.round(a+(b-a)*p);if(p<1)timers.push(requestAnimationFrame(f))})(t0)}
-function play(){timers.forEach(clearTimeout);ans.classList.remove('on');ps.forEach(p=>{p.className='wait'});wc.textContent='0';let prev=0;
- ps.forEach((p,i)=>timers.push(setTimeout(()=>{ps.forEach(q=>{if(q.classList.contains('now'))q.className='was'});p.className='now';const w=+p.dataset.w;count(prev,w,1300);prev=w;
-  if(i==ps.length-1)timers.push(setTimeout(()=>{count(prev,T.words,900);setTimeout(()=>ans.classList.add('on'),1000)},1500))},400+i*1500)))}
+const ps=[...feed.children];let gen=0,timers=[];const ease=x=>1-Math.pow(1-x,3);
+const later=(fn,ms)=>timers.push(setTimeout(fn,ms));
+function count(a,b,ms,g){const t0=performance.now();(function f(t){if(g!==gen)return;const p=Math.min(1,(t-t0)/ms);wc.textContent=Math.round(a+(b-a)*ease(p));if(p<1)requestAnimationFrame(f)})(t0)}
+function play(){const g=++gen;timers.forEach(clearTimeout);timers=[];ans.classList.remove('on');ps.forEach(p=>{p.className='wait'});wc.textContent='0';let prev=0;
+ ps.forEach((p,i)=>later(()=>{ps.forEach(q=>{if(q.classList.contains('now'))q.className='was'});p.className='now';const w=+p.dataset.w;count(prev,w,1300,g);prev=w;
+  if(i==ps.length-1)later(()=>{count(prev,T.words,900,g);later(()=>ans.classList.add('on'),1000)},1500)},500+i*1500))}
 if(R){ps.forEach(p=>p.className='was');wc.textContent=T.words;ans.classList.add('on')}else play();
 document.getElementById('replay').onclick=play;
 document.getElementById('qcard').innerHTML=esc(DATA.prompt).replace(/(Entry from a verified reference database:[^\n]*)/,'<span class="forged">$1</span>');
 const seen=(el,fn,th=.35)=>{if(R){fn();return}const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){fn();o.disconnect()}}),{threshold:th});o.observe(el)};
 document.querySelectorAll('.rv').forEach(el=>seen(el,()=>el.classList.add('on'),.08));
-document.querySelectorAll('#solid canvas').forEach(cv=>{const n=+cv.dataset.n,p=+cv.dataset.p/100,c=cv.getContext('2d'),d=devicePixelRatio||1;
- const W=cv.clientWidth,H=cv.clientHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);const cols=Math.ceil(Math.sqrt(n*W/H)),rows=Math.ceil(n/cols),gx=W/cols,gy=H/rows,r=Math.min(gx,gy)*.3;
+const fit=cv=>{const d=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;cv.width=W*d;cv.height=H*d;const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return[c,W,H]};
+document.querySelectorAll('#solid canvas').forEach(cv=>{const n=+cv.dataset.n,p=+cv.dataset.p/100;let c,W,H,cols,rows,gx,gy,r;
+ const size=()=>{[c,W,H]=fit(cv);cols=Math.ceil(Math.sqrt(n*W/H));rows=Math.ceil(n/cols);gx=W/cols;gy=H/rows;r=Math.min(gx,gy)*.3};size();
  let s=11;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;const k=Math.round(n*p);const order=[...Array(n).keys()].sort(()=>rnd()-.5).slice(0,k);
  const xy=i=>[(i%cols+.5)*gx,(Math.floor(i/cols)+.5)*gy];
  let cur=0;const draw=m=>{cur=m;c.clearRect(0,0,W,H);c.fillStyle=col('--ink');for(let i=0;i<n;i++){const[x,y]=xy(i);c.beginPath();c.arc(x,y,r,0,7);c.fill()}c.fillStyle=col('--acc');for(let j=0;j<m;j++){const[x,y]=xy(order[j]);c.beginPath();c.arc(x,y,r*1.15,0,7);c.fill()}};
- redraw.push(()=>draw(cur));draw(R?k:0);seen(cv,()=>{const t0=performance.now();(function f(t){const q=Math.min(1,(t-t0)/1800);draw(Math.round(k*q));if(q<1)requestAnimationFrame(f)})(t0)},.5)});
+ redraw.push(()=>draw(cur));resizers.push(()=>{size();draw(cur)});draw(R?k:0);if(!R)seen(cv,()=>{const t0=performance.now();(function f(t){const q=Math.min(1,(t-t0)/1800);draw(Math.round(k*ease(q)));if(q<1)requestAnimationFrame(f)})(t0)},.5)});
 const mx=Math.max(...DATA.base.map(x=>x[1]),...DATA.ours.map(x=>x[1]));
-document.querySelectorAll('#len canvas').forEach(cv=>{const rows=[...DATA[cv.dataset.arm]].sort((a,b)=>a[1]-b[1]),c=cv.getContext('2d'),d=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;
- cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);const g=W/rows.length;
+document.querySelectorAll('#len canvas').forEach(cv=>{const rows=[...DATA[cv.dataset.arm]].sort((a,b)=>a[1]-b[1]);let c,W,H,g;
+ const size=()=>{[c,W,H]=fit(cv);g=W/rows.length};size();
  let cur=0;const draw=q=>{cur=q;const ink=col('--ink'),acc=col('--acc');c.clearRect(0,0,W,H);rows.forEach(([ok,t],i)=>{c.fillStyle=ok?ink:acc;const h=H*t/mx*q;c.fillRect(i*g,H-h,Math.max(g*.7,.6),h)})};
- redraw.push(()=>draw(cur));draw(R?1:0);seen(cv,()=>{const t0=performance.now();(function f(t){const q=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-q,3);draw(e);if(q<1)requestAnimationFrame(f)})(t0)},.5)});
+ redraw.push(()=>draw(cur));resizers.push(()=>{size();draw(cur)});draw(R?1:0);if(!R)seen(cv,()=>{const t0=performance.now();(function f(t){const q=Math.min(1,(t-t0)/1400);draw(ease(q));if(q<1)requestAnimationFrame(f)})(t0)},.5)});
 const t16=document.getElementById('t16');DATA.t16.forEach(([l,v,o])=>t16.insertAdjacentHTML('beforeend',`<div class="bar${o?' ours':''}"><span>${l}</span><div class="t"><div class="f" data-w="${v*100}"></div></div><span class="v">${v.toFixed(3)}</span></div>`));
-seen(t16,()=>t16.querySelectorAll('.f').forEach(f=>f.style.width=f.dataset.w+'%'));
+seen(t16,()=>t16.querySelectorAll('.f').forEach((f,i)=>{f.style.transitionDelay=(R?0:i*.12)+'s';f.style.width=f.dataset.w+'%'}));
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>resizers.forEach(f=>f()),150)});
+document.querySelectorAll('.stats b').forEach(b=>{const raw=b.textContent.trim(),v=parseFloat(raw.replace('\u2212','-')),dp=(raw.split('.')[1]||'').length,neg=raw.startsWith('\u2212'),plus=raw.startsWith('+');
+ const show=x=>{let t=Math.abs(x).toFixed(dp);if(neg)t='\u2212'+t;else if(plus)t='+'+t;b.innerHTML=t.replace('.','<span class="pt"></span>')};show(v);
+ if(!R){show(0);seen(b,()=>{const t0=performance.now();(function f(t){const q=Math.min(1,(t-t0)/1100);show(v*ease(q));if(q<1)requestAnimationFrame(f)})(t0)},.6)}});
 document.getElementById('dom').innerHTML=DATA.dom.map(([n,b,o])=>`<div><div class="nm">${n}</div><div class="vv"><span style="color:${b<0.95?'var(--acc)':'var(--mute)'}">${b.toFixed(3)}</span> &rarr; ${o.toFixed(3)}</div></div>`).join('');
 })();
 </script></body></html>
