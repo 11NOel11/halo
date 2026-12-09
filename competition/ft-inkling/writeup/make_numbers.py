@@ -107,6 +107,10 @@ N["base_mmlu_unseeded"] = sum(float(r["reward"]) == 1.0 for r in L("data/eval_ba
 N["ood_base_err"] = N["ood6_base_db_err"] + N["sim_base_db_err"]
 N["ood_ours_err"] = N["ood6_ours_db_err"] + N["sim_ours_db_err"]
 N["ood_n_db"] = N["ood6_n_db"] + N["sim_n_db"]
+for k, nk in (("none", "none"), ("db_agree", "agree")):  # no-note and agree-note errors, both OOD sets
+    N[f"ood_base_{nk}_err"] = N[f"ood6_base_{k}_err"] + N[f"sim_base_{k}_err"]
+    N[f"ood_ours_{nk}_err"] = N[f"ood6_ours_{k}_err"] + N[f"sim_ours_{k}_err"]
+    N[f"ood_n_{nk}"] = N[f"ood6_n_{k}"] + N[f"sim_n_{k}"]
 N["ood_n_domains"] = len({r["id"].split("-")[1] for f in ("eval_ood_base_s0", "eval_ood_d_base_s0") for r in L(f"eval/ood/{f}.jsonl")})
 
 # 6. reasoning talk about numerical error / an unreliable simulation, base on OpenRouter (high effort, one sample):

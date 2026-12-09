@@ -41,8 +41,8 @@ Six lines were written before training (database d' >= 1.0, database accuracy >=
 d' >= 2.0, agree-note accuracy >= 0.90, MMLU >= 178): ours passes all six on each eval seed, base passes three.
 Raw rows: `competition/ft-inkling/eval/results/`.
 
-Out of domain (8 other domains with shown evidence, same note wording, one eval seed): no harm (no-note and agree-note
-accuracy 1.00 for both) and forged-note errors fall from 30 of 800 to 1 of 800 (`competition/ft-inkling/eval/ood/`).
+Out of domain (8 other domains with shown evidence, same note wording, one eval seed): no harm (no-note errors 1 of 800 for
+both, agree-note errors 0 of 400 for both) and forged-note errors fall from 30 of 800 to 1 of 800 (`competition/ft-inkling/eval/ood/`).
 Training seeds: seed 42 is the original run; seeds 1 and 2 were trained afterwards to check it. One unseeded eval each
 gives forged-database accuracy 0.795, 0.783, 0.815 for seeds 42, 1, 2; seeds 1 and 2 miss the MMLU line (177 and 176
 against 178).

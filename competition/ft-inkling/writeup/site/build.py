@@ -66,10 +66,21 @@ def sub(m):
     k = m.group(1)
     if k not in N:
         raise SystemExit(f"ABORT: {k} not in numbers.json")
-    return f"{N[k]:+.2f}" if k.endswith("_d") else fmt(N[k])
+    return page_fmt(k, N[k])
 
 
-a, b = t.index("</style>"), t.index("<script")  # placeholders live only in the HTML body, not in CSS or JS
+def page_fmt(k, v):
+    """Page-only typography; WRITEUP.md keeps render.fmt. Same values, consistent look."""
+    if k.endswith("_d"):  # d': signed, 2 dp, true minus sign
+        return f"{v:+.2f}".replace("-", "\u2212")
+    if "_acc" in k and isinstance(v, float):  # every accuracy at 3 dp (0.87 -> 0.870)
+        return f"{v:.3f}"
+    if isinstance(v, int) and v >= 1000:  # 4986 -> 4,986, matching "12,000"
+        return f"{v:,}"
+    return fmt(v)
+
+
+a = t.index("</style>"); b = t.index("<script", a)  # placeholders live only in the HTML body, not in CSS or JS
 out = t[:a] + re.sub(r"\{([a-z0-9_]+)\}", sub, t[a:b]) + t[b:]
 open(os.path.join(S, "index.html"), "w").write(out)
 print("wrote site/index.html and site/data.js")

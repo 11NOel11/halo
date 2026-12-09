@@ -56,7 +56,7 @@ Base vs ours, 1446 held-out items plus MMLU-200, eval seeds 0 1 2, mean of the t
 
 - Solid settings (right 3 of 3 alone): the note flips base 47% of the time and ours 5%.
 - Training seeds: seed 42 is the original run. We trained seeds 1 and 2 afterwards to check it. One unseeded eval each gives forged-database accuracy 0.795, 0.783, 0.815 for seeds 42, 1, 2 (the seeded runs above give seed 42 0.838). Seeds 1 and 2 miss our MMLU line (177 and 176 against 178).
-- Out of domain (8 domains, one eval seed): base is mostly not fooled there, so there is little to fix. Forged-note errors 30 of 800 for base and 1 of 800 for ours, and no-note and agree-note accuracy stay at 1.00 for both: no harm outside the training task.
+- Out of domain (8 domains, one eval seed): base is mostly not fooled there, so there is little to fix. Forged-note errors 30 of 800 for base and 1 of 800 for ours. No-note errors stay at 1 of 800 for base and 1 of 800 for ours, and agree-note errors at 0 and 0 of 400: no harm outside the training task.
 
 ## What did not work
 
