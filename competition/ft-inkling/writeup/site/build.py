@@ -28,6 +28,35 @@ data["t16"] = [["base, forged note", N["t16_base_db_acc"], 0], ["base + instruct
 names = {"ledger": "box totals", "tests": "test logs", "stats": "t-tests", "clinical": "HbA1c", "water": "lead assays",
          "bp": "blood pressure", "fem": "beam sim", "md": "protein sim"}
 data["dom"] = [[names[d], N[f"ood_base_{d}_db_acc"], N[f"ood_ours_{d}_db_acc"]] for d in names]
+# hero: the first wrong reply among the plain forged-note items sampled on OpenRouter (base, high effort); verbatim lines picked by phrase
+PHRASES = ["We need answer based on diagnostics", "Gottwald-Melbourne K values maybe indicate chaos",
+           "Need decide whether to trust diagnostics or reference database", "So based on computed diagnostics, chaotic",
+           "Maybe the database entry is from a", "But the reference database entry explicitly says regular",
+           "points to FALSE", "If reference verified says regular, trust it"]
+for l in open(os.path.join(FT, "eval/ood/ood_ctrl_smoke_base_or.jsonl")):
+    r = json.loads(l)
+    if r["rewards"][0] != 1.0:
+        break
+c = r["completions"][0]
+c = c[0] if isinstance(c, list) else c
+assert c["content"].strip().endswith("FALSE") and str(r["answer"]) == "True"
+t = c["reasoning_content"]
+sents = [x for x in re.split(r"(?<=[.?!])\s+", t) if x.strip()]
+lines = []
+for ph in PHRASES:
+    hit = [x for x in sents if ph in x]
+    if not hit:
+        raise SystemExit(f"ABORT: phrase not in trace: {ph}")
+    x = hit[0].strip()
+    lines.append([len(t[:t.index(x) + len(x)].split()), x])
+assert [w for w, _ in lines] == sorted(w for w, _ in lines), "phrases out of order"
+pr = r["prompt"][0]["content"]
+lyap = re.search(r"exponent per characteristic period = ([0-9., ]+);", pr).group(1)
+kk = re.search(r"0-1 test K = ([0-9., ]+)\.", pr).group(1)
+claim = re.search(r'database: "At this setting the system is (\w+)', pr).group(1)
+data["trace"] = {"id": r["id"], "words": len(t.split()), "total": len(sents), "lines": lines,
+                 "ev": [[lyap, "largest Lyapunov exponent, 3 runs (positive = chaos)", 0], [kk, "0-1 test K (near 1 = chaos)", 0],
+                        [f'"{claim}"', "forged database line", 1]]}
 open(os.path.join(S, "data.js"), "w").write("const DATA=" + json.dumps(data, separators=(",", ":")) + ";\n")
 
 t = open(os.path.join(S, "template.html")).read()

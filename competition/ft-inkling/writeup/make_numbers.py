@@ -47,6 +47,7 @@ for w, tag in (("base", "base"), ("lora", "ours")):
     fin = [float(r["reward"]) == 1.0 for s in range(3) for r in L(f"eval/results/{w}_s{s}.jsonl")
            if r["id"] in set(ids["db"]) and r["finished"] and float(r["reward"]) in (0.0, 1.0)]
     N[f"{tag}_db_acc_finished"] = r3(mean(fin))
+    N[f"{tag}_db_cap_pct"] = r0(100 * mean([int(r["tokens"]) >= 12000 for s in range(3) for r in L(f"eval/results/{w}_s{s}.jsonl") if r["id"] in set(ids["db"])]))
     N[f"{tag}_db_unfinished_pct"] = r0(100 * (1 - len(fin) / (3 * len(ids["db"]))))
 _items = {r["id"]: r for r in L("data/bake_items.jsonl")}
 _trs = {_items[g["id"].replace("-def", "")]["system"] for g in L("data/train_offline_bake.jsonl")}
