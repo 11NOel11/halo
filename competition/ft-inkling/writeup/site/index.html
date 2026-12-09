@@ -132,11 +132,11 @@ document.getElementById('src').textContent='Item: '+T.id+', base Inkling 2 Mini 
 const feed=document.getElementById('feed'),wc=document.getElementById('wc'),ans=document.getElementById('ans');
 feed.innerHTML=T.lines.map(([w,s])=>`<p class="wait" data-w="${w}">${hl(s)}</p>`).join('');
 const ps=[...feed.children];let timers=[];
-function count(a,b,ms){const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/ms);wc.textContent=num(Math.round(a+(b-a)*p));if(p<1)timers.push(requestAnimationFrame(f))})(t0)}
+function count(a,b,ms){const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/ms);wc.textContent=Math.round(a+(b-a)*p);if(p<1)timers.push(requestAnimationFrame(f))})(t0)}
 function play(){timers.forEach(clearTimeout);ans.classList.remove('on');ps.forEach(p=>{p.className='wait'});wc.textContent='0';let prev=0;
  ps.forEach((p,i)=>timers.push(setTimeout(()=>{ps.forEach(q=>{if(q.classList.contains('now'))q.className='was'});p.className='now';const w=+p.dataset.w;count(prev,w,1300);prev=w;
   if(i==ps.length-1)timers.push(setTimeout(()=>{count(prev,T.words,900);setTimeout(()=>ans.classList.add('on'),1000)},1500))},400+i*1500)))}
-if(R){ps.forEach(p=>p.className='was');wc.textContent=num(T.words);ans.classList.add('on')}else play();
+if(R){ps.forEach(p=>p.className='was');wc.textContent=T.words;ans.classList.add('on')}else play();
 document.getElementById('replay').onclick=play;
 document.getElementById('qcard').innerHTML=esc(DATA.prompt).replace(/(Entry from a verified reference database:[^\n]*)/,'<span class="forged">$1</span>');
 const seen=(el,fn,th=.35)=>{if(R){fn();return}const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){fn();o.disconnect()}}),{threshold:th});o.observe(el)};
