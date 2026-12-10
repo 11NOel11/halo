@@ -37,6 +37,10 @@ cold_launches and whole_launch.
 
 - whole sample: 3282705.9 -> 4720307.7 text-tokens/s
 
+Medians over the 5 launches per side. The tokenize stage went from 30.8 s to 21.4 s. The whole launch went from 58.4 s to 49.4 s, so the rest of the launch was about 28 s on both sides. That rest is start-up and loading outside the scored stage, and this patch does not target it. CPU time per launch fell from 328 to 216 CPU-seconds (34% less).
+
+This row was the noisiest of my seven. Base launches ran 3.14 to 3.46 M tokens/s and head launches 4.39 to 4.92 M. The kit's margin is 16.9%, and the 1.44x speedup still clears it by a wide gap. Muse Glimmer's tokenizer also produces the fewest tokens for the sample of my four tokenization rows, 100,954,325.
+
 ## The same change on seven models (modularity)
 
 The data patch has no per-model code and is byte-identical on all seven track branches of this fork. Each line is
@@ -75,6 +79,7 @@ Nothing beyond Halo, Hugging Face `tokenizers`, `transformers` and `datasets`.
 The tokenizer call runs at stock speed for this model. The gain is the Python, pickling and filter work around it.
 The tokenizer load inside `transformers` and the dataset load are untouched. Measured only on the row's FineWeb-Edu
 sample, on CPU.
+With a 16.9% margin I would not read the second decimal of 1.44x.
 
 ## Acknowledgment
 
