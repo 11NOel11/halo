@@ -37,10 +37,6 @@ cold_launches and whole_launch.
 
 - whole sample: 3391459.6 -> 4750320.4 text-tokens/s
 
-Medians over the 5 launches per side. The tokenize stage went from 30.9 s to 22.0 s. The whole launch went from 62.7 s to 52.7 s, so the rest of the launch was about 32 s on the base and 31 s with the change. That rest is start-up and loading outside the scored stage, and this patch does not target it. CPU time per launch fell from 361 to 234 CPU-seconds (35% less).
-
-Noise was low here. Base launches ran 3.33 to 3.48 M tokens/s and head launches 4.53 to 5.02 M, and the kit's margin is 5.8%. The sample is 104,641,092 tokens with this tokenizer, one token more than with Mistral Small 4's.
-
 ## The same change on seven models (modularity)
 
 The data patch has no per-model code and is byte-identical on all seven track branches of this fork. Each line is
