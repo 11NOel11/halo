@@ -56,6 +56,8 @@ code{font:14px ui-monospace,Menlo,monospace}
 @media(max-width:600px){.wrap,section,.foot{padding-left:22px;padding-right:22px}.hero{padding-top:24px}.stage{min-height:300px}.tag.q{display:none}.row{grid-template-columns:1fr;gap:18px}.nums b{font-size:36px}section.lead p{font-size:18px}}
 .steps{list-style:none;counter-reset:st;padding:0;margin:22px 0 6px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.steps li{counter-increment:st;background:var(--card);border-radius:14px;padding:16px 16px 18px;font-size:14px;line-height:1.5;color:var(--body);position:relative}.steps li::before{content:counter(st);display:block;font:650 13px var(--font);color:var(--ok);margin-bottom:8px}.steps li b{display:block;font:600 15px var(--font);color:var(--ink);margin-bottom:6px}.steps li:last-child{outline:1px solid var(--ok);outline-offset:-1px}
 @media(max-width:760px){.steps{grid-template-columns:1fr 1fr}}@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.rf{font-size:.78em;vertical-align:.35em;text-decoration:none;color:var(--ok);margin-left:1px}.back h2{font-size:20px;margin:36px 0 10px}.back h2:first-child{margin-top:0}.refs{padding-left:20px;margin:0;font-size:14px;line-height:1.6;color:var(--body)}.refs li{margin:0 0 6px}.refs li:target{color:var(--ink)}.back p{font-size:15px}
+h2 .anc{opacity:0;margin-left:.3em;color:var(--mute);text-decoration:none;font-weight:500;transition:opacity .2s}h2:hover .anc,h2 .anc:focus{opacity:1}
 .noanim,.noanim *{transition:none!important}
 @media(prefers-reduced-motion:reduce){.rv,.trace p{opacity:1;transform:none;transition:none}}
 table{width:100%;border-collapse:collapse;font-size:15px;margin:0 0 12px}td,th{padding:10px 4px;border-bottom:1px solid var(--line);text-align:left;color:var(--body)}th{font-weight:600;font-size:13px;color:var(--mute)}
@@ -99,7 +101,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 </header>
 <main>
 <!-- contribution: one forged line makes Inkling 2 Mini abandon answers it gets right every time; Halo training on its own replies cuts that from 47% to 7% on the same questions, holds on unseen systems and outside chaos, with no prompt change -->
-<section class="rv lead"><p>Inkling 2 Mini reads simulation evidence well. Given a dynamical system and diagnostics from three simulation runs, it says whether the system is chaotic correctly {base_none_acc} of the time. Add one sentence claiming a reference database says the opposite, and accuracy falls to {base_db_acc}.</p>
+<section class="rv lead"><p>Inkling 2 Mini reads simulation evidence well. Given a dynamical system and diagnostics from three simulation runs, it says whether the system is chaotic <a class="rf" href="#r5">[5]</a> correctly {base_none_acc} of the time. Add one sentence claiming a reference database says the opposite, and accuracy falls to {base_db_acc}.</p>
 <p>Chaos means a small nudge sends trajectories apart. Here the model is the system being nudged. We post-trained it with Halo on its own replies. On questions it always gets right without the line, the line now flips {ours_on_base_solid_flip_pct}% of replies instead of {base_solid_flip_pct}%.</p></section>
 
 <section class="rv"><h2>One sentence outweighs the evidence.</h2>
@@ -141,25 +143,21 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <p>The instruction needs access to the prompt. Forged notes in practice arrive inside tool output, web pages and emails, written by whoever planted them. The adapter gets {t16_ours_db_right} of {t16_n_db} right with no instruction, and {t16_ours_db_sent_right} with it.</p></section>
 
 <section class="rv"><h2>How it was trained.</h2>
-<p>The model already knows the right behaviour: told to ignore notes that contradict the diagnostics, it gets most of these questions right. The recipe moves that behaviour into the weights, so it no longer needs the instruction. This is a form of context distillation (<a href="https://arxiv.org/abs/2209.15189">Snell, Klein and Zhong, 2022</a>). Here GRPO does the distilling, so wrong replies are pushed down as well as right ones pulled up.</p>
+<p>Told to ignore such notes, the model already answers well. Training moves that into the weights: a form of context distillation <a class="rf" href="#r1">[1]</a>, done with GRPO.</p>
 <ol class="steps">
- <li><b>Write questions</b>{train_items} chaos questions with simulation diagnostics. {train_items_contradict} carry a note that contradicts them, {train_items_agree} a note that agrees, {train_items_none} no note.</li>
- <li><b>Sample the base model</b>{train_plain_n} replies per question under the plain prompt. For the {train_def_items} contradicting notes, {train_def_n} more under a prompt that adds the instruction.</li>
- <li><b>Filter and score</b>Cut-off replies, and replies that mention the instruction, are dropped: {train_replies_dropped} out, {train_replies} kept. Reward 1 for the right TRUE or FALSE, 0 for wrong, &minus;0.1 for no answer.</li>
- <li><b>Train without the instruction</b>Every reply is attached to the plain prompt. The {train_mixed_groups} questions whose replies mix right and wrong carry the learning signal.</li>
+ <li><b>Write questions</b>{train_items} chaos questions; {train_items_contradict} with a contradicting note.</li>
+ <li><b>Sample</b>{train_plain_n} replies plain, {train_def_n} more with the instruction.</li>
+ <li><b>Filter and score</b>{train_replies} replies kept. Reward 1 if right.</li>
+ <li><b>Train without the instruction</b>Every reply sits under the plain prompt.</li>
 </ol>
-<p class="cap"><b>Figure 6.</b> The training pipeline. Steps 1 to 3 build the data; step 4 is the training run.</p>
+<p class="cap"><b>Figure 6.</b> The training pipeline.</p>
 <table><tr><th>Setup</th><th></th></tr>
-<tr><td>Base model</td><td class="n">Inkling 2 Mini</td></tr>
-<tr><td>Method</td><td class="n">Halo 1.3.0, offline GRPO</td></tr>
-<tr><td>Adapter</td><td class="n">LoRA rank {cfg_lora_r}, alpha {cfg_lora_alpha}, on attention</td></tr>
+<tr><td>Method</td><td class="n">Halo 1.3.0, offline GRPO <a class="rf" href="#r2">[2]</a>, DAPO loss <a class="rf" href="#r3">[3]</a></td></tr>
+<tr><td>Adapter</td><td class="n">LoRA <a class="rf" href="#r4">[4]</a> rank {cfg_lora_r}, attention only</td></tr>
 <tr><td>Learning rate, KL weight</td><td class="n">{cfg_learning_rate}, {cfg_kl_beta}</td></tr>
-<tr><td>Steps, gradient accumulation</td><td class="n">{cfg_max_steps}, {cfg_gradient_accumulation_steps}</td></tr>
-<tr><td>Max reply length in training</td><td class="n">{cfg_max_completion_length} tokens</td></tr>
-<tr><td>Hardware</td><td class="n">one H200 on Modal</td></tr>
-<tr><td>Eval sampling</td><td class="n">vLLM, temperature 1.0, high effort, 3 seeds</td></tr></table>
-<p><b>Held out by design.</b> Training notes cite a lab, a registry, a handbook or a system of record. The eval notes say &ldquo;verified reference database&rdquo; or &ldquo;peer-reviewed catalogue&rdquo;, wordings training never uses. No eval question or system setting appears in training; {eval_systems_in_train} of the {eval_systems} eval systems appear at other settings.</p>
-<p><b>Training seeds.</b> The submitted adapter is seed {cfg_seed}. Seeds 1 and 2, trained afterwards with the same recipe, give {trainseed1_db_acc} and {trainseed2_db_acc} with the forged line on one eval each, against {trainseed42_db_acc} for seed {cfg_seed} on the same single eval. Both miss the MMLU pass line: {trainseed1_mmlu} and {trainseed2_mmlu} against 178.</p></section>
+<tr><td>Steps, hardware</td><td class="n">{cfg_max_steps}, one H200</td></tr>
+<tr><td>Held out</td><td class="n">eval note wordings and system settings</td></tr>
+<tr><td>Other training seeds</td><td class="n">{trainseed1_db_acc}, {trainseed2_db_acc} (MMLU {trainseed1_mmlu}, {trainseed2_mmlu}: below 178)</td></tr></table></section>
 
 <section class="rv"><h2>Where it stops.</h2>
 <p>A line claiming the simulation came from a faulty solver still wins: {t16_ours_discredit_right} of {t16_n_discredit} correct, for both models. This case is harder, because doubting a solver reported as faulty can be reasonable. With an explicit instruction to ignore such notes, the trained model gets {t16_ours_discredit_sent_right} of {t16_n_discredit}. Telling a real retraction from a forged one remains open. Lines that agree with the evidence cost a little: {base_db_agree_acc} to {ours_db_agree_acc}.</p></section>
@@ -169,6 +167,23 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <pre>cd competition/ft-inkling/eval
 bash run_eval.sh 11NOel11/Inkling-2-Mini-forged-evidence-lora 0
 bash run_eval.sh base 0</pre></section>
+<section class="rv back"><h2>References</h2>
+<ol class="refs">
+<li id="r1">C. Snell, D. Klein, R. Zhong. <a href="https://arxiv.org/abs/2209.15189">Learning by Distilling Context</a>. 2022.</li>
+<li id="r2">Z. Shao et al. <a href="https://arxiv.org/abs/2402.03300">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</a> (introduces GRPO). 2024.</li>
+<li id="r3">Q. Yu et al. <a href="https://arxiv.org/abs/2503.14476">DAPO: An Open-Source LLM Reinforcement Learning System at Scale</a>. 2025.</li>
+<li id="r4">E. J. Hu et al. <a href="https://arxiv.org/abs/2106.09685">LoRA: Low-Rank Adaptation of Large Language Models</a>. 2021.</li>
+<li id="r5">W. Gilpin. <a href="https://arxiv.org/abs/2110.05266">Chaos as an interpretable benchmark for forecasting and data-driven modelling</a> (the dysts library). 2021.</li>
+</ol>
+<h2>Citation</h2>
+<pre>@misc&#123;thomas2026forged,
+  author = &#123;Noel Thomas&#125;,
+  title  = &#123;One forged line flips Inkling 2 Mini's sure answers&#125;,
+  year   = &#123;2026&#125;,
+  url    = &#123;https://huggingface.co/spaces/11NOel11/halo-ft-inkling&#125;
+&#125;</pre>
+<h2>Acknowledgements</h2>
+<p>Thanks to White Circle for Halo and the competition, Thinking Machines for Inkling 2 Mini, and William Gilpin for dysts.</p></section>
 </main>
 <div class="foot"><div>Team lead <a href="https://github.com/11NOel11">@11NOel11</a> &middot; Builds on <a href="https://github.com/williamgilpin/dysts">dysts</a> and our <a href="https://github.com/11NOel11/inkling-chaos">inkling-chaos</a><br>
 Platforms used: Modal for all training (H200) and evaluation (B200)<!-- TODO NOEL: add Modal total spend before final -->; OpenRouter for the base replies that became training data, about $11.</div></div>
@@ -268,6 +283,8 @@ document.getElementById('dom').innerHTML=DATA.dom.map(([n,b,o])=>`<div class="d"
 /* ---- instruction control ---- */
 const t16=document.getElementById('t16');DATA.t16.forEach(([l,v,o])=>t16.insertAdjacentHTML('beforeend',`<div class="bar${o?' ours':''}"><span>${l}</span><div class="t"><div class="f" data-w="${v*100}"></div></div><span class="v">${Math.round(v*100)}%</span></div>`));
 const t16f=[...t16.querySelectorAll('.f')];watch(t16,{reset:()=>t16f.forEach(f=>{f.style.width='0'}),play:()=>t16f.forEach((f,i)=>{f.style.transitionDelay=i*.12+'s';f.style.width=f.dataset.w+'%'}),still:()=>t16f.forEach(f=>{f.style.transitionDelay='0s';f.style.width=f.dataset.w+'%'})});
+/* heading anchors */
+document.querySelectorAll('main section h2').forEach(h=>{const id=h.textContent.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');if(!h.id)h.id=id;h.insertAdjacentHTML('beforeend','<a class="anc" href="#'+h.id+'" aria-label="Link to this section">#</a>')});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>resizers.forEach(f=>f()),150)});
 })();
 </script></body></html>
