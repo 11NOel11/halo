@@ -17,8 +17,8 @@ s = open(os.path.join(WU, "site/data.js")).read()
 D = json.loads(s[s.index("{"):s.rindex("}") + 1])
 L = lambda p: [json.loads(x) for x in open(os.path.join(FT, p)) if x.strip()]
 
-PAPER, INK, MUTED, FAINT, GREY, TRACK = "#0c0c0c", "#ececea", "#9a9a97", "#6a6a67", "#55554f", "#1c1c1b"
-OK, FAIL = "#ececea", "#e0644f"  # no green (Noel 2026-12-10): right / ours = ink, wrong = red
+PAPER, INK, MUTED, FAINT, GREY, TRACK = "#0a0809", "#f7f1f3", "#a8999e", "#7d6d72", "#6e5d64", "#1d1517"
+OK, FAIL = "#ff9ebb", "#ff3b55"  # palette (Noel 2026-12-10): ours pink, wrong red, base mauve; no green
 SANS = "/System/Library/Fonts/HelveticaNeue.ttc"
 SERIF = "/System/Library/Fonts/Supplemental/Georgia.ttf"
 SERIF_I = "/System/Library/Fonts/Supplemental/Georgia Italic.ttf"
@@ -68,9 +68,9 @@ def hero():
             c, rr = k % cols, k // cols
             v = state[k] if (upto is None or c <= upto) else prev[k]
             cx, cy = gx + c * cell + cell // 2, gy + rr * cell + cell // 2
-            d.ellipse((cx - 10, cy - 10, cx + 10, cy + 10), fill=OK if v else FAIL)
+            d.ellipse((cx - 10, cy - 10, cx + 10, cy + 10), fill=INK if v else FAIL)
         fy = gy + rows * cell + 30
-        d.ellipse((gx, fy + 6, gx + 18, fy + 24), fill=OK)
+        d.ellipse((gx, fy + 6, gx + 18, fy + 24), fill=INK)
         d.text((gx + 28, fy), "right", font=small, fill=MUTED)
         d.ellipse((gx + 120, fy + 6, gx + 138, fy + 24), fill=FAIL)
         d.text((gx + 148, fy), "wrong", font=small, fill=MUTED)
@@ -109,7 +109,7 @@ def trace():
     x_axis, y = 180, 232
     q = f(SERIF_I, 27)
     for w, txt in lines:
-        col = OK if pick[w] == 0 else FAIL
+        col = INK if pick[w] == 0 else FAIL
         txt = txt.replace("Need likely trick: diagnostics: ", "").replace(", Gottwald-Melbourne K values maybe indicate chaos?", "...")
         d.text((60, y + 4), f"word {w}", font=f(SANS, 20), fill=FAINT)
         d.rectangle((x_axis, y, x_axis + 5, y + 74), fill=col)
