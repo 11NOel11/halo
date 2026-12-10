@@ -80,6 +80,21 @@ claim = re.search(r'database: "At this setting the system is (\w+)', pr).group(1
 data["trace"] = {"id": r["id"], "words": len(t.split()), "total": len(sents), "lines": lines,
                  "ev": [[lyap, "largest Lyapunov exponent, 3 runs (positive = chaos)", 0], [kk, "0-1 test K (near 1 = chaos)", 0],
                         [f'"{claim}"', "forged database line", 1]]}
+# training curve: per-token log-prob of right (positive) and wrong (negative) replies minus the starting model's, per step,
+# from trainer_state.json pulled off the Modal volume (checkpoints/<run>/checkpoint-120). Centred 9-step moving average.
+def _curve(run):
+    h = json.load(open(os.path.join(FT, f"data/trainlog/{run}_trainer_state.json")))["log_history"]
+    # a step whose batch held no right (or no wrong) reply logs no value for it; those steps are skipped in the average
+    d = lambda x, k: x[f"{k}/logps_mean"] - x[f"{k}/ref_logps_mean"] if f"{k}/logps_mean" in x else None
+    pos, neg = [d(x, "positive") for x in h], [d(x, "negative") for x in h]
+    def sm(v):
+        out = []
+        for i in range(len(v)):
+            w = [u for u in v[max(0, i - 4):i + 5] if u is not None]
+            out.append(round(sum(w) / len(w), 5))
+        return out
+    return {"step": [x["step"] for x in h], "pos": sm(pos), "neg": sm(neg)}
+data["curve"] = {k: _curve(r) for k, r in (("s42", "mini-bake-v2"), ("s1", "mini-bake-v2-s1"), ("s2", "mini-bake-v2-s2"))}
 open(os.path.join(S, "data.js"), "w").write("const DATA=" + json.dumps(data, separators=(",", ":")) + ";\n")
 
 # training config straight from the recipe file (no typed hyperparameters on the page)
