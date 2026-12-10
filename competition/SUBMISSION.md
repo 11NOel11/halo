@@ -37,10 +37,6 @@ cold_launches and whole_launch.
 
 - whole sample: 3004.9 -> 4266.9 rows/s
 
-Medians over the 5 launches per side. The bake (tokenize, filter, pack, write) went from 33.3 s to 23.4 s. The whole launch went from 61.6 s to 51.4 s, so the rest of the launch was about 28 s on both sides. That rest is start-up and loading outside the scored stage, and this patch does not target it. CPU time per launch fell from 347 to 227 CPU-seconds (34% less).
-
-The bake turns the sample into 21,652 packed rows and 88,351,955 tokens (from the row's notes). On this row the filter, packing and writing are inside the scored time too.
-
 ## The same change on seven models (modularity)
 
 The data patch has no per-model code and is byte-identical on all seven track branches of this fork. Each line is
