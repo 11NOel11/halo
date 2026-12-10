@@ -82,6 +82,13 @@ data["trace"] = {"id": r["id"], "words": len(t.split()), "total": len(sents), "l
                         [f'"{claim}"', "forged database line", 1]]}
 open(os.path.join(S, "data.js"), "w").write("const DATA=" + json.dumps(data, separators=(",", ":")) + ";\n")
 
+# training config straight from the recipe file (no typed hyperparameters on the page)
+for line in open(os.path.join(FT, "recipe/mini-bake-v2.yaml")):
+    m = re.match(r"^([a-z_]+):\s*([^#\n]+?)\s*$", line)
+    if m and m.group(1) in ("lora_r", "lora_alpha", "kl_beta", "learning_rate", "max_steps", "max_prompt_length",
+                            "max_completion_length", "gradient_accumulation_steps", "per_device_train_batch_size", "seed"):
+        v = m.group(2)
+        N["cfg_" + m.group(1)] = int(v) if v.isdigit() else v
 t = open(os.path.join(S, "template.html")).read()
 
 
@@ -96,6 +103,8 @@ def page_fmt(k, v):
     """Page-only typography; WRITEUP.md keeps render.fmt. Same values, consistent look."""
     if "_acc" in k and isinstance(v, float):  # every accuracy as a percent, 1 dp (0.893 -> 89.3%)
         return f"{100 * v:.1f}%"
+    if k.startswith("cfg_"):
+        return f"{v:,}" if isinstance(v, int) else str(v)
     if isinstance(v, int) and v >= 1000:  # 4986 -> 4,986, matching "12,000"
         return f"{v:,}"
     return fmt(v)

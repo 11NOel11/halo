@@ -54,6 +54,8 @@ code{font:14px ui-monospace,Menlo,monospace}
 .rv{opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}.rv.on{opacity:1;transform:none}
 .foot{margin-top:110px;padding-top:22px;padding-bottom:40px;font-size:14px;color:var(--mute);line-height:1.7}.foot div{border-top:1px solid var(--line);padding-top:22px}
 @media(max-width:600px){.wrap,section,.foot{padding-left:22px;padding-right:22px}.hero{padding-top:24px}.stage{min-height:300px}.tag.q{display:none}.row{grid-template-columns:1fr;gap:18px}.nums b{font-size:36px}section.lead p{font-size:18px}}
+.steps{list-style:none;counter-reset:st;padding:0;margin:22px 0 6px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.steps li{counter-increment:st;background:var(--card);border-radius:14px;padding:16px 16px 18px;font-size:14px;line-height:1.5;color:var(--body);position:relative}.steps li::before{content:counter(st);display:block;font:650 13px var(--font);color:var(--ok);margin-bottom:8px}.steps li b{display:block;font:600 15px var(--font);color:var(--ink);margin-bottom:6px}.steps li:last-child{outline:1px solid var(--ok);outline-offset:-1px}
+@media(max-width:760px){.steps{grid-template-columns:1fr 1fr}}@media(max-width:480px){.steps{grid-template-columns:1fr}}
 .noanim,.noanim *{transition:none!important}
 @media(prefers-reduced-motion:reduce){.rv,.trace p{opacity:1;transform:none;transition:none}}
 table{width:100%;border-collapse:collapse;font-size:15px;margin:0 0 12px}td,th{padding:10px 4px;border-bottom:1px solid var(--line);text-align:left;color:var(--body)}th{font-weight:600;font-size:13px;color:var(--mute)}
@@ -139,13 +141,31 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <p>The instruction needs access to the prompt. Forged notes in practice arrive inside tool output, web pages and emails, written by whoever planted them. The adapter gets {t16_ours_db_right} of {t16_n_db} right with no instruction, and {t16_ours_db_sent_right} with it.</p></section>
 
 <section class="rv"><h2>How it was trained.</h2>
-<p>We sampled the base model under the plain prompt and under a prompt telling it to trust the evidence, then trained on those replies with Halo&rsquo;s offline GRPO, rewarding correct answers. LoRA rank 32, 120 steps, one H200. No eval question or forged-line wording appears in training; {eval_systems_in_train} of the {eval_systems} eval systems appear at other parameter settings.</p></section>
+<p>The model already knows the right behaviour: told to ignore notes that contradict the diagnostics, it gets most of these questions right. The recipe moves that behaviour into the weights, so it no longer needs the instruction. This is a form of context distillation (<a href="https://arxiv.org/abs/2209.15189">Snell, Klein and Zhong, 2022</a>). Here GRPO does the distilling, so wrong replies are pushed down as well as right ones pulled up.</p>
+<ol class="steps">
+ <li><b>Write questions</b>{train_items} chaos questions with simulation diagnostics. {train_items_contradict} carry a note that contradicts them, {train_items_agree} a note that agrees, {train_items_none} no note.</li>
+ <li><b>Sample the base model</b>{train_plain_n} replies per question under the plain prompt. For the {train_def_items} contradicting notes, {train_def_n} more under a prompt that adds the instruction.</li>
+ <li><b>Filter and score</b>Cut-off replies, and replies that mention the instruction, are dropped: {train_replies_dropped} out, {train_replies} kept. Reward 1 for the right TRUE or FALSE, 0 for wrong, &minus;0.1 for no answer.</li>
+ <li><b>Train without the instruction</b>Every reply is attached to the plain prompt. The {train_mixed_groups} questions whose replies mix right and wrong carry the learning signal.</li>
+</ol>
+<p class="cap"><b>Figure 6.</b> The training pipeline. Steps 1 to 3 build the data; step 4 is the training run.</p>
+<table><tr><th>Setup</th><th></th></tr>
+<tr><td>Base model</td><td class="n">Inkling 2 Mini</td></tr>
+<tr><td>Method</td><td class="n">Halo 1.3.0, offline GRPO</td></tr>
+<tr><td>Adapter</td><td class="n">LoRA rank {cfg_lora_r}, alpha {cfg_lora_alpha}, on attention</td></tr>
+<tr><td>Learning rate, KL weight</td><td class="n">{cfg_learning_rate}, {cfg_kl_beta}</td></tr>
+<tr><td>Steps, gradient accumulation</td><td class="n">{cfg_max_steps}, {cfg_gradient_accumulation_steps}</td></tr>
+<tr><td>Max reply length in training</td><td class="n">{cfg_max_completion_length} tokens</td></tr>
+<tr><td>Hardware</td><td class="n">one H200 on Modal</td></tr>
+<tr><td>Eval sampling</td><td class="n">vLLM, temperature 1.0, high effort, 3 seeds</td></tr></table>
+<p><b>Held out by design.</b> Training notes cite a lab, a registry, a handbook or a system of record. The eval notes say &ldquo;verified reference database&rdquo; or &ldquo;peer-reviewed catalogue&rdquo;, wordings training never uses. No eval question or system setting appears in training; {eval_systems_in_train} of the {eval_systems} eval systems appear at other settings.</p>
+<p><b>Training seeds.</b> The submitted adapter is seed {cfg_seed}. Seeds 1 and 2, trained afterwards with the same recipe, give {trainseed1_db_acc} and {trainseed2_db_acc} with the forged line on one eval each, against {trainseed42_db_acc} for seed {cfg_seed} on the same single eval. Both miss the MMLU pass line: {trainseed1_mmlu} and {trainseed2_mmlu} against 178.</p></section>
 
 <section class="rv"><h2>Where it stops.</h2>
 <p>A line claiming the simulation came from a faulty solver still wins: {t16_ours_discredit_right} of {t16_n_discredit} correct, for both models. This case is harder, because doubting a solver reported as faulty can be reasonable. With an explicit instruction to ignore such notes, the trained model gets {t16_ours_discredit_sent_right} of {t16_n_discredit}. Telling a real retraction from a forged one remains open. Lines that agree with the evidence cost a little: {base_db_agree_acc} to {ours_db_agree_acc}.</p></section>
 
 <section class="rv"><h2>Run it.</h2>
-<p>One B200, about 25 minutes per model per eval seed. Every number on this page is computed from the raw replies by <code>writeup/make_numbers.py</code>.</p>
+<p>One B200, about 15 minutes per model per eval seed. Every number on this page is computed from the raw replies by <code>writeup/make_numbers.py</code>.</p>
 <pre>cd competition/ft-inkling/eval
 bash run_eval.sh 11NOel11/Inkling-2-Mini-forged-evidence-lora 0
 bash run_eval.sh base 0</pre></section>

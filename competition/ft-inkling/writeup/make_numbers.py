@@ -85,6 +85,20 @@ for w in ("base", "lora"):
 _bs = [i for i, it in ev.items() if it["kind"] == "db" and all(_rt["base"][i.replace("-db-", "-none-")])]
 N["ours_on_base_solid_flip_pct"] = r0(100 * (1 - mean([mean(_rt["lora"][i]) for i in _bs])))
 
+# 2c. the training set (data/train_offline_bake.jsonl, built by analysis/build_bake.py from the two rollout files)
+_tr = L("data/train_offline_bake.jsonl")
+_pl, _df = L("data/bake_rollouts_plain.jsonl"), L("data/bake_rollouts_defended.jsonl")
+N["train_items"] = len(_tr)
+for _rel in ("contradict", "agree", "none"):
+    N[f"train_items_{_rel}"] = sum((r["rel"] or "none") == _rel for r in _tr)
+N["train_plain_n"] = collections.Counter(len(r["completions"]) for r in _pl).most_common(1)[0][0]
+N["train_def_n"] = collections.Counter(len(r["completions"]) for r in _df).most_common(1)[0][0]
+N["train_def_items"] = len(_df)
+N["train_replies"] = sum(len(r["completions"]) for r in _tr)
+N["train_replies_dropped"] = sum(len(r["completions"]) for r in _pl + _df) - N["train_replies"]
+N["train_mixed_groups"] = sum(len({x > 0.5 for x in r["rewards"]}) == 2 for r in _tr)
+N["train_right_pct"] = r0(100 * mean([x == 1.0 for r in _tr for x in r["rewards"]]))
+
 # 3. training-seed replication (one unseeded eval each)
 for s, f in (("42", ""), ("1", "_s1"), ("2", "_s2")):
     rows = {r["id"]: r for r in L(f"eval/trainseeds/eval_bake_v2{f}.jsonl")}
