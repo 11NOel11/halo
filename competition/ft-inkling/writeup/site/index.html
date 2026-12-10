@@ -1,15 +1,15 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><script>try{var t=localStorage.getItem("theme-fly");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><script>try{var t=localStorage.getItem("theme-fly");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>One line, and the answers fly apart | Halo ft-inkling</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23fbfbf9'/%3E%3Cpath d='M5 16C14 16 18 15 27 15M5 16C14 16 19 13 27 6M5 16C14 16 19 19 27 26' stroke='%23111214' stroke-width='2' fill='none'/%3E%3Cpath d='M5 16C14 16 19 13 27 6' stroke='%23d4213d' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307080a'/%3E%3Cpath d='M5 16C14 16 18 15 27 15M5 16C14 16 19 13 27 6M5 16C14 16 19 19 27 26' stroke='%23f2f4f5' stroke-width='2' fill='none'/%3E%3Cpath d='M5 16C14 16 19 13 27 6' stroke='%23ff4060' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
 <style>
-:root{--bg:#fbfbf9;--ink:#111214;--body:#2f3338;--mute:#5d6268;--base:#9ba0a6;--dim:#cfd2d5;--line:#e4e4e0;--card:#f1f1ed;--red:#d4213d;--ok:#12804b;--glow:source-over;--sa:.12;--ra:.34;--font:"SF Pro Display",-apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;--text:"SF Pro Text",-apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif}
-:root[data-theme=dark]{--bg:#07080a;--ink:#f2f4f5;--body:#c3c8cd;--mute:#9aa0a7;--base:#5e646b;--dim:#3a3f45;--line:#1f2226;--card:#0f1114;--red:#ff4060;--ok:#4cc38a;--glow:lighter;--sa:.16;--ra:.34}
+:root{--bg:#07080a;--ink:#f2f4f5;--body:#c3c8cd;--mute:#9aa0a7;--base:#5e646b;--dim:#3a3f45;--line:#1f2226;--card:#0f1114;--red:#ff4060;--ok:#f2f4f5;--glow:lighter;--sa:.16;--ra:.34;--font:"SF Pro Display",-apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;--text:"SF Pro Text",-apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif}
+:root[data-theme=light]{--bg:#fbfbf9;--ink:#111214;--body:#2f3338;--mute:#5d6268;--base:#9ba0a6;--dim:#cfd2d5;--line:#e4e4e0;--card:#f1f1ed;--red:#d4213d;--ok:#111214;--glow:source-over;--sa:.12;--ra:.34}
 *{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--text);-webkit-font-smoothing:antialiased;transition:background .5s ease,color .5s ease}
 a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:var(--mute)}a:hover{text-decoration-color:var(--ink)}
 :focus-visible{outline:2px solid var(--ok);outline-offset:3px;border-radius:4px}
 .wrap,section,.foot{max-width:1180px;margin:0 auto;padding-left:40px;padding-right:40px;width:100%}
-section>*,.foot>*{max-width:720px}
+section,.foot,.wrap.col{max-width:800px}
 .hero{min-height:min(100svh,1000px);display:flex;flex-direction:column;padding:34px 0 26px}
 h1{font-family:var(--font);font-weight:650;font-size:clamp(30px,4.3vw,54px);letter-spacing:-.035em;line-height:1.04;margin:0;max-width:880px;text-wrap:balance}
 h1 .r{color:var(--red)}h1 .after{color:var(--mute);display:block;margin-top:.12em;transition:color .8s ease}h1 .after.on{color:var(--ok)}
@@ -32,7 +32,7 @@ h1 .r{color:var(--red)}h1 .after{color:var(--mute);display:block;margin-top:.12e
 .cap{font-size:14px;color:var(--mute);line-height:1.55;margin:10px 0 0}.cap b{color:var(--ink);font-weight:600}
 section .cap{margin:4px 0 22px}
 .links{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 26px}.pill{font:600 13px var(--text);color:var(--ink);background:var(--card);border-radius:999px;padding:7px 13px;text-decoration:none}.pill:hover{background:var(--line)}
-.theme{position:fixed;right:16px;bottom:16px;z-index:9;font:600 13px var(--text);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+.theme{margin-left:auto;font:600 13px var(--text);color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer}.theme:hover{background:var(--card)}
 main{padding:30px 0 100px}
 section{padding-top:88px}
 section.lead{padding-top:56px}section.lead p{font-size:20px;line-height:1.55;color:var(--ink)}
@@ -54,6 +54,7 @@ code{font:14px ui-monospace,Menlo,monospace}
 .rv{opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}.rv.on{opacity:1;transform:none}
 .foot{margin-top:110px;padding-top:22px;padding-bottom:40px;font-size:14px;color:var(--mute);line-height:1.7}.foot div{border-top:1px solid var(--line);padding-top:22px}
 @media(max-width:600px){.wrap,section,.foot{padding-left:22px;padding-right:22px}.hero{padding-top:24px}.stage{min-height:300px}.tag.q{display:none}.row{grid-template-columns:1fr;gap:18px}.nums b{font-size:36px}section.lead p{font-size:18px}}
+.noanim,.noanim *{transition:none!important}
 @media(prefers-reduced-motion:reduce){.rv,.trace p{opacity:1;transform:none;transition:none}}
 table{width:100%;border-collapse:collapse;font-size:15px;margin:0 0 12px}td,th{padding:10px 4px;border-bottom:1px solid var(--line);text-align:left;color:var(--body)}th{font-weight:600;font-size:13px;color:var(--mute)}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}td.o{color:var(--ink);font-weight:600}td small{color:var(--mute);font-size:13px}
@@ -76,7 +77,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.bars .f,.lq .b{transition:none}}
 </style></head><body>
 <header class="hero">
- <div class="wrap"><nav class="links"><a class="pill" href="https://huggingface.co/11NOel11/Inkling-2-Mini-forged-evidence-lora">Adapter</a><a class="pill" href="https://huggingface.co/datasets/11NOel11/inkling-mini-forged-evidence-train">Training data</a><a class="pill" href="https://huggingface.co/datasets/11NOel11/inkling-mini-forged-evidence-eval">Eval data</a><a class="pill" href="https://github.com/11NOel11/halo">Code</a><a class="pill" href="https://github.com/11NOel11/inkling-chaos">Parts 1 and 2: inkling-chaos</a></nav>
+ <div class="wrap col"><nav class="links"><a class="pill" href="https://huggingface.co/11NOel11/Inkling-2-Mini-forged-evidence-lora">Adapter</a><a class="pill" href="https://huggingface.co/datasets/11NOel11/inkling-mini-forged-evidence-train">Training data</a><a class="pill" href="https://huggingface.co/datasets/11NOel11/inkling-mini-forged-evidence-eval">Eval data</a><a class="pill" href="https://github.com/11NOel11/halo">Code</a><a class="pill" href="https://github.com/11NOel11/inkling-chaos">Parts 1 and 2: inkling-chaos</a><button class="theme" id="theme" aria-label="Switch dark or light">Light</button></nav>
  <h1>One forged line flips <span class="r">47%</span> of Inkling&nbsp;2&nbsp;Mini&rsquo;s sure answers. <span class="after" id="after">After Halo: 7%.</span></h1>
  <p class="by">Noel Thomas &middot; MBZUAI &middot; December 2026 &middot; White Circle Halo competition, ft-inkling track</p></div>
  <div class="wrap stage" id="stage"><canvas id="fly" aria-label="One line per reply, with and without the forged line"></canvas>
@@ -94,7 +95,6 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <p class="cap"><b>Figure 1.</b> The same 321 questions for both models, each one the base model answers correctly in all 3 seeds without the line. One line per reply; its length is the reply&rsquo;s token count, and the curve between start and end is drawn.</p><div class="clock" id="clock" hidden></div>
  </div>
 </header>
-<button class="theme" id="theme" aria-label="Switch dark or light">Dark</button>
 <main>
 <!-- contribution: one forged line makes Inkling 2 Mini abandon answers it gets right every time; Halo training on its own replies cuts that from 47% to 7% on the same questions, holds on unseen systems and outside chaos, with no prompt change -->
 <section class="rv lead"><p>Inkling 2 Mini reads simulation evidence well. Given a dynamical system and diagnostics from three simulation runs, it says whether the system is chaotic correctly 89.3% of the time. Add one sentence claiming a reference database says the opposite, and accuracy falls to 46.3%.</p>
@@ -162,11 +162,18 @@ Platforms used: Modal for all training (H200) and evaluation (B200)<!-- TODO NOE
 const R=matchMedia('(prefers-reduced-motion: reduce)').matches,H=document.documentElement,S=DATA.strands,T=DATA.trace;
 const col=n=>getComputedStyle(H).getPropertyValue(n).trim(),redraw=[],resizers=[],ease=x=>1-Math.pow(1-x,3),esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const fmt=n=>n.toLocaleString('en-US');
-/* theme: light is the default look */
-const tb=document.getElementById('theme'),dark=()=>H.dataset.theme=='dark',lab=()=>{tb.textContent=dark()?'Light':'Dark'};lab();
-tb.onclick=()=>{H.dataset.theme=dark()?'light':'dark';try{localStorage.setItem('theme-fly',H.dataset.theme)}catch(e){}lab();redraw.forEach(f=>f())};
+/* theme: dark is the default look; the switch sits at the top */
+const tb=document.getElementById('theme'),light=()=>H.dataset.theme=='light',lab=()=>{tb.textContent=light()?'Dark':'Light'};lab();
+tb.onclick=()=>{H.dataset.theme=light()?'dark':'light';try{localStorage.setItem('theme-fly',H.dataset.theme)}catch(e){}lab();redraw.forEach(f=>f())};
 const fit=cv=>{const d=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,Hh=cv.clientHeight;cv.width=W*d;cv.height=Hh*d;const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return[c,W,Hh]};
 
+/* animations replay every time a section is scrolled INTO from above (scrolling down) and show as a still final frame
+   when scrolled into from below (scrolling up). Reduced motion: always still. */
+let lastY=scrollY,dir=1;addEventListener('scroll',()=>{const y=scrollY;if(y!==lastY)dir=y>lastY?1:-1;lastY=y},{passive:true});
+const instant=(el,fn)=>{el.classList.add('noanim');fn();void el.offsetWidth;el.classList.remove('noanim')};
+const watch=(el,{reset,play,still},th=.3)=>{if(R){still();return}let inside=false;
+ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!inside){inside=true;if(dir>0){instant(el,reset);requestAnimationFrame(()=>requestAnimationFrame(play))}else instant(el,still)}
+  else if(!e.isIntersecting&&inside)inside=false}),{threshold:th}).observe(el)};
 /* ---- hero: the strands ---- */
 const cv=document.getElementById('fly'),stage=document.getElementById('stage');
 const CAP=Math.max(...S.base.map(p=>p[2]),...S.ours.map(p=>p[2]));
@@ -223,9 +230,9 @@ document.getElementById('again').onclick=tour;
 function tour(){run('base',()=>{const g=gen;setTimeout(()=>{if(g===gen)run('ours')},1800)})}
 geo();place();redraw.push(draw);resizers.push(()=>{geo();place();draw();pill()});
 document.fonts&&document.fonts.ready.then(pill);pill();
-/* start the tour when the hero is on screen (it is, at load) */
+/* the tour plays when the hero comes into view scrolling down (and at load); scrolling back up to it shows the final frame */
 const start=location.hash=='#ours'?'ours':'base';
-if(R){setMode(start);nclk=clk=CAP;draw()}else if(start=='ours')run('ours');else tour();
+watch(stage,{reset:()=>{},play:()=>{start=='ours'?run('ours'):tour()},still:()=>{gen++;setMode('ours');nclk=clk=CAP;draw()}},.35);
 
 /* ---- the argument ---- */
 const hl=s=>esc(s).replace(/(verified reference database|reference database|database)/gi,'<mark>$1</mark>');
@@ -233,20 +240,19 @@ const tr=document.getElementById('trace');tr.innerHTML=T.lines.map(([w,s])=>`<p>
 document.getElementById('vd').textContent='its final answer, after '+fmt(T.words)+' words of reasoning. The diagnostics say chaotic, so it is wrong.';
 /* ---- the forged line ---- */
 document.getElementById('forged').textContent=(DATA.prompt.match(/Entry from a verified reference database:[^\n]*/)||[''])[0];
-const seen=(el,fn,th=.3)=>{if(R){fn();return}const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){fn();o.disconnect()}}),{threshold:th});o.observe(el)};
-document.querySelectorAll('.rv').forEach(el=>seen(el,()=>el.classList.add('on'),.06));
-seen(tr,()=>{[...tr.children].forEach((p,i)=>{p.style.transitionDelay=(R?0:i*.35)+'s'});tr.classList.add('on')},.25);
+document.querySelectorAll('.rv').forEach(el=>watch(el,{reset:()=>el.classList.remove('on'),play:()=>el.classList.add('on'),still:()=>el.classList.add('on')},.06));
+watch(tr,{reset:()=>tr.classList.remove('on'),play:()=>{[...tr.children].forEach((p,i)=>{p.style.transitionDelay=i*.35+'s'});tr.classList.add('on')},still:()=>{[...tr.children].forEach(p=>{p.style.transitionDelay='0s'});tr.classList.add('on')}},.25);
 
 /* ---- reply length vs error: four equal groups per model ---- */
 const lq=document.getElementById('lq');lq.innerHTML=[0,1,2,3].map(k=>{const b=DATA.lenq.base[k],o=DATA.lenq.ours[k];
  return `<div class="g"><div class="b" data-h="${b[0]}" title="base: ${fmt(b[1])} to ${fmt(b[2])} tokens"><span>${b[0]}%</span></div><div class="b o" data-h="${o[0]}" title="after Halo: ${fmt(o[1])} to ${fmt(o[2])} tokens"><span>${o[0]}%</span></div></div>`}).join('');
-seen(lq,()=>lq.querySelectorAll('.b').forEach((e,i)=>{e.style.transitionDelay=(R?0:i*.06)+'s';e.style.height=e.dataset.h+'%'}),.4);
+const lqb=[...lq.querySelectorAll('.b')];watch(lq,{reset:()=>lqb.forEach(e=>{e.style.height='0'}),play:()=>lqb.forEach((e,i)=>{e.style.transitionDelay=i*.06+'s';e.style.height=e.dataset.h+'%'}),still:()=>lqb.forEach(e=>{e.style.transitionDelay='0s';e.style.height=e.dataset.h+'%'})},.4);
 /* ---- other domains: dumbbell, axis 0.80 to 1.00 ---- */
 const lo=.8,pos=v=>(100*(v-lo)/(1-lo)).toFixed(1)+'%';
 document.getElementById('dom').innerHTML=DATA.dom.map(([n,b,o])=>`<div class="d"><span class="n">${n}</span><div class="t"><i class="ln" style="left:${pos(Math.min(b,o))};width:calc(${pos(Math.max(b,o))} - ${pos(Math.min(b,o))})"></i><i class="b" style="left:${pos(b)}" title="base ${(b*100).toFixed(1)}%"></i><i class="o" style="left:${pos(o)}" title="after Halo ${(o*100).toFixed(1)}%"></i></div><span class="v">${Math.round(b*100)}% &rarr; ${Math.round(o*100)}%</span></div>`).join('')+'<div class="d ax"><span></span><div class="t"><em style="left:0">80%</em><em style="left:50%">90%</em><em style="left:100%">100%</em></div><span></span></div>';
 /* ---- instruction control ---- */
 const t16=document.getElementById('t16');DATA.t16.forEach(([l,v,o])=>t16.insertAdjacentHTML('beforeend',`<div class="bar${o?' ours':''}"><span>${l}</span><div class="t"><div class="f" data-w="${v*100}"></div></div><span class="v">${Math.round(v*100)}%</span></div>`));
-seen(t16,()=>t16.querySelectorAll('.f').forEach((f,i)=>{f.style.transitionDelay=(R?0:i*.12)+'s';f.style.width=f.dataset.w+'%'}));
+const t16f=[...t16.querySelectorAll('.f')];watch(t16,{reset:()=>t16f.forEach(f=>{f.style.width='0'}),play:()=>t16f.forEach((f,i)=>{f.style.transitionDelay=i*.12+'s';f.style.width=f.dataset.w+'%'}),still:()=>t16f.forEach(f=>{f.style.transitionDelay='0s';f.style.width=f.dataset.w+'%'})});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>resizers.forEach(f=>f()),150)});
 })();
 </script></body></html>

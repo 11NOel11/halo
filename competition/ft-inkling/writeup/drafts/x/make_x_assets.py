@@ -18,7 +18,7 @@ D = json.loads(s[s.index("{"):s.rindex("}") + 1])
 L = lambda p: [json.loads(x) for x in open(os.path.join(FT, p)) if x.strip()]
 
 PAPER, INK, MUTED, FAINT, GREY, TRACK = "#0c0c0c", "#ececea", "#9a9a97", "#6a6a67", "#55554f", "#1c1c1b"
-OK, FAIL = "#5cc28a", "#e0644f"
+OK, FAIL = "#ececea", "#e0644f"  # no green (Noel 2026-12-10): right / ours = ink, wrong = red
 SANS = "/System/Library/Fonts/HelveticaNeue.ttc"
 SERIF = "/System/Library/Fonts/Supplemental/Georgia.ttf"
 SERIF_I = "/System/Library/Fonts/Supplemental/Georgia Italic.ttf"
