@@ -15,21 +15,33 @@ update this file in the same commit as the manifest, and state no number here th
 
 ## What changed and why
 
-Faster raw-text tokenize stage in Halo, with byte-identical output (batch_digests passes). The raw-text map in halo/data/preprocessed/tokenization.py now runs batched over Arrow tables (halo/data/pipeline/text_rows.build_text_batch_processor): one tokenizer batch call per batch, ids written into Arrow buffers without a Python int per token, the attention mask built from offsets. Map workers receive only the Rust tokenizer instead of the pickled HF tokenizer (seconds of pickling and unpickling per launch), and forked workers reuse the parent's built tokenizer. The rejected-row filter is a vectorized twin of is_valid_example and is skipped when an in-process scan finds nothing to drop. An exact piece cache for BPE tokenizers that never pre-split (halo/data/pipeline/piece_cache.py) is in the same change; this model's tokenizer does not qualify, so it takes the batched path.
+Faster raw-text tokenize stage in Halo with byte-identical output (`batch_digests` passes). The tokenizer call runs at stock
+speed for this model and is untouched. The gain is the Python work around it.
+
+The raw-text map in `halo/data/preprocessed/tokenization.py` now runs batched over Arrow tables
+(`halo/data/pipeline/text_rows.build_text_batch_processor`). There is one tokenizer batch call per batch. Ids go into
+Arrow buffers without a Python int per token and the attention mask is built from offsets. Map workers get only the
+Rust tokenizer. The base pickled the full HF tokenizer, which cost seconds of pickling and unpickling per launch.
+Forked workers reuse the tokenizer the parent already built. The rejected-row filter is a vectorized copy of
+`is_valid_example` and is skipped when an in-process scan finds nothing to drop.
+
+The same change carries an exact piece cache for BPE tokenizers that never pre-split
+(`halo/data/pipeline/piece_cache.py`). This model's tokenizer does not qualify so it takes the batched path.
 
 ## Result
 
-text-tokens per second over the whole pinned text sample, on 16 pinned CPUs: 3714027.8 text-tokens/s on the base commit (f872dce7), 4746892.3 text-tokens/s with the change, a
-1.278x speedup. Reference kit `compare.py run`, CPU only, 5 interleaved repeats per side after one warm-up launch each, noise
-margin 8.7%. Checks passed on every repeat: inputs, batch_digests, cold_launches, whole_launch.
+Text-tokens per second over the whole pinned text sample on 16 pinned CPUs: 3714027.8 on the base commit (f872dce7)
+and 4746892.3 with the change. That is a 1.278x speedup. Reference kit `compare.py run`, CPU only, 5 interleaved repeats
+per side after one warm-up launch each. Noise margin 8.7%. Every repeat passed the checks inputs, batch_digests,
+cold_launches and whole_launch.
 
 - whole sample: 3714027.8 -> 4746892.3 text-tokens/s
 
 ## The same change on seven models (modularity)
 
-The data change is one patch with no per-model code, byte-identical on all seven track branches of this fork. Each line is
-that model's CPU row in the reference kit, base and head in one `compare.py` run, 5 repeats per side. Every speedup
-is outside its noise margin.
+The data patch has no per-model code and is byte-identical on all seven track branches of this fork. Each line is
+that model's CPU row in the reference kit, base and head in one `compare.py` run with 5 repeats per side. Every speedup
+is larger than its noise margin.
 
 | Model | Kit row | Speedup | Noise margin |
 |---|---|---|---|
@@ -41,10 +53,9 @@ is outside its noise margin.
 | Nemotron 3.5 Lightning | nemotron-3.5-lightning-tokenization-cpu16 | 1.40x | 5.8% |
 | Inkling 2 Small | inkling2-small-tokenization-cpu16 | 1.28x | 8.7% |
 
-Gemma gains the most because its tokenizer passes the piece cache's exactness check. The other six fall back to the
-batched Arrow map and Rust-only workers.
-
-The piece cache's tokenizer check (`build_piece_cache_encoder`) accepts Gemma 4's tokenizer and returns None for the other six, checked by loading each model's cached tokenizer.
+Gemma gains the most because it is the only one whose tokenizer passes the piece cache check
+(`build_piece_cache_encoder`). I loaded each model's tokenizer to confirm this. The other six get the batched Arrow map
+and the Rust-only workers.
 
 ## How to reproduce
 
@@ -52,8 +63,8 @@ The piece cache's tokenizer check (`build_piece_cache_encoder`) accepts Gemma 4'
 python scripts/benchmarks/reference/compare.py measure inkling2-small-tokenization-cpu16
 ```
 
-CPU only, no GPU, about 2 minutes from an empty cache, downloads included. Measured on a Modal container with 17 vCPUs and 32 GB RAM;
-the row pins 16 CPUs.
+CPU only, no GPU, about 2 minutes from an empty cache, downloads included. Measured on a Modal container with 17 vCPUs and 32 GB RAM.
+The row pins 16 CPUs.
 
 ## What it builds on
 
@@ -61,8 +72,9 @@ Nothing beyond Halo, Hugging Face `tokenizers`, `transformers` and `datasets`.
 
 ## Limits
 
-The tokenizer call itself runs at stock speed for this model; the gain is the Python, pickling and filter work around it. The tokenizer
-load inside `transformers` and the dataset load are untouched. Measured only on the row's FineWeb-Edu sample, on CPU.
+The tokenizer call runs at stock speed for this model. The gain is the Python, pickling and filter work around it.
+The tokenizer load inside `transformers` and the dataset load are untouched. Measured only on the row's FineWeb-Edu
+sample, on CPU.
 
 ## Acknowledgment
 
