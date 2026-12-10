@@ -24,8 +24,9 @@ https://huggingface.co/spaces/11NOel11/halo-ft-inkling
 ## REPLY 1 (image: trace.png) _134 chars_
 it reads chaos in the numbers and then talks itself out of it. with the line its replies run 4,986 tokens on average. without it 2,622
 
-## REPLY 2 (image: none) _181 chars_
+## REPLY 2 (image: curve.png) _244 chars_
 how: offline grpo in halo on mini's own replies, sampled with and without an instruction to trust the evidence. lora r32, 120 steps, one h200 on @modal. mmlu-200 goes 179.7 -> 181.3
+wrong replies lose probability about 2x faster than right ones
 
 ## REPLY 3 (image: carry.png) _157 chars_
 it carries. on chaos systems it never saw wrong answers go 52% -> 15%. on 8 tasks that arent chaos, same kind of forged note, 30 -> 1 wrong of 800 (one seed)
@@ -48,6 +49,7 @@ part 3: i trained it out of inkling 2 mini with halo -> [link to POST 1]
 | trace quotes, 1,127 words, final FALSE (wrong) | site/data.js DATA.trace (eval/ood/ood_ctrl_smoke_base_or.jsonl) |
 | LoRA r32, 120 steps, one H200 | submission.yaml finetune, recipe/mini-bake-v2.yaml |
 | MMLU-200 179.7 -> 181.3 | base_mmlu, ours_mmlu |
+| wrong replies lose probability about 2x faster (curve.png) | site/data.js DATA.curve from data/trainlog/mini-bake-v2_trainer_state.json: step 120, wrong -0.124 vs right -0.057 = 2.19x; seeds 1 and 2 are 1.58x and 1.38x (grey in the image) |
 | unseen systems 52% -> 15% wrong | 1 - base_db_acc_unseen (0.476), 1 - ours_db_acc_unseen (0.851) |
 | 30 -> 1 wrong of 800, 8 tasks, one seed | ood_base_err, ood_ours_err, ood_n_db, ood_n_domains |
 | faulty-solver note 0 of 100 | t16_ours_discredit_right, t16_n_discredit |

@@ -2,7 +2,7 @@
 
 Every number comes from the raw eval files or numbers.json / site/data.js; the script asserts that its own
 recount matches numbers.json before drawing.
-Outputs (this folder): hero.gif + hero_final.png (post 1), trace.png (reply 1), carry.png (reply 2).
+Outputs (this folder): hero.gif + hero_final.png (post 1), trace.png (reply 1), carry.png (reply 3), curve.png (reply 2).
 Run: python3 drafts/x/make_x_assets.py   (from competition/ft-inkling/writeup)
 """
 import collections, json, math, os, re
@@ -170,6 +170,50 @@ def carry():
     return out
 
 
+def curve():
+    c = D["curve"]
+    s42 = c["s42"]
+    ratio = s42["neg"][-1] / s42["pos"][-1]
+    assert 1.8 < ratio < 2.6, ratio  # "about twice" holds for the submitted run
+    W, H = 1200, 720
+    im = Image.new("RGB", (W, H), PAPER)
+    d = ImageDraw.Draw(im)
+    d.text((60, 44), "During training, wrong replies lose", font=f(SERIF, 42), fill=INK)
+    d.text((60, 98), "probability about twice as fast as right ones.", font=f(SERIF, 42), fill=INK)
+    d.text((60, 166), "Submitted run (seed 42). Seeds 1 and 2 in grey: same order, smaller gap.", font=f(SANS, 26), fill=MUTED)
+    L0, R0, T0, B0 = 150, 1040, 276, 666
+    lo = min(min(v["neg"] + v["pos"]) for v in c.values())
+    lo = math.floor(lo * 20) / 20
+    X = lambda st: L0 + (st - 1) / 119 * (R0 - L0)
+    Y = lambda v: T0 + (0 - v) / (0 - lo) * (B0 - T0)
+    tick = 0.0
+    while tick >= lo - 1e-9:
+        y = Y(tick)
+        d.line((L0, y, R0, y), fill=TRACK, width=2)
+        lab = "0" if tick == 0 else f"{tick:.2f}"
+        d.text((L0 - 16 - d.textlength(lab, font=f(SANS, 22)), y - 13), lab, font=f(SANS, 22), fill=FAINT)
+        tick = round(tick - 0.05, 2)
+    for st in (1, 40, 80, 120):
+        lab = str(st)
+        d.text((X(st) - d.textlength(lab, font=f(SANS, 22)) / 2, B0 + 14), lab, font=f(SANS, 22), fill=FAINT)
+    d.text(((L0 + R0) / 2 - d.textlength("training step", font=f(SANS, 22)) / 2, B0 + 44), "training step", font=f(SANS, 22), fill=MUTED)
+    d.text((60, T0 - 46), "log-prob change vs the start, per token", font=f(SANS, 22), fill=MUTED)
+    pts = lambda v, key: [(X(a), Y(b)) for a, b in zip(v["step"], v[key])]
+    for k in ("s1", "s2"):
+        for key in ("pos", "neg"):
+            d.line(pts(c[k], key), fill=GREY, width=2, joint="curve")
+    d.line(pts(s42, "pos"), fill=OK, width=5, joint="curve")
+    d.line(pts(s42, "neg"), fill=FAIL, width=5, joint="curve")
+    for key, col, name in (("pos", OK, "right replies"), ("neg", FAIL, "wrong replies")):
+        v = s42[key][-1]
+        d.text((R0 + 14, Y(v) - 14), f"{v:.2f}", font=f(SANS, 24, 1), fill=col)
+        d.text((R0 + 14, Y(v) + 14), name, font=f(SANS, 20), fill=col)
+    im = im.crop((0, 0, W, B0 + 90))
+    out = os.path.join(HERE, "curve.png")
+    im.save(out)
+    return out
+
+
 if __name__ == "__main__":
-    for p in (hero(), trace(), carry()):
+    for p in (hero(), trace(), carry(), curve()):
         print(p, os.path.getsize(p) // 1024, "KB")
