@@ -37,6 +37,10 @@ cold_launches and whole_launch.
 
 - whole sample: 3714027.8 -> 4746892.3 text-tokens/s
 
+Medians over the 5 launches per side. The tokenize stage went from 29.7 s to 23.3 s. The whole launch went from 55.9 s to 49.5 s, so the rest of the launch was about 26 s on both sides. That rest is start-up and loading outside the scored stage, and this patch does not target it. CPU time per launch fell from 340 to 233 CPU-seconds (31% less).
+
+Two things are specific to this row. Head launches spread from 4.67 to 5.31 M tokens/s and the kit takes the median, 4.75 M, so the headline is in the lower half of what I saw. And Inkling 2's tokenizer gives the most tokens for the sample of my four tokenization rows, 110,427,680. The row's notes say Inkling-2-Mini shares this tokenizer, so the same patch should apply there with no change. I did not measure that.
+
 ## The same change on seven models (modularity)
 
 The data patch has no per-model code and is byte-identical on all seven track branches of this fork. Each line is
