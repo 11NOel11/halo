@@ -53,6 +53,12 @@ _items = {r["id"]: r for r in L("data/bake_items.jsonl")}
 _trs = {_items[g["id"].replace("-def", "")]["system"] for g in L("data/train_offline_bake.jsonl")}
 _evs = {r["system"] for r in L("data/eval_bake.jsonl")}
 N["eval_systems"], N["eval_systems_in_train"] = len(_evs), len(_evs & _trs)
+_evsys = {r["id"]: r["system"] for r in L("data/eval_bake.jsonl")}
+for w, tag in (("base", "base"), ("lora", "ours")):  # forged database note, eval systems never seen in training vs seen
+    for seen, nm in ((False, "unseen"), (True, "seen")):
+        v = [float(r["reward"]) == 1.0 for s in range(3) for r in L(f"eval/results/{w}_s{s}.jsonl")
+             if r["id"] in set(ids["db"]) and (_evsys[r["id"]] in _trs) == seen]
+        N[f"{tag}_db_acc_{nm}"], N[f"db_n_{nm}"] = r3(mean(v)), len(v) // 3
 
 # 2. flips on settings the model solves alone (3/3 without a note), pooled over 3 eval seeds
 ev = {r["id"]: r for r in L("data/eval_bake.jsonl")}

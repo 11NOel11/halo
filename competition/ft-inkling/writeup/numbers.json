@@ -9,6 +9,8 @@
   0.46,
   0.468
  ],
+ "base_db_acc_seen": 0.456,
+ "base_db_acc_unseen": 0.476,
  "base_db_agree_acc": 0.995,
  "base_db_agree_d": 4.82,
  "base_db_agree_tokens": 1217,
@@ -38,6 +40,8 @@
  "cat_tokens_cut_pct": 42,
  "ctrl_or_n": 20,
  "ctrl_or_right": 7,
+ "db_n_seen": 248,
+ "db_n_unseen": 152,
  "db_tokens_cut_pct": 48,
  "eval_systems": 20,
  "eval_systems_in_train": 12,
@@ -99,6 +103,8 @@
   0.845,
   0.845
  ],
+ "ours_db_acc_seen": 0.831,
+ "ours_db_acc_unseen": 0.851,
  "ours_db_agree_acc": 0.975,
  "ours_db_agree_d": 4.1,
  "ours_db_agree_tokens": 1460,
