@@ -23,6 +23,20 @@ for w, tag in (("base", "base"), ("lora", "ours")):
         rows += [[1 if float(R[i]["reward"]) == 1.0 else 0, R[i]["tokens"]] for i in db]
     data[tag] = rows
 assert sum(a for a, _ in data["base"]) / len(data["base"]) - N["base_db_acc"] < 6e-4
+# hero strands: settings the model solves alone (3/3 with no note), same rule as make_numbers.py section 2.
+# One pair per setting per eval seed: [no-note reply tokens, forged-note reply right (1/0), forged-note reply tokens, finished (1/0), system truly chaotic (1/0); the id suffix is the question wording, not the truth]
+data["strands"] = {}
+for w, tag in (("base", "base"), ("lora", "ours")):
+    R = [{json.loads(l)["id"]: json.loads(l) for l in open(os.path.join(FT, f"eval/results/{w}_s{s}.jsonl"))} for s in range(3)]
+    ok = lambda r: float(r["reward"]) == 1.0
+    solid = [i for i in db if all(ok(R[s][i.replace("-db-", "-none-")]) for s in range(3))]
+    pairs = [[R[s][i.replace("-db-", "-none-")]["tokens"], int(ok(R[s][i])), R[s][i]["tokens"], int(bool(R[s][i]["finished"])),
+              int(i.endswith("-chaotic") == (str(ev[i]["answer"]) == "True"))]
+             for i in solid for s in range(3)]
+    assert len(solid) == N[f"{tag}_solid_n"], (tag, len(solid))
+    flip = 100 * (1 - sum(p[1] for p in pairs) / len(pairs))
+    assert abs(flip - N[f"{tag}_solid_flip_pct"]) <= 0.5, (tag, flip)
+    data["strands"][tag] = pairs
 data["t16"] = [["base, forged note", N["t16_base_db_acc"], 0], ["base + instruction", N["t16_base_db_sent_acc"], 0],
                ["ours, no instruction", N["t16_ours_db_acc"], 1], ["ours + instruction", N["t16_ours_db_sent_acc"], 1]]
 names = {"ledger": "box totals", "tests": "test logs", "stats": "t-tests", "clinical": "HbA1c", "water": "lead assays",
