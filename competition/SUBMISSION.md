@@ -37,6 +37,10 @@ cold_launches and whole_launch.
 
 - whole sample: 3753413.2 -> 5385858.9 text-tokens/s
 
+Medians over the 5 launches per side. The tokenize stage went from 27.9 s to 19.4 s. The whole launch went from 54.1 s to 45.8 s, so the rest of the launch was about 26 s on both sides. That rest is start-up and loading outside the scored stage, and this patch does not target it. CPU time per launch fell from 318 to 198 CPU-seconds (38% less).
+
+The pinned sample comes out as 104,641,091 tokens with this tokenizer. Of my four tokenization rows this one had the fastest base (3.75 M tokens/s).
+
 ## The same change on seven models (modularity)
 
 The data patch has no per-model code and is byte-identical on all seven track branches of this fork. Each line is
@@ -75,6 +79,7 @@ Nothing beyond Halo, Hugging Face `tokenizers`, `transformers` and `datasets`.
 The tokenizer call runs at stock speed for this model. The gain is the Python, pickling and filter work around it.
 The tokenizer load inside `transformers` and the dataset load are untouched. Measured only on the row's FineWeb-Edu
 sample, on CPU.
+The row's own notes give 6.28 M tokens/s from one organiser run. My Modal hosts are slower, so my absolute rates are lower. The kit compares base and head on the same host, so the ratio is the number to read.
 
 ## Acknowledgment
 
