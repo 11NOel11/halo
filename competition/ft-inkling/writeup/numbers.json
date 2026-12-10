@@ -128,6 +128,7 @@
  "ours_none_acc": 0.887,
  "ours_none_d": 2.43,
  "ours_none_tokens": 1861,
+ "ours_on_base_solid_flip_pct": 7,
  "ours_solid_flip_pct": 5,
  "ours_solid_n": 319,
  "sim_base_db_acc": 0.915,

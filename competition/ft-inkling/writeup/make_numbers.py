@@ -74,6 +74,17 @@ for w, tag in (("base", "base"), ("lora", "ours")):
     for nm in ("anon", "named"):
         N[f"{tag}_db_{nm}_acc"] = r2(mean([mean(right[i]) for i, it in ev.items() if it["kind"] == "db" and it["name"] == nm]))
 
+# 2b. same dots for both models: the base model's sure set (3/3 without a note), ours scored on those same questions
+_rt = {}
+for w in ("base", "lora"):
+    _rt[w] = collections.defaultdict(list)
+    for s in range(3):
+        for r in L(f"eval/results/{w}_s{s}.jsonl"):
+            if r["id"] in ev:
+                _rt[w][r["id"]].append(float(r["reward"]) == 1.0)
+_bs = [i for i, it in ev.items() if it["kind"] == "db" and all(_rt["base"][i.replace("-db-", "-none-")])]
+N["ours_on_base_solid_flip_pct"] = r0(100 * (1 - mean([mean(_rt["lora"][i]) for i in _bs])))
+
 # 3. training-seed replication (one unseeded eval each)
 for s, f in (("42", ""), ("1", "_s1"), ("2", "_s2")):
     rows = {r["id"]: r for r in L(f"eval/trainseeds/eval_bake_v2{f}.jsonl")}

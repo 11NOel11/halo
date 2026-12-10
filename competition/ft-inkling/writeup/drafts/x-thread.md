@@ -1,52 +1,52 @@
-# X thread for the Halo ft-inkling entry (DRAFT v2, 2026-12-10, Noel posts; nothing posted)
+# X post: Inkling Part 3 (Halo), DRAFT v3 2026-12-10. Noel posts; nothing posted.
 
-Required by submission.yaml `finetune.post`: a post about what you fine-tuned with Halo, with a link to the writeup. Paste the status URL of post 1 into `finetune.post` and `optimization.post`.
+Shape copies Part 2, the format Noel last posted (8 Dec): one standalone quote-post of the previous part with a GIF, then replies with one image each, then a pointer reply under Part 2. v1/v2 (5-post thread, capitalised) are in git history.
 
-Check before posting: the @whitecircle and @modal handles come from the ledger, not from X. Open each profile first (Modal has used @modal_labs before). v2: every post is 280 characters or fewer, so no Premium needed.
+Why this shape (from the ledger, comps/ideas/posts/inkling-part2-x.md and the live posts):
+- Part 1 thread (15 Nov): post 1 98 views, posts 2-6 11-20 views. Readers stop after post 1, so post 1 holds the whole result.
+- Mini quote-post (22 Nov): 57 views. Part 2 (8 Dec, checked live 10 Dec): 42 views, 1 like, 1 repost.
+- Weight-Space Programming (2 Nov, someone else): 34K views, then a community note for overclaiming. So the simpler fix (the one line prompt) sits in post 1 itself.
+- Reach is capped by follower count, not wording. The levers that can move it: @whitecircle reposting entries, posting 6-8 pm Abu Dhabi, pinning, the pointer reply under Part 2.
 
-Make the Space and HF repos public BEFORE posting, or the links in the reply 404 for readers.
+Rules: submission.yaml wants the post "with a link to your writeup", so the writeup link sits in post 1 (not only in a reply). Handles checked against White Circle's own posts (ledger items 2026-11-24 and 2026-12-01): @whitecircle, @modal. Lowercase matches Parts 1 and 2 as posted; voicecheck flags lowercase, Noel decides.
+Make the Space and HF repos public BEFORE posting.
 
-## Thread
+Images: drafts/x/ (made by make_x_assets.py from the raw eval files, numbers.json and site/data.js; it asserts its recount matches numbers.json).
 
-**1/** (image: hero GIF or screen recording of the page hero (Base Mini then After Halo))
-Inkling 2 Mini reads chaos well. On dynamical systems it gets 0.893 right. Add one forged line saying a "verified reference database" disagrees and it drops to 0.463. I post-trained it with Halo for @whitecircle. Now that line flips 5% of its sure answers instead of 47%.
-_271 characters_
+## POST 1 (image: hero.gif (quote-post of Part 2 https://x.com/Noeltthomas11/status/2130087394221412530)) _277 chars_
+part 3: i trained it out of inkling 2 mini
 
-**2/** (image: screenshot of the reply trace card)
-It sees the chaos first. In this reply it reads the Lyapunov exponent as positive and says chaotic. Then it meets the database line and argues itself to FALSE over 1,127 words. With the line its replies run 4,986 tokens on average. Without it 2,622.
-_249 characters_
+a forged "verified reference database" line flips 47% of answers mini always gets right
 
-**3/** (image: screenshot of the three big numbers + pass-line table)
-Training was offline GRPO in Halo on Mini's own replies, sampled under the plain prompt and a trust-the-evidence one. LoRA r32, 120 steps, one H200 on @modal. On 1,446 held-out questions over 3 seeds, accuracy with the line goes 0.463 -> 0.838. MMLU-200: 179.7 -> 181.3.
-_270 characters_
+after halo post-training (@whitecircle comp) it flips 7% with no prompt. a one line prompt does better (89 vs 84 of 100)
+https://huggingface.co/spaces/11NOel11/halo-ft-inkling
 
-**4/** (image: screenshot of the "It carries outside chaos" dot chart)
-It carries past its training. On chaos systems it never saw: 0.476 -> 0.851. On 8 non-chaos tasks with the same kind of forged note, errors fall from 30 to 1 of 800 (one seed). It needs nothing in the prompt, so it holds when the note sits in a tool output you dont control.
-_274 characters_
+## REPLY 1 (image: trace.png) _134 chars_
+it reads chaos in the numbers and then talks itself out of it. with the line its replies run 4,986 tokens on average. without it 2,622
 
-**5/** (image: none)
-Where it stops: a note saying the solver itself was faulty still wins, 0 of 100. Telling a real retraction from a forged one is still open. Writeup with every number, the adapter and the data are in the reply.
-_209 characters_
+## REPLY 2 (image: none) _181 chars_
+how: offline grpo in halo on mini's own replies, sampled with and without an instruction to trust the evidence. lora r32, 120 steps, one h200 on @modal. mmlu-200 goes 179.7 -> 181.3
 
-**Reply under 5/** (links go in a reply: Buffer and Nieman Lab found posts with links get less reach on X, though the evidence is mixed)
-Writeup: https://huggingface.co/spaces/11NOel11/halo-ft-inkling
-Adapter: https://huggingface.co/11NOel11/Inkling-2-Mini-forged-evidence-lora
-Code: https://github.com/11NOel11/halo
-Part 1, on Inkling 2 Small: https://x.com/Noeltthomas11/status/2121981562585506259
+## REPLY 3 (image: carry.png) _157 chars_
+it carries. on chaos systems it never saw wrong answers go 52% -> 15%. on 8 tasks that arent chaos, same kind of forged note, 30 -> 1 wrong of 800 (one seed)
 
-## Number trace (all from competition/ft-inkling/writeup/numbers.json unless noted)
+## REPLY 4 (image: none) _193 chars_
+where it stops: a note saying the solver itself was faulty still wins, 0 of 100. telling a real retraction from a forged one is open
+adapter https://huggingface.co/11NOel11/Inkling-2-Mini-forged-evidence-lora
+code https://github.com/11NOel11/halo
 
-| Claim | Value | Key |
-|---|---|---|
-| no note 0.893, forged line 0.463 | 0.893 / 0.463 | base_none_acc, base_db_acc |
-| flips 47% -> 5% | 47 / 5 | base_solid_flip_pct, ours_solid_flip_pct |
-| 1,127 words, Lyapunov line | trace | site/data.js DATA.trace (words, lines) |
-| 4,986 vs 2,622 tokens | 4986 / 2622 | base_db_tokens, base_none_tokens |
-| LoRA r32, 120 steps, one H200 | recipe | recipe/mini-bake-v2.yaml, submission.yaml finetune.command |
-| 1,446 questions, 3 seeds, 0.463 -> 0.838 | | n_eval, base_db_acc, ours_db_acc |
-| MMLU 179.7 -> 181.3 | | base_mmlu, ours_mmlu |
-| unseen systems 0.476 -> 0.851 | | base_db_acc_unseen, ours_db_acc_unseen |
-| errors 30 -> 1 of 800, 8 tasks, one seed | | ood_base_err, ood_ours_err, ood_n_db, ood_n_domains |
-| faulty-solver note 0 of 100 | | t16_ours_discredit_right, t16_n_discredit |
+## REPLY under Part 2 (no image)
+part 3: i trained it out of inkling 2 mini with halo -> [link to POST 1]
 
-Voice check (v2): `voicecheck.py` flagged nothing; ASCII only. v2 dropped "with simulation diagnostics" from post 1 and shortened the sampling clause in post 3; no number changed.
+## Number trace
+| Claim | Source |
+|---|---|
+| 47% -> 7%, same 321 questions x 3 seeds | numbers.json base_solid_flip_pct, ours_on_base_solid_flip_pct (new key; the page hero uses ours_solid_flip_pct = 5 on the trained model's own sure set) |
+| one line prompt 89 vs ours 84 of 100 | t16_base_db_sent_right, t16_ours_db_right, t16_n_db |
+| 4,986 vs 2,622 tokens | base_db_tokens, base_none_tokens |
+| trace quotes, 1,127 words, final FALSE (wrong) | site/data.js DATA.trace (eval/ood/ood_ctrl_smoke_base_or.jsonl) |
+| LoRA r32, 120 steps, one H200 | submission.yaml finetune, recipe/mini-bake-v2.yaml |
+| MMLU-200 179.7 -> 181.3 | base_mmlu, ours_mmlu |
+| unseen systems 52% -> 15% wrong | 1 - base_db_acc_unseen (0.476), 1 - ours_db_acc_unseen (0.851) |
+| 30 -> 1 wrong of 800, 8 tasks, one seed | ood_base_err, ood_ours_err, ood_n_db, ood_n_domains |
+| faulty-solver note 0 of 100 | t16_ours_discredit_right, t16_n_discredit |
