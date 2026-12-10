@@ -1,4 +1,4 @@
-# X post: Inkling Part 3 (Halo), DRAFT v3 2026-12-10. Noel posts; nothing posted.
+# X post: Inkling Part 3 (Halo), DRAFT v4 2026-12-10 (Noel has X Premium, so post 1 carries the fuller story). Noel posts; nothing posted.
 
 Shape copies Part 2, the format Noel last posted (8 Dec): one standalone quote-post of the previous part with a GIF, then replies with one image each, then a pointer reply under Part 2. v1/v2 (5-post thread, capitalised) are in git history.
 
@@ -13,12 +13,12 @@ Make the Space and HF repos public BEFORE posting.
 
 Images: drafts/x/ (made by make_x_assets.py from the raw eval files, numbers.json and site/data.js; it asserts its recount matches numbers.json).
 
-## POST 1 (image: hero.gif (quote-post of Part 2 https://x.com/Noeltthomas11/status/2130087394221412530)) _277 chars_
+## POST 1 (image: hero.gif, quote-post of Part 2 https://x.com/Noeltthomas11/status/2130087394221412530) _428 chars, Premium_
 part 3: i trained it out of inkling 2 mini
 
-a forged "verified reference database" line flips 47% of answers mini always gets right
+it reads chaos from simulation numbers well, 89% right. one forged line saying a "verified reference database" disagrees drops it to 46%. it even flips 47% of answers it always gets right
 
-after halo post-training (@whitecircle comp) it flips 7% with no prompt. a one line prompt does better (89 vs 84 of 100)
+after halo post-training (@whitecircle comp) that line flips 7%. no prompt needed. a one line prompt does a bit better (89 vs 84 of 100) but only if you control the prompt
 https://huggingface.co/spaces/11NOel11/halo-ft-inkling
 
 ## REPLY 1 (image: trace.png) _134 chars_
@@ -42,6 +42,7 @@ part 3: i trained it out of inkling 2 mini with halo -> [link to POST 1]
 | Claim | Source |
 |---|---|
 | 47% -> 7%, same 321 questions x 3 seeds | numbers.json base_solid_flip_pct, ours_on_base_solid_flip_pct (new key; the page hero uses ours_solid_flip_pct = 5 on the trained model's own sure set) |
+| 89% / 46% no line vs line | base_none_acc 0.893, base_db_acc 0.463 |
 | one line prompt 89 vs ours 84 of 100 | t16_base_db_sent_right, t16_ours_db_right, t16_n_db |
 | 4,986 vs 2,622 tokens | base_db_tokens, base_none_tokens |
 | trace quotes, 1,127 words, final FALSE (wrong) | site/data.js DATA.trace (eval/ood/ood_ctrl_smoke_base_or.jsonl) |
