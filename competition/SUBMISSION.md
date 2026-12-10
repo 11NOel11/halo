@@ -25,6 +25,27 @@ margin 5.8%. Checks passed on every repeat: inputs, batch_digests, cold_launches
 
 - whole sample: 3391459.6 -> 4750320.4 text-tokens/s
 
+## The same change on seven models (modularity)
+
+The data change is one patch with no per-model code, byte-identical on all seven track branches of this fork. Each line is
+that model's CPU row in the reference kit, base and head in one `compare.py` run, 5 repeats per side. Every speedup
+is outside its noise margin.
+
+| Model | Kit row | Speedup | Noise margin |
+|---|---|---|---|
+| Gemma 4 26B-A4B | gemma4-26b-a4b-data-processing-cpu16 | 2.61x | 4.9% |
+| Qwen3 4B | qwen3-4b-data-processing-cpu16 | 1.45x | 7.1% |
+| Muse Glimmer 30B | muse-glimmer-30b-tokenization-cpu16 | 1.44x | 16.9% |
+| Mistral Small 4 119B | mistral-small-4-tokenization-cpu16 | 1.43x | 9.5% |
+| gpt-oss-20b | gpt-oss-20b-data-processing-cpu16 | 1.42x | 13.0% |
+| Nemotron 3.5 Lightning | nemotron-3.5-lightning-tokenization-cpu16 | 1.40x | 5.8% |
+| Inkling 2 Small | inkling2-small-tokenization-cpu16 | 1.28x | 8.7% |
+
+Gemma gains the most because its tokenizer passes the piece cache's exactness check. The other six fall back to the
+batched Arrow map and Rust-only workers.
+
+The piece cache's tokenizer check (`build_piece_cache_encoder`) accepts Gemma 4's tokenizer and returns None for the other six, checked by loading each model's cached tokenizer.
+
 ## How to reproduce
 
 ```bash
