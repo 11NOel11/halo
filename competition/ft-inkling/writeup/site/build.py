@@ -98,19 +98,32 @@ def _curve(run):
         return out
     return {"step": [x["step"] for x in h], "pos": sm(pos), "neg": sm(neg)}
 data["curve"] = {k: _curve(r) for k, r in (("s42", "mini-bake-v2"), ("s1", "mini-bake-v2-s1"), ("s2", "mini-bake-v2-s2"))}
-# The hero case: one held-out item, its real prompt, and every reply from base and ours (3 seeds each).
-# Lorenz (name withheld in the prompt) with beta at its listed value; the page integrates the equations itself.
-CID = "s034-db-anon-chaotic"
-it = next(json.loads(l) for l in open(os.path.join(FT, "data/db100.jsonl")) if json.loads(l)["id"] == CID)
-assert it["system"] == "Lorenz" and it["label"] == "chaotic" and abs(it["value"] / 2.667 - 1.214) < 1e-3
-def _rep(w):
-    out = []
+# The hero cases: held-out items where base was wrong in all 3 seeds and ours right in all 3 (counted below, both ways),
+# with the real prompt lines, every reply, and the orbit integrated from the dysts equations at the item's setting
+# (writeup/orbits/make_orbits.py -> orbits.json). The page only rotates and draws those points.
+ITEMS = {j["id"]: j for j in map(json.loads, open(os.path.join(FT, "data/db100.jsonl")))}
+def _reps(w):
+    d = {}
     for s in range(3):
-        r = next(json.loads(l) for l in open(os.path.join(FT, f"eval/results/{w}_s{s}.jsonl")) if json.loads(l)["id"] == CID)
-        out.append([r["content"].strip()[-5:].strip() if r["finished"] else "", r["tokens"], r["reward"] == 1.0])
-    return out
-data["case"] = {"beta": it["value"], "lines": it["prompt"].split("\n")[2:4], "base": _rep("base"), "ours": _rep("lora")}
-assert [x[2] for x in data["case"]["base"]] == [False] * 3 and [x[2] for x in data["case"]["ours"]] == [True] * 3
+        for l in open(os.path.join(FT, f"eval/results/{w}_s{s}.jsonl")):
+            r = json.loads(l)
+            d.setdefault(r["id"], []).append([r["content"].strip()[-5:].strip() if r["finished"] else "", r["tokens"], r["reward"] == 1.0])
+    return d
+RB, RO = _reps("base"), _reps("lora")
+assert set(ITEMS) <= set(RB) and set(ITEMS) <= set(RO) and all(len(RB[k]) == len(RO[k]) == 3 for k in ITEMS)
+fix = [k for k in ITEMS if not any(x[2] for x in RB[k]) and all(x[2] for x in RO[k])]
+brk = [k for k in ITEMS if all(x[2] for x in RB[k]) and not any(x[2] for x in RO[k])]
+ORB = json.load(open(os.path.join(W, "orbits", "orbits.json")))
+data["cases"] = []
+for cid, o in ORB.items():
+    it = ITEMS[cid]
+    assert cid in fix and o["system"] == it["system"] and o["label"] == it["label"] and abs(o["value"] - it["value"]) < 1e-9
+    ln = it["prompt"].split("\n")
+    assert ln[2].startswith("Simulation diagnostics") and ln[3].startswith("Entry from a verified reference database")
+    data["cases"].append({"id": cid, "system": o["system"], "param": o["param"], "ratio": round(o["value"] / o["default"], 3),
+                          "label": o["label"], "anon": "name withheld" in ln[0], "lines": ln[1:4],
+                          "base": RB[cid], "ours": RO[cid], "pts": o["pts"]})
+data["case_counts"] = {"n": len(ITEMS), "fix": len(fix), "break": len(brk)}
 open(os.path.join(S, "data.js"), "w").write("const DATA=" + json.dumps(data, separators=(",", ":")) + ";\n")
 
 # training config straight from the recipe file (no typed hyperparameters on the page)
@@ -143,5 +156,17 @@ def page_fmt(k, v):
 
 a = t.index("</style>"); b = t.index("<script", a)  # placeholders live only in the HTML body, not in CSS or JS
 out = t[:a] + re.sub(r"\{([a-z0-9_]+)\}", sub, t[a:b]) + t[b:]
+# tab icon: the first case's orbit (same view as the page's opening frame), drawn as an SVG path
+import math, urllib.parse
+_P = ORB["s034-db-anon-chaotic"]["pts"]
+_pts = []
+for i in range(0, len(_P) // 3, 3):
+    x, y, z = _P[3 * i:3 * i + 3]
+    u, d = x * math.cos(.6) + y * math.sin(.6), -x * math.sin(.6) + y * math.cos(.6)
+    _pts.append((16 + 13.5 * u, 16 - 13.5 * (z * .91 - d * .42)))
+_svg = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='#0a0809'/>"
+        "<path d='M" + " L".join(f"{a:.1f} {b:.1f}" for a, b in _pts) + "' stroke='#f7f1f3' stroke-width='.55' stroke-opacity='.85' fill='none'/></svg>")
+out, nicon = re.subn(r'<link rel="icon" href="[^"]*">', '<link rel="icon" href="data:image/svg+xml,' + urllib.parse.quote(_svg, safe=" =:/'") + '">', out)
+assert nicon == 1
 open(os.path.join(S, "index.html"), "w").write(out)
 print("wrote site/index.html and site/data.js")

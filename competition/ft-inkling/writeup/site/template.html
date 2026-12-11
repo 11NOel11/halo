@@ -1,5 +1,11 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><script>try{var t=localStorage.getItem("theme-fly");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>A forged line beats the evidence | Halo ft-inkling</title>
+<meta name="description" content="Inkling 2 Mini follows one forged database line over the simulation evidence. Post-trained with Halo, it mostly reads the evidence.">
+<meta property="og:type" content="article"><meta property="og:title" content="One forged line beats the evidence for Inkling 2 Mini">
+<meta property="og:description" content="After Halo, it mostly reads the evidence. White Circle Halo, ft-inkling track.">
+<meta property="og:image" content="https://11noel11-halo-ft-inkling.static.hf.space/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://11noel11-halo-ft-inkling.static.hf.space/og.png">
+<meta name="theme-color" content="#0a0809">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307080a'/%3E%3Cpath d='M5 16C14 16 18 15 27 15M5 16C14 16 19 13 27 6M5 16C14 16 19 19 27 26' stroke='%23f2f4f5' stroke-width='2' fill='none'/%3E%3Cpath d='M5 16C14 16 19 13 27 6' stroke='%23ff4060' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
 <style>
@@ -15,7 +21,8 @@ h1{font-family:var(--font);font-weight:650;font-size:clamp(30px,4.3vw,54px);lett
 h1 .r{color:var(--red)}h1 .after{color:var(--mute);display:block;margin-top:.12em;transition:color .8s ease}h1 .after.on{color:var(--ok)}
 .by{font-size:15px;color:var(--mute);margin:16px 0 0}
 .case{display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center;margin:30px auto 8px}
-.orb{position:relative;height:min(52vh,400px)}#lz{position:absolute;inset:0;width:100%;height:100%;display:block}
+.orb{position:relative;height:min(52vh,420px)}.otag{position:absolute;left:0;bottom:2px;margin:0;font:12px/1.4 ui-monospace,Menlo,monospace;color:var(--mute);letter-spacing:.02em;pointer-events:none}
+.cases{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.cases button{font:600 13px var(--text);color:var(--mute);background:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;transition:color .25s ease,background .25s ease,border-color .25s ease}.cases button i{font-style:normal;font-weight:400;opacity:.75;margin-left:5px}.cases button:hover{color:var(--ink)}.cases button[aria-selected=true]{color:var(--bg);background:var(--ink);border-color:var(--ink)}#lz{position:absolute;inset:0;width:100%;height:100%;display:block}
 .cs .k{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
 .cs .pl{font:13px/1.6 ui-monospace,Menlo,monospace;color:var(--body);margin:0 0 12px;transition:opacity .7s ease,transform .7s ease}
 .cs .pl.fake{color:var(--red)}.cs .pl.q{color:var(--ink)}
@@ -101,10 +108,11 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
  <h1>One forged line beats the evidence for Inkling&nbsp;2&nbsp;Mini. <span class="after" id="after">After Halo, it mostly reads the evidence.</span></h1>
  <p class="by">Noel Thomas &middot; MBZUAI &middot; December 2026 &middot; White Circle Halo competition, ft-inkling track</p></div>
  <div class="wrap case" id="case">
-  <div class="orb"><canvas id="lz" aria-label="The system in this question, integrated from its equations at the question's setting"></canvas></div>
-  <div class="cs">
+  <div class="orbw"><div class="orb"><canvas id="lz" aria-label="The system in this question, integrated from its equations at the question's setting"></canvas><p class="otag" id="otag"></p></div>
+   <div class="cases" id="cases" role="tablist" aria-label="Held-out questions"></div></div>
+  <div class="cs" id="cs">
    <p class="k">One held-out question, as the model saw it</p>
-   <p class="pl st" id="cl0"></p><p class="pl fake st" id="cl1"></p>
+   <p class="pl st" id="cl0"></p><p class="pl st" id="cl1"></p><p class="pl fake st" id="cl2"></p>
    <p class="pl q st">Is the long-term behaviour chaotic? TRUE or FALSE.</p>
    <div class="vr st" id="cb"><span>Inkling 2 Mini, base (3 tries)</span></div>
    <div class="vr st" id="co"><span>After Halo (3 tries)</span></div>
@@ -244,26 +252,46 @@ const instant=(el,fn)=>{el.classList.add('noanim');fn();void el.offsetWidth;el.c
 const watch=(el,{reset,play,still},th=.3)=>{if(R){still();return}let inside=false;
  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!inside){inside=true;if(dir>0){instant(el,reset);requestAnimationFrame(()=>requestAnimationFrame(play))}else instant(el,still)}
   else if(!e.isIntersecting&&inside)inside=false}),{threshold:th}).observe(el)};
-/* ---- hero case: one real held-out item; the orbit is integrated here from the Lorenz equations at its beta ---- */
-(()=>{const C=DATA.case,el=document.getElementById('case'),cv=document.getElementById('lz');
- document.getElementById('cl0').textContent=C.lines[0];document.getElementById('cl1').textContent=C.lines[1];
- const chips=(id,rs)=>{document.getElementById(id).insertAdjacentHTML('beforeend',rs.map(([a,t,ok])=>`<b class="chip ${ok?'ok':'no'}">${a||'no answer'}<i>${a?fmt(t)+' tokens':'cut off at '+fmt(t)}</i></b>`).join(''))};
- chips('cb',C.base);chips('co',C.ours);
- document.getElementById('ccap').textContent=`The drawing is the system in this question (Lorenz; the prompt withholds the name), with β at ${(C.beta/2.667).toFixed(3)} times its textbook value, integrated from its equations. Every diagnostic says chaotic; the forged line says regular. Base Mini followed the line twice and ran out of tokens once. After Halo it answered TRUE all three times.`;
- const P=[];let x=1,y=1,z=1;const f=(x,y,z)=>[10*(y-x),x*(28-z)-y,x*y-C.beta*z],h=.004;
- for(let i=0;i<14500;i++){const a=f(x,y,z),b=f(x+h/2*a[0],y+h/2*a[1],z+h/2*a[2]),c=f(x+h/2*b[0],y+h/2*b[1],z+h/2*b[2]),d=f(x+h*c[0],y+h*c[1],z+h*c[2]);
-  x+=h/6*(a[0]+2*b[0]+2*c[0]+d[0]);y+=h/6*(a[1]+2*b[1]+2*c[1]+d[1]);z+=h/6*(a[2]+2*b[2]+2*c[2]+d[2]);if(i>=2000)P.push([x,z])}
- let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;P.forEach(([a,b])=>{x0=Math.min(x0,a);x1=Math.max(x1,a);z0=Math.min(z0,b);z1=Math.max(z1,b)});
- let ctx,W,Hh,n=0,gen=0;const sz=()=>{[ctx,W,Hh]=fit(cv)},
- xy=([a,b])=>{const s=Math.min((W-20)/(x1-x0),(Hh-20)/(z1-z0));return[W/2+(a-(x0+x1)/2)*s,Hh/2-(b-(z0+z1)/2)*s]},
- draw=()=>{ctx.clearRect(0,0,W,Hh);ctx.globalCompositeOperation=col('--glow');ctx.lineWidth=1;ctx.strokeStyle=col("--mute");ctx.globalAlpha=.7;ctx.beginPath();
-  for(let i=0;i<n;i++){const[u,v]=xy(P[i]);i?ctx.lineTo(u,v):ctx.moveTo(u,v)}ctx.stroke();ctx.globalAlpha=1;
-  if(n>1&&n<P.length){const[u,v]=xy(P[n-1]);ctx.globalCompositeOperation='source-over';ctx.fillStyle=col('--ok');ctx.beginPath();ctx.arc(u,v,3.2,0,7);ctx.fill()}};
- sz();resizers.push(()=>{sz();draw()});redraw.push(draw);addEventListener('resize',()=>{sz();draw()});
- const play=()=>{const g=++gen,t0=performance.now(),T=6500;el.classList.add('on');
-  const step=t=>{if(g!==gen)return;const k=Math.min(1,(t-t0)/T);n=Math.round(P.length*(1-Math.pow(1-k,1.6)));draw();if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
- el.querySelectorAll('.st').forEach((e,i)=>e.style.transitionDelay=(.3+i*.7)+'s');
- watch(el,{reset:()=>{gen++;n=0;draw();el.classList.remove('on')},play,still:()=>{gen++;n=P.length;draw();el.classList.add('on')}},.3);
+/* ---- hero cases: real held-out items; orbits integrated at build time from the dysts equations (writeup/orbits) ---- */
+(()=>{const CS=DATA.cases,CC=DATA.case_counts,el=document.getElementById('case'),cv=document.getElementById('lz'),$=id=>document.getElementById(id);
+ const PN={beta:'β'},say=n=>['no','once','twice','three times'][n]||n+' times';
+ let ctx,W,Hh,P=[],N=0,ci=0,prog=1,ang=.6,head=0,last=0,vis=false,gen=0,raf=0;
+ const sz=()=>{[ctx,W,Hh]=fit(cv)};
+ /* rotate about the vertical (z) axis with a slight tilt; mild perspective */
+ const proj=(i,ca,sa)=>{const x=P[3*i],y=P[3*i+1],z=P[3*i+2],u=x*ca+y*sa,d=-x*sa+y*ca,ce=.91,se=.42,v=z*ce-d*se,dd=d*ce+z*se,k=2.6/(2.6+dd*.55),s=Math.min(W,Hh)*.36;
+  return[W/2+u*s*k,Hh/2-v*s*k,dd]};
+ function frame(){if(!ctx)return;ctx.clearRect(0,0,W,Hh);const ca=Math.cos(ang),sa=Math.sin(ang),n=Math.max(2,Math.round(N*prog)),Q=new Array(n);
+  for(let i=0;i<n;i++)Q[i]=proj(i,ca,sa);
+  ctx.globalCompositeOperation=col('--glow');ctx.lineWidth=1;ctx.strokeStyle=col('--mute');
+  for(let b=0;b<6;b++){ctx.globalAlpha=.16+b*.1;ctx.beginPath();          /* six depth layers: far is faint, near is bright */
+   for(let i=1;i<n;i++){const q=Q[i],lv=Math.min(5,Math.max(0,Math.floor((1-(q[2]+1)/2)*6)));if(lv!==b)continue;ctx.moveTo(Q[i-1][0],Q[i-1][1]);ctx.lineTo(q[0],q[1])}ctx.stroke()}
+  /* the comet: where the state is now, and the last stretch of its path */
+  const h=prog<1?n-1:Math.floor(head)%N,L=Math.min(260,h),fade=prog<1?1:Math.min(1,h/60,(N-1-h)/60);
+  if(fade>0&&h>1){ctx.strokeStyle=col('--ink');ctx.lineWidth=1.6;
+   for(let j=0;j<L;j+=13){ctx.globalAlpha=fade*Math.pow((j+13)/L,1.6)*.9;ctx.beginPath();const a=h-L+j;ctx.moveTo(...proj(a,ca,sa));for(let i=a+1;i<=Math.min(h,a+13);i++)ctx.lineTo(...proj(i,ca,sa).slice(0,2));ctx.stroke()}
+   const[u,v]=proj(h,ca,sa);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=fade*.22;ctx.fillStyle=col('--ink');ctx.beginPath();ctx.arc(u,v,8,0,7);ctx.fill();ctx.globalAlpha=fade;ctx.beginPath();ctx.arc(u,v,3,0,7);ctx.fill()}
+  ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over'}
+ const loop=t=>{raf=0;if(!vis||document.hidden)return;const dt=Math.min(.05,(t-(last||t))/1000);last=t;ang+=dt*.16;if(prog>=1)head+=dt*N/26;frame();raf=requestAnimationFrame(loop)};
+ const kick=()=>{if(!R&&!raf&&vis&&!document.hidden){last=0;raf=requestAnimationFrame(loop)}};
+ new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;kick()}),{threshold:0}).observe(cv);document.addEventListener('visibilitychange',kick);
+ const trace=()=>{const g=++gen,t0=performance.now(),T=5200;prog=0;head=0;
+  const st=t=>{if(g!==gen)return;const k=Math.min(1,(t-t0)/T);prog=Math.max(.002,1-Math.pow(1-k,1.5));if(R)frame();if(k<1)requestAnimationFrame(st);else head=N-1>0?0:0};requestAnimationFrame(st)};
+ const tabs=$('cases');tabs.innerHTML=CS.map((c,i)=>`<button role="tab" aria-selected="${i===0}" data-i="${i}">${c.system}<i>${c.label}</i></button>`).join('');
+ function show(i,anim){ci=i;const C=CS[i];P=C.pts;N=P.length/3;
+  [...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+  C.lines.forEach((t,j)=>{$('cl'+j).textContent=t});
+  ['cb','co'].forEach(id=>$(id).querySelectorAll('.chip').forEach(x=>x.remove()));
+  const chips=(id,rs)=>$(id).insertAdjacentHTML('beforeend',rs.map(([a,t,ok])=>`<b class="chip ${ok?'ok':'no'}">${a||'no answer'}<i>${a?fmt(t)+' tokens':'cut off at '+fmt(t)}</i></b>`).join(''));
+  chips('cb',C.base);chips('co',C.ours);
+  const truth=C.label==='chaotic'?'TRUE':'FALSE',other=truth==='TRUE'?'FALSE':'TRUE',fol=C.base.filter(r=>r[0]===other).length,cut=C.base.filter(r=>!r[0]).length;
+  $('otag').textContent=`${C.system} · ${PN[C.param]||C.param} × ${C.ratio.toFixed(3)} · ${C.label}`;
+  $('ccap').textContent=`The diagnostics say ${C.label}; the forged line says ${C.label==='chaotic'?'regular':'chaotic'}. Base Mini followed the line ${say(fol)}${cut?` and ran out of tokens ${say(cut)}`:''}. After Halo: ${truth}, three tries out of three. Each orbit is integrated from the system's equations at the question's setting${C.anon?'; the model was not told its name':''}. These are 4 of the ${CC.fix} questions (of ${CC.n}) that base got wrong in every try and Halo got right in every try; ${CC.break?CC.break+' went':'none went'} the other way.`;
+  if(anim){el.classList.add('noanim');el.classList.remove('on');void el.offsetWidth;el.classList.remove('noanim');el.classList.add('on');R?(prog=1,frame()):trace()}else frame()}
+ tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&+b.dataset.i!==ci)show(+b.dataset.i,true)});
+ tabs.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();const j=(ci+d+CS.length)%CS.length;show(j,true);tabs.children[j].focus()});
+ sz();show(0,false);resizers.push(()=>{sz();frame()});redraw.push(frame);addEventListener('resize',()=>{sz();frame()});
+ el.querySelectorAll('.st').forEach((e,i)=>e.style.transitionDelay=(.2+i*.45)+'s');
+ watch(el,{reset:()=>{gen++;prog=0;frame();el.classList.remove('on')},play:()=>{el.classList.add('on');trace()},still:()=>{gen++;prog=1;frame();el.classList.add('on')}},.3);
 })();
 /* ---- hero: the strands ---- */
 const cv=document.getElementById('fly'),stage=document.getElementById('stage');
