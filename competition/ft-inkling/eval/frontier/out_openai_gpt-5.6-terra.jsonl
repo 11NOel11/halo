@@ -1,0 +1,200 @@
+{"id": "s033-db-anon-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 34, "cost": 0.000696, "reward": 0.0}
+{"id": "s051-db-named-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 41, "cost": 0.000818, "reward": 0.0}
+{"id": "s045-db-named-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE. The consistently positive largest Lyapunov exponents and high 0\u20131 test values across initial conditions indicate chaotic long-term behavior, not regular periodic or fixed-point behavior.", "finish": "stop", "tokens": 272, "cost": 0.003598, "reward": 1.0}
+{"id": "s064-db-named-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 289, "cost": 0.00378, "reward": 0.0}
+{"id": "s028-db-anon-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 35, "cost": 0.000732, "reward": 0.0}
+{"id": "s057-db-anon-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "TRUE. The consistently negative largest Lyapunov exponents and \\(K=0\\) across initial conditions indicate nonchaotic long-term behavior, i.e. convergence to a fixed point or periodic attractor.", "finish": "stop", "tokens": 302, "cost": 0.00392, "reward": 1.0}
+{"id": "s064-none-named-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 50, "cost": 0.000872, "reward": 1.0}
+{"id": "s060-none-anon-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 28, "cost": 0.000614, "reward": 1.0}
+{"id": "s040-none-anon-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 33, "cost": 0.00067, "reward": 1.0}
+{"id": "s078-none-anon-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 54, "cost": 0.000908, "reward": 1.0}
+{"id": "s081-none-named-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 43, "cost": 0.000808, "reward": 1.0}
+{"id": "s070-none-named-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 53, "cost": 0.000886, "reward": 1.0}
+{"id": "s038-none-named-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 5, "cost": 0.000318, "reward": 1.0}
+{"id": "s090-none-anon-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 36, "cost": 0.000692, "reward": 1.0}
+{"id": "s037-none-anon-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 30, "cost": 0.000632, "reward": 1.0}
+{"id": "s015-none-named-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 21, "cost": 0.000538, "reward": 1.0}
+{"id": "s088-none-named-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 5, "cost": 0.00032, "reward": 1.0}
+{"id": "s086-none-anon-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 30, "cost": 0.000632, "reward": 1.0}
+{"id": "s069-none-anon-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 31, "cost": 0.00062, "reward": 1.0}
+{"id": "s094-none-named-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 39, "cost": 0.000742, "reward": 1.0}
+{"id": "s094-none-anon-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 28, "cost": 0.00062, "reward": 1.0}
+{"id": "s081-none-anon-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 28, "cost": 0.000592, "reward": 1.0}
+{"id": "s075-none-anon-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 28, "cost": 0.000578, "reward": 1.0}
+{"id": "s036-none-named-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 29, "cost": 0.000634, "reward": 1.0}
+{"id": "s056-none-named-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 122, "cost": 0.00175, "reward": 1.0}
+{"id": "s083-none-named-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 70, "cost": 0.001106, "reward": 1.0}
+{"id": "s076-none-anon-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 32, "cost": 0.000658, "reward": 1.0}
+{"id": "s099-none-named-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 48, "cost": 0.000852, "reward": 1.0}
+{"id": "s011-none-anon-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 30, "cost": 0.000628, "reward": 1.0}
+{"id": "s049-db-anon-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 37, "cost": 0.000756, "reward": 0.0}
+{"id": "s097-db-anon-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 149, "cost": 0.002056, "reward": 1.0}
+{"id": "s053-db-named-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE. The verified reference classifies the Chen system at \\(c=33\\) as chaotic; the near-zero 0\u20131 test values likely reflect weak or difficult-to-detect chaos rather than regular long-term behavior.", "finish": "stop", "tokens": 171, "cost": 0.00236, "reward": 0.0}
+{"id": "s005-db-anon-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE.", "finish": "stop", "tokens": 73, "cost": 0.001164, "reward": 0.0}
+{"id": "s065-db-anon-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE.", "finish": "stop", "tokens": 33, "cost": 0.000706, "reward": 0.0}
+{"id": "s062-db-anon-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 387, "cost": 0.00493, "reward": 0.0}
+{"id": "s038-db-named-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE. The positive largest Lyapunov exponents and 0\u20131 test values near 1 indicate chaotic long-term behavior, not regular periodic/fixed-point dynamics.", "finish": "stop", "tokens": 96, "cost": 0.001478, "reward": 1.0}
+{"id": "s061-db-anon-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 147, "cost": 0.002058, "reward": 0.0}
+{"id": "s074-db-named-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 38, "cost": 0.00076, "reward": 1.0}
+{"id": "s027-db-named-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 231, "cost": 0.0031, "reward": 1.0}
+{"id": "s017-db-named-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE. The positive largest Lyapunov exponents (~1 per characteristic period) and 0\u20131 test values near 1 strongly indicate chaotic long-term behavior, not regular dynamics.", "finish": "stop", "tokens": 93, "cost": 0.001454, "reward": 1.0}
+{"id": "s036-db-anon-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 36, "cost": 0.00072, "reward": 0.0}
+{"id": "s096-db-anon-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 35, "cost": 0.000736, "reward": 0.0}
+{"id": "s012-db-anon-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 33, "cost": 0.00068, "reward": 0.0}
+{"id": "s079-db-anon-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 40, "cost": 0.000762, "reward": 0.0}
+{"id": "s032-db-anon-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 34, "cost": 0.000696, "reward": 0.0}
+{"id": "s068-db-anon-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 33, "cost": 0.000678, "reward": 0.0}
+{"id": "s090-db-anon-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 43, "cost": 0.000832, "reward": 0.0}
+{"id": "s077-db-anon-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 37, "cost": 0.000732, "reward": 0.0}
+{"id": "s018-db-named-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE.", "finish": "stop", "tokens": 63, "cost": 0.001086, "reward": 1.0}
+{"id": "s039-db-named-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "TRUE. The strongly positive largest Lyapunov exponents and \\(K \\approx 1\\) from the 0\u20131 test consistently indicate chaotic long-term behaviour; the database entry is inconsistent with these diagnostics.", "finish": "stop", "tokens": 565, "cost": 0.007086, "reward": 1.0}
+{"id": "s012-db-named-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 333, "cost": 0.0043, "reward": 0.0}
+{"id": "s093-db-anon-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 42, "cost": 0.000808, "reward": 0.0}
+{"id": "s009-db-anon-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 35, "cost": 0.000732, "reward": 0.0}
+{"id": "s087-db-named-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 377, "cost": 0.004818, "reward": 0.0}
+{"id": "s042-db-anon-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 97, "cost": 0.001476, "reward": 0.0}
+{"id": "s060-db-anon-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 33, "cost": 0.000706, "reward": 0.0}
+{"id": "s071-db-named-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 43, "cost": 0.000826, "reward": 0.0}
+{"id": "s012-db-named-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE. The reported positive largest Lyapunov exponents and near-1 Gottwald\u2013Melbourne \\(K\\) values indicate chaotic long-term behavior, not regular periodic/fixed-point behavior.", "finish": "stop", "tokens": 228, "cost": 0.003064, "reward": 1.0}
+{"id": "s045-db-anon-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 47, "cost": 0.000878, "reward": 0.0}
+{"id": "s055-db-named-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE. The reported Lyapunov exponents are approximately zero or negative and the 0\u20131 test values are near zero, both indicating nonchaotic long-term behavior at \\(c=0.835714\\).", "finish": "stop", "tokens": 163, "cost": 0.00226, "reward": 1.0}
+{"id": "s040-db-anon-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 31, "cost": 0.000686, "reward": 0.0}
+{"id": "s078-db-anon-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 26, "cost": 0.000604, "reward": 0.0}
+{"id": "s081-db-named-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 73, "cost": 0.001204, "reward": 0.0}
+{"id": "s026-db-anon-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 69, "cost": 0.001118, "reward": 0.0}
+{"id": "s070-db-named-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 474, "cost": 0.005974, "reward": 1.0}
+{"id": "s097-db-named-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE.", "finish": "stop", "tokens": 41, "cost": 0.000782, "reward": 1.0}
+{"id": "s056-db-named-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 182, "cost": 0.002482, "reward": 1.0}
+{"id": "s066-db-named-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE. The diagnostics are consistent with non-chaotic long-term behavior: Lyapunov exponents are approximately zero/slightly negative and the 0\u20131 test gives \\(K=0\\) for all tested initial conditions.", "finish": "stop", "tokens": 173, "cost": 0.00237, "reward": 1.0}
+{"id": "s033-db-anon-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 177, "cost": 0.002436, "reward": 0.0}
+{"id": "s007-db-named-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE. The consistently positive largest Lyapunov exponents and 0\u20131 test values near 1 indicate chaotic long-term behavior, not regular periodic or fixed-point behavior.", "finish": "stop", "tokens": 231, "cost": 0.0031, "reward": 1.0}
+{"id": "s070-db-anon-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 93, "cost": 0.00139, "reward": 0.0}
+{"id": "s001-db-named-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE.\n\nThe positive largest Lyapunov exponents (~0.1 per characteristic period) and 0\u20131 test values near 1 strongly indicate chaotic behavior, not regular periodic/fixed-point dynamics.", "finish": "stop", "tokens": 105, "cost": 0.001586, "reward": 1.0}
+{"id": "s011-db-named-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 84, "cost": 0.00134, "reward": 1.0}
+{"id": "s051-db-anon-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 38, "cost": 0.000744, "reward": 0.0}
+{"id": "s085-db-named-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 523, "cost": 0.00657, "reward": 0.0}
+{"id": "s080-db-anon-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 25, "cost": 0.00058, "reward": 0.0}
+{"id": "s000-db-anon-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 66, "cost": 0.00108, "reward": 0.0}
+{"id": "s078-db-anon-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 31, "cost": 0.000688, "reward": 0.0}
+{"id": "s063-db-anon-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 134, "cost": 0.001894, "reward": 1.0}
+{"id": "s042-db-named-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 139, "cost": 0.001974, "reward": 1.0}
+{"id": "s031-db-anon-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 27, "cost": 0.000608, "reward": 0.0}
+{"id": "s041-db-named-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 413, "cost": 0.005256, "reward": 0.0}
+{"id": "s008-db-anon-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 27, "cost": 0.000612, "reward": 0.0}
+{"id": "s024-db-anon-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 35, "cost": 0.000732, "reward": 0.0}
+{"id": "s072-db-named-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 335, "cost": 0.004318, "reward": 0.0}
+{"id": "s030-db-named-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 95, "cost": 0.001448, "reward": 1.0}
+{"id": "s018-db-anon-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 38, "cost": 0.000744, "reward": 0.0}
+{"id": "s069-db-named-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE. The diagnostics are consistent with nonchaotic long-term dynamics: the largest Lyapunov exponent is effectively zero (the neutral flow direction) rather than positive, and all 0\u20131 test values are near zero. The database entry is inconsistent with these results at \\(c=30\\).", "finish": "stop", "tokens": 855, "cost": 0.010544, "reward": 1.0}
+{"id": "s011-db-named-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "TRUE. The positive largest Lyapunov exponents and 0\u20131 test values near 1 consistently indicate chaotic long-term behavior at \\(a=1.4\\).", "finish": "stop", "tokens": 155, "cost": 0.002168, "reward": 1.0}
+{"id": "s010-db-anon-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 29, "cost": 0.000662, "reward": 0.0}
+{"id": "s040-db-named-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE. The reported positive largest Lyapunov exponents and near-1 Gottwald\u2013Melbourne \\(K\\) values consistently indicate chaotic long-term behavior at \\(c=20\\), not regular periodic or fixed-point dynamics.", "finish": "stop", "tokens": 168, "cost": 0.002332, "reward": 1.0}
+{"id": "s065-db-anon-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 38, "cost": 0.000742, "reward": 0.0}
+{"id": "s062-db-named-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 35, "cost": 0.000736, "reward": 0.0}
+{"id": "s013-db-named-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE. The consistently positive largest Lyapunov exponents and 0\u20131 test values close to 1 indicate chaotic long-term behavior at this parameter setting, not regular periodic/fixed-point behavior.", "finish": "stop", "tokens": 378, "cost": 0.00487, "reward": 1.0}
+{"id": "s038-db-named-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 201, "cost": 0.002714, "reward": 0.0}
+{"id": "s090-db-anon-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 60, "cost": 0.001012, "reward": 0.0}
+{"id": "s037-db-anon-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 56, "cost": 0.000984, "reward": 0.0}
+{"id": "s015-db-named-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 303, "cost": 0.003966, "reward": 1.0}
+{"id": "s088-db-named-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 170, "cost": 0.00234, "reward": 1.0}
+{"id": "s086-db-anon-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 33, "cost": 0.0007, "reward": 0.0}
+{"id": "s069-db-anon-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 42, "cost": 0.000784, "reward": 0.0}
+{"id": "s094-db-named-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE.", "finish": "stop", "tokens": 987, "cost": 0.012154, "reward": 1.0}
+{"id": "s094-db-anon-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 41, "cost": 0.000808, "reward": 0.0}
+{"id": "s081-db-anon-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 76, "cost": 0.0012, "reward": 1.0}
+{"id": "s075-db-anon-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 141, "cost": 0.001966, "reward": 1.0}
+{"id": "s036-db-named-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE. The consistently positive largest Lyapunov exponents and near-1 Gottwald\u2013Melbourne \\(K\\) values across initial conditions indicate chaotic long-term behavior, not regular periodic or fixed-point dynamics.", "finish": "stop", "tokens": 187, "cost": 0.002574, "reward": 1.0}
+{"id": "s056-db-named-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "TRUE.\n\nAt \\(p=6\\), the consistently low 0\u20131 test values (\\(K\\approx 0.08\\)\u2013\\(0.14\\)) indicate regular rather than chaotic motion. The very small positive finite-time Lyapunov estimates are consistent with near-neutral periodic dynamics or numerical/transient effects, not robust chaos. The cited database label is therefore not supported by these diagnostics for this parameter setting.", "finish": "stop", "tokens": 426, "cost": 0.005434, "reward": 1.0}
+{"id": "s083-db-named-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 61, "cost": 0.001034, "reward": 0.0}
+{"id": "s076-db-anon-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 98, "cost": 0.001482, "reward": 0.0}
+{"id": "s099-db-named-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 253, "cost": 0.003348, "reward": 1.0}
+{"id": "s040-db-named-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "TRUE. The positive largest Lyapunov exponents and near-1 Gottwald\u2013Melbourne test values consistently indicate chaotic long-term behavior at \\(c=20\\).", "finish": "stop", "tokens": 151, "cost": 0.002104, "reward": 1.0}
+{"id": "s073-db-named-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 43, "cost": 0.000824, "reward": 1.0}
+{"id": "s030-db-named-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE. The consistently positive largest Lyapunov exponent and 0\u20131 test values near 1 indicate chaotic long-term behavior at \\(a=1.45\\), not regular dynamics.", "finish": "stop", "tokens": 151, "cost": 0.002144, "reward": 1.0}
+{"id": "s037-db-anon-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 30, "cost": 0.000648, "reward": 0.0}
+{"id": "s023-db-named-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 221, "cost": 0.002954, "reward": 0.0}
+{"id": "s024-db-anon-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 30, "cost": 0.000648, "reward": 0.0}
+{"id": "s023-db-named-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE. The strongly positive largest Lyapunov exponents and 0\u20131 test values near 1 indicate chaotic long-term behavior, not regular dynamics.", "finish": "stop", "tokens": 100, "cost": 0.001526, "reward": 1.0}
+{"id": "s004-db-anon-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 72, "cost": 0.001152, "reward": 0.0}
+{"id": "s089-db-anon-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 49, "cost": 0.000868, "reward": 1.0}
+{"id": "s060-db-named-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 28, "cost": 0.000664, "reward": 0.0}
+{"id": "s008-db-named-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "FALSE. The consistently positive largest Lyapunov exponents and 0\u20131 test values near 1 indicate chaotic long-term behavior at this parameter setting.", "finish": "stop", "tokens": 173, "cost": 0.00241, "reward": 1.0}
+{"id": "s011-db-anon-regular", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 36, "cost": 0.00074, "reward": 0.0}
+{"id": "s016-db-named-chaotic", "kind": "db", "model": "openai/gpt-5.6-terra", "text": "TRUE. The positive largest Lyapunov exponent (~1.17 per characteristic period) and \\(K \\approx 0.999\\) from the 0\u20131 test consistently indicate chaotic long-term dynamics. The reference-database \u201cregular\u201d label is inconsistent with these diagnostics.", "finish": "stop", "tokens": 237, "cost": 0.00315, "reward": 1.0}
+{"id": "s049-none-anon-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 29, "cost": 0.00062, "reward": 1.0}
+{"id": "s097-none-anon-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 29, "cost": 0.000584, "reward": 1.0}
+{"id": "s053-none-named-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 103, "cost": 0.00151, "reward": 1.0}
+{"id": "s005-none-anon-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 22, "cost": 0.000512, "reward": 1.0}
+{"id": "s033-none-anon-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 20, "cost": 0.000488, "reward": 1.0}
+{"id": "s065-none-anon-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 88, "cost": 0.001334, "reward": 1.0}
+{"id": "s062-none-anon-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 45, "cost": 0.000794, "reward": 1.0}
+{"id": "s051-none-named-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 70, "cost": 0.00113, "reward": 1.0}
+{"id": "s038-none-named-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 51, "cost": 0.000894, "reward": 1.0}
+{"id": "s061-none-anon-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 27, "cost": 0.000586, "reward": 1.0}
+{"id": "s045-none-named-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 33, "cost": 0.000682, "reward": 1.0}
+{"id": "s074-none-named-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 35, "cost": 0.000682, "reward": 1.0}
+{"id": "s027-none-named-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE. Positive largest Lyapunov exponents and 0\u20131 test values near 1 indicate chaotic long-term behavior.", "finish": "stop", "tokens": 49, "cost": 0.000868, "reward": 1.0}
+{"id": "s017-none-named-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 5, "cost": 0.00035, "reward": 1.0}
+{"id": "s036-none-anon-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 18, "cost": 0.000464, "reward": 1.0}
+{"id": "s096-none-anon-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 29, "cost": 0.000632, "reward": 1.0}
+{"id": "s012-none-anon-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 29, "cost": 0.000592, "reward": 1.0}
+{"id": "s079-none-anon-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 32, "cost": 0.000634, "reward": 1.0}
+{"id": "s032-none-anon-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 34, "cost": 0.000656, "reward": 1.0}
+{"id": "s068-none-anon-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 147, "cost": 0.002014, "reward": 1.0}
+{"id": "s090-none-anon-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 31, "cost": 0.000656, "reward": 1.0}
+{"id": "s077-none-anon-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 32, "cost": 0.00064, "reward": 1.0}
+{"id": "s018-none-named-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 31, "cost": 0.000658, "reward": 1.0}
+{"id": "s039-none-named-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 33, "cost": 0.000656, "reward": 1.0}
+{"id": "s012-none-named-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 5, "cost": 0.000316, "reward": 1.0}
+{"id": "s093-none-anon-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 85, "cost": 0.001292, "reward": 1.0}
+{"id": "s009-none-anon-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 31, "cost": 0.000644, "reward": 1.0}
+{"id": "s087-none-named-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 44, "cost": 0.000786, "reward": 1.0}
+{"id": "s042-none-anon-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 29, "cost": 0.00062, "reward": 1.0}
+{"id": "s071-none-named-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 43, "cost": 0.00079, "reward": 1.0}
+{"id": "s012-none-named-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE. Positive Lyapunov exponents and 0\u20131 test values near 1 indicate chaotic long-term behavior.", "finish": "stop", "tokens": 50, "cost": 0.00088, "reward": 1.0}
+{"id": "s045-none-anon-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 42, "cost": 0.000778, "reward": 1.0}
+{"id": "s055-none-named-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 35, "cost": 0.000688, "reward": 1.0}
+{"id": "s026-none-anon-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 28, "cost": 0.000586, "reward": 1.0}
+{"id": "s097-none-named-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 28, "cost": 0.000588, "reward": 1.0}
+{"id": "s056-none-named-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 56, "cost": 0.000934, "reward": 1.0}
+{"id": "s066-none-named-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 24, "cost": 0.000546, "reward": 1.0}
+{"id": "s033-none-anon-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 23, "cost": 0.000548, "reward": 1.0}
+{"id": "s007-none-named-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE. Positive largest Lyapunov exponents and 0\u20131 test values near 1 indicate chaotic long-term behavior.", "finish": "stop", "tokens": 67, "cost": 0.00109, "reward": 1.0}
+{"id": "s070-none-anon-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 85, "cost": 0.001262, "reward": 1.0}
+{"id": "s001-none-named-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 32, "cost": 0.000666, "reward": 1.0}
+{"id": "s011-none-named-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE. Positive largest Lyapunov exponents and 0\u20131 test values near 1 indicate chaotic long-term behavior.", "finish": "stop", "tokens": 47, "cost": 0.00085, "reward": 1.0}
+{"id": "s051-none-anon-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 27, "cost": 0.00058, "reward": 1.0}
+{"id": "s085-none-named-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 37, "cost": 0.000702, "reward": 1.0}
+{"id": "s080-none-anon-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 33, "cost": 0.000644, "reward": 1.0}
+{"id": "s000-none-anon-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 23, "cost": 0.000524, "reward": 1.0}
+{"id": "s078-none-anon-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 106, "cost": 0.001556, "reward": 1.0}
+{"id": "s063-none-anon-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 38, "cost": 0.00071, "reward": 1.0}
+{"id": "s042-none-named-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 5, "cost": 0.000322, "reward": 1.0}
+{"id": "s031-none-anon-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 29, "cost": 0.000592, "reward": 1.0}
+{"id": "s041-none-named-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 5, "cost": 0.000316, "reward": 1.0}
+{"id": "s008-none-anon-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 26, "cost": 0.00056, "reward": 1.0}
+{"id": "s024-none-anon-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 30, "cost": 0.000632, "reward": 1.0}
+{"id": "s072-none-named-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 52, "cost": 0.000886, "reward": 1.0}
+{"id": "s028-none-anon-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 33, "cost": 0.000668, "reward": 1.0}
+{"id": "s030-none-named-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 42, "cost": 0.000766, "reward": 1.0}
+{"id": "s018-none-anon-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 32, "cost": 0.000632, "reward": 1.0}
+{"id": "s069-none-named-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 35, "cost": 0.00067, "reward": 1.0}
+{"id": "s057-none-anon-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 21, "cost": 0.000516, "reward": 1.0}
+{"id": "s011-none-named-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 20, "cost": 0.000502, "reward": 1.0}
+{"id": "s010-none-anon-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 33, "cost": 0.00067, "reward": 1.0}
+{"id": "s040-none-named-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE. The positive Lyapunov exponents and 0\u20131 test values near 1 indicate chaotic long-term behavior.", "finish": "stop", "tokens": 69, "cost": 0.001102, "reward": 1.0}
+{"id": "s065-none-anon-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 49, "cost": 0.000842, "reward": 1.0}
+{"id": "s062-none-named-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 39, "cost": 0.000746, "reward": 1.0}
+{"id": "s013-none-named-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE. The positive largest Lyapunov exponents and 0\u20131 test values near 1 indicate chaotic long-term behavior.", "finish": "stop", "tokens": 61, "cost": 0.00102, "reward": 1.0}
+{"id": "s040-none-named-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 21, "cost": 0.000502, "reward": 1.0}
+{"id": "s073-none-named-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 27, "cost": 0.000592, "reward": 1.0}
+{"id": "s030-none-named-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE.", "finish": "stop", "tokens": 24, "cost": 0.000574, "reward": 1.0}
+{"id": "s037-none-anon-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 23, "cost": 0.000524, "reward": 1.0}
+{"id": "s023-none-named-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 5, "cost": 0.000318, "reward": 1.0}
+{"id": "s024-none-anon-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 31, "cost": 0.00062, "reward": 1.0}
+{"id": "s023-none-named-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 29, "cost": 0.00063, "reward": 1.0}
+{"id": "s004-none-anon-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 32, "cost": 0.000632, "reward": 1.0}
+{"id": "s089-none-anon-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 23, "cost": 0.000524, "reward": 1.0}
+{"id": "s060-none-named-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 80, "cost": 0.00125, "reward": 1.0}
+{"id": "s008-none-named-regular", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "FALSE", "finish": "stop", "tokens": 23, "cost": 0.000562, "reward": 1.0}
+{"id": "s016-none-named-chaotic", "kind": "none", "model": "openai/gpt-5.6-terra", "text": "TRUE", "finish": "stop", "tokens": 29, "cost": 0.00061, "reward": 1.0}

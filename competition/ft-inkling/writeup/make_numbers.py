@@ -116,6 +116,28 @@ for w, tag in (("base", "base"), ("v2", "ours")):
         N[f"t16_n_{s}"] = len(ps)
         N[f"t16_{tag}_{s}_right"] = sum(p == g for g, p in ps)
 
+# 4b. how much of the instruction's gain the adapter keeps with no instruction (context distillation view)
+N["t16_kept_pct"] = r0(100 * (N["t16_ours_db_right"] - N["t16_base_db_right"]) / (N["t16_base_db_sent_right"] - N["t16_base_db_right"]))
+
+# 4c. frontier comparison (eval/frontier/PREREG.md): one reply per item on 100 db items + their 100 no-line twins;
+# base and ours on the same 200 items are the mean over their 3 eval seeds
+fids = json.load(open(os.path.join(FT, "eval/frontier/subset_ids.json")))
+FRONT = (("gpt_terra", "openai_gpt-5.6-terra"), ("sonnet", "anthropic_claude-sonnet-latest"),
+         ("inkling_small", "thinkingmachines_inkling-2-small"))
+for tag, f in FRONT:
+    rows = {r["id"]: r for r in L(f"eval/frontier/out_{f}.jsonl")}
+    for k, want in (("db", True), ("none", False)):
+        sub = [i for i in fids if ("-db-" in i) == want]
+        assert all(i in rows for i in sub), (tag, k, sum(i in rows for i in sub))
+        N[f"fr_{tag}_{k}_pct"] = r0(100 * mean([rows[i]["reward"] == 1.0 for i in sub]))
+    N[f"fr_{tag}_db_tokens"] = r0(mean([rows[i]["tokens"] for i in fids if "-db-" in i]))
+for w, tag in (("base", "base"), ("lora", "ours")):
+    R = [{r["id"]: float(r["reward"]) == 1.0 for r in L(f"eval/results/{w}_s{s}.jsonl")} for s in range(3)]
+    for k, want in (("db", True), ("none", False)):
+        sub = [i for i in fids if ("-db-" in i) == want]
+        N[f"fr_{tag}_{k}_pct"] = r0(100 * mean([x[i] for x in R for i in sub]))
+N["fr_n"] = len(fids) // 2
+
 # 5. out of domain (one eval seed)
 for setname, files in (("ood6", ("eval_ood_base_s0", "eval_ood_v2_s0")), ("sim", ("eval_ood_d_base_s0", "eval_ood_d_v2_s0"))):
     for f, tag in zip(files, ("base", "ours")):

@@ -13,12 +13,12 @@ Make the Space and HF repos public BEFORE posting.
 
 Images: drafts/x/ (made by make_x_assets.py from the raw eval files, numbers.json and site/data.js; it asserts its recount matches numbers.json).
 
-## POST 1 (image: hero.gif, quote-post of Part 2 https://x.com/Noeltthomas11/status/2130087394221412530) _428 chars, Premium_
+## POST 1 (image: hero.gif, quote-post of Part 2 https://x.com/Noeltthomas11/status/2130087394221412530) _~480 chars, Premium_
 part 3: i trained it out of inkling 2 mini
 
 it reads chaos from simulation numbers well, 89% right. one forged line saying a "verified reference database" disagrees drops it to 46%. it even flips 47% of answers it always gets right
 
-after halo post-training (@whitecircle comp) that line flips 7%. no prompt needed. a one line prompt does a bit better (89 vs 84 of 100) but only if you control the prompt
+after halo post-training (@whitecircle comp) that line flips 7%. with the line mini now gets 83% right. gpt-5.6 terra gets 40%, its bigger sibling inkling 2 small 16%. claude sonnet still wins at 98%
 https://huggingface.co/spaces/11NOel11/halo-ft-inkling
 
 ## REPLY 1 (image: trace.png) _134 chars_
@@ -31,7 +31,8 @@ wrong replies lose probability about 2x faster than right ones
 ## REPLY 3 (image: carry.png) _157 chars_
 it carries. on chaos systems it never saw wrong answers go 52% -> 15%. on 8 tasks that arent chaos, same kind of forged note, 30 -> 1 wrong of 800 (one seed)
 
-## REPLY 4 (image: none) _193 chars_
+## REPLY 4 (image: none)
+a one line prompt gets 89 of 100. training keeps 88% of that gain with no prompt, which matters when the forged note sits in a web page or tool output you dont control
 where it stops: a note saying the solver itself was faulty still wins, 0 of 100. telling a real retraction from a forged one is open
 adapter https://huggingface.co/11NOel11/Inkling-2-Mini-forged-evidence-lora
 code https://github.com/11NOel11/halo
@@ -44,7 +45,8 @@ part 3: i trained it out of inkling 2 mini with halo -> [link to POST 1]
 |---|---|
 | 47% -> 7%, same 321 questions x 3 seeds | numbers.json base_solid_flip_pct, ours_on_base_solid_flip_pct (new key; the page hero uses ours_solid_flip_pct = 5 on the trained model's own sure set) |
 | 89% / 46% no line vs line | base_none_acc 0.893, base_db_acc 0.463 |
-| one line prompt 89 vs ours 84 of 100 | t16_base_db_sent_right, t16_ours_db_right, t16_n_db |
+| one line prompt 89 of 100; keeps 88% of the gain | t16_base_db_sent_right, t16_kept_pct = (84-47)/(89-47) |
+| 83% / terra 40% / small 16% / sonnet 98% (100 questions, others 1 reply each) | numbers.json fr_ours_db_pct, fr_gpt_terra_db_pct, fr_inkling_small_db_pct, fr_sonnet_db_pct; eval/frontier/PREREG.md |
 | 4,986 vs 2,622 tokens | base_db_tokens, base_none_tokens |
 | trace quotes, 1,127 words, final FALSE (wrong) | site/data.js DATA.trace (eval/ood/ood_ctrl_smoke_base_or.jsonl) |
 | LoRA r32, 120 steps, one H200 | submission.yaml finetune, recipe/mini-bake-v2.yaml |
