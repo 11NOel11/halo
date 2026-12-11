@@ -185,5 +185,11 @@ N["talk_nonote_n"], N["talk_nonote_k"] = len(nn), sum(nn)
 ctrl = L("eval/ood/ood_ctrl_smoke_base_or.jsonl")
 N["ctrl_or_right"], N["ctrl_or_n"] = sum(r["rewards"][0] == 1.0 for r in ctrl), len(ctrl)
 
+# 9. Modal spend for this track: `modal billing report --start 2026-12-03 --json` (pulled 2026-12-11, full days to 12-10).
+# halo-opt is the other track's app and is left out.
+bill = json.load(open(os.path.join(FT, "eval/spend/modal_billing_from_2026-12-03.json")))
+mine = [b for b in bill if b["Description"].startswith(("halo-inkling", "halo-p8")) or b["Description"].endswith("probe")]
+N["modal_usd"] = r0(sum(float(b["Cost"]) for b in mine))
+
 json.dump(N, open(os.path.join(HERE, "numbers.json"), "w"), indent=1, sort_keys=True)
 print(f"wrote {len(N)} numbers to writeup/numbers.json")

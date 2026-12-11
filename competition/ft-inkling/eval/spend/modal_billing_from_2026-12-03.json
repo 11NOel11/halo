@@ -1,0 +1,1290 @@
+[
+  {
+    "Object ID": "ap-0TDiOjJGaB0KLaXoTvDOto",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-03T00:00:00",
+    "Cost": "0.83840038"
+  },
+  {
+    "Object ID": "ap-2xc1QajXE3pn855Xthskt2",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-03T00:00:00",
+    "Cost": "3.18588510"
+  },
+  {
+    "Object ID": "ap-37UD2gsqbwKpoWYvd7qPFR",
+    "Description": "halo-inkling-mini",
+    "Environment": "main",
+    "Interval Start": "2026-12-03T00:00:00",
+    "Cost": "1.20600254"
+  },
+  {
+    "Object ID": "ap-4tI4ghnmFVEMfTFFekFz3g",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-03T00:00:00",
+    "Cost": "1.02083874"
+  },
+  {
+    "Object ID": "ap-COUjDqhOUgl3g7bi9YCUG9",
+    "Description": "halo-inkling-mini",
+    "Environment": "main",
+    "Interval Start": "2026-12-03T00:00:00",
+    "Cost": "0.01344625"
+  },
+  {
+    "Object ID": "ap-HCwfGFnx5WrFDKPCLO9JOR",
+    "Description": "halo-inkling-mini",
+    "Environment": "main",
+    "Interval Start": "2026-12-03T00:00:00",
+    "Cost": "6.17701250"
+  },
+  {
+    "Object ID": "ap-HtOzuqiy7rIqhnQXTfUw3y",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-03T00:00:00",
+    "Cost": "1.07014094"
+  },
+  {
+    "Object ID": "ap-KDHhLUPqlbjBgPxJ64yiCS",
+    "Description": "halo-inkling-mini",
+    "Environment": "main",
+    "Interval Start": "2026-12-03T00:00:00",
+    "Cost": "0.01238469"
+  },
+  {
+    "Object ID": "ap-Ou45pFTNqpNflIQXm6MhcW",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-03T00:00:00",
+    "Cost": "0.00098913"
+  },
+  {
+    "Object ID": "ap-SOeP9FfjtFWLybmEhgDSS9",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-03T00:00:00",
+    "Cost": "1.82079019"
+  },
+  {
+    "Object ID": "ap-SkGm7DW5jpil3pB8xZ7Pby",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-03T00:00:00",
+    "Cost": "3.78468946"
+  },
+  {
+    "Object ID": "ap-UuzgfBrEcDQWUfDhH2JgPJ",
+    "Description": "halo-inkling-mini",
+    "Environment": "main",
+    "Interval Start": "2026-12-03T00:00:00",
+    "Cost": "3.28060277"
+  },
+  {
+    "Object ID": "ap-WB2NdgrJ1Pgz5roKi4wXYS",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-03T00:00:00",
+    "Cost": "0.77710623"
+  },
+  {
+    "Object ID": "ap-eL6iGAUpT7MnhTwX8OdwEj",
+    "Description": "halo-inkling-mini",
+    "Environment": "main",
+    "Interval Start": "2026-12-03T00:00:00",
+    "Cost": "0.05685531"
+  },
+  {
+    "Object ID": "ap-eXd2WduCLoIytr6tYTGFTO",
+    "Description": "halo-inkling-mini",
+    "Environment": "main",
+    "Interval Start": "2026-12-03T00:00:00",
+    "Cost": "0.01386078"
+  },
+  {
+    "Object ID": "ap-hgngUcto1aVdmyHQEF4qLd",
+    "Description": "halo-inkling-mini",
+    "Environment": "main",
+    "Interval Start": "2026-12-03T00:00:00",
+    "Cost": "0.00192051"
+  },
+  {
+    "Object ID": "ap-ilFKZkc1JKJYYeNPR4Bgwx",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-03T00:00:00",
+    "Cost": "0.13966296"
+  },
+  {
+    "Object ID": "ap-kgFfHI6dFzie8Oi46FSiyQ",
+    "Description": "halo-inkling-mini",
+    "Environment": "main",
+    "Interval Start": "2026-12-03T00:00:00",
+    "Cost": "0.29353992"
+  },
+  {
+    "Object ID": "ap-lKzjHGrvnNluSPtC5Bi3ZW",
+    "Description": "halo-inkling-mini",
+    "Environment": "main",
+    "Interval Start": "2026-12-03T00:00:00",
+    "Cost": "0.19082378"
+  },
+  {
+    "Object ID": "ap-mDXwGxKbFOXpNcHvNXfmmF",
+    "Description": "halo-inkling-mini",
+    "Environment": "main",
+    "Interval Start": "2026-12-03T00:00:00",
+    "Cost": "0.01158692"
+  },
+  {
+    "Object ID": "ap-mqooL5KsP66MHix6p0Zvap",
+    "Description": "halo-inkling-mini",
+    "Environment": "main",
+    "Interval Start": "2026-12-03T00:00:00",
+    "Cost": "0.04332876"
+  },
+  {
+    "Object ID": "ap-nAZVuxtZuG5aNFJCwZTLJ8",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-03T00:00:00",
+    "Cost": "3.78275406"
+  },
+  {
+    "Object ID": "ap-qYRb083Tmg9gCgX6lZJTPZ",
+    "Description": "halo-inkling-mini",
+    "Environment": "main",
+    "Interval Start": "2026-12-03T00:00:00",
+    "Cost": "0.03430661"
+  },
+  {
+    "Object ID": "ap-qmvIaa8LwDrxDhmB9rAU0B",
+    "Description": "halo-inkling-mini",
+    "Environment": "main",
+    "Interval Start": "2026-12-03T00:00:00",
+    "Cost": "0.01133014"
+  },
+  {
+    "Object ID": "ap-r7dcLgMkP9roUG8UAwHf4Y",
+    "Description": "halo-inkling-mini",
+    "Environment": "main",
+    "Interval Start": "2026-12-03T00:00:00",
+    "Cost": "0.01205248"
+  },
+  {
+    "Object ID": "ap-uJUHos7JbazRxyGxCFW9SZ",
+    "Description": "halo-inkling-mini",
+    "Environment": "main",
+    "Interval Start": "2026-12-03T00:00:00",
+    "Cost": "1.63145682"
+  },
+  {
+    "Object ID": "ap-wIOgi1icZOS7n8VjalycvC",
+    "Description": "halo-inkling-mini",
+    "Environment": "main",
+    "Interval Start": "2026-12-03T00:00:00",
+    "Cost": "0.01496813"
+  },
+  {
+    "Object ID": "ap-z4NmFJ27QQarElByqsMMjk",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-03T00:00:00",
+    "Cost": "1.07307828"
+  },
+  {
+    "Object ID": "ap-0zyR7VRQtGN1lvjlCCtTEN",
+    "Description": "halo-inkling-mini",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.05971048"
+  },
+  {
+    "Object ID": "ap-1IB6mwYgfR5oA73WibbxYs",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.17178186"
+  },
+  {
+    "Object ID": "ap-1tlyuYjSaYw79PhEXpYUox",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "1.16025489"
+  },
+  {
+    "Object ID": "ap-1v9r2o1O2Re6ZI0lYYLu4I",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.01534660"
+  },
+  {
+    "Object ID": "ap-27XnYMDPZ3CRzUcWEVuYCn",
+    "Description": "halo-inkling-mini",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.00920958"
+  },
+  {
+    "Object ID": "ap-2mFXIYxvmFNPLKzmSf3ZGP",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.00589790"
+  },
+  {
+    "Object ID": "ap-2xjP1bNBqlTDXq0noyfWza",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "1.04603210"
+  },
+  {
+    "Object ID": "ap-4NHrfHTIK8b1P5yOLEHYQt",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "1.09057158"
+  },
+  {
+    "Object ID": "ap-4w80WyRgiu7C55nZbrP6Zg",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.16708952"
+  },
+  {
+    "Object ID": "ap-6Q4b9v6LMifF6IvXIIYRdc",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "2.41110085"
+  },
+  {
+    "Object ID": "ap-7HYUXIIugVBL6cOFXssvxu",
+    "Description": "halo-inkling-mini",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "3.29713496"
+  },
+  {
+    "Object ID": "ap-9MaFJSKpXpM95auBHb1w5N",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.16732577"
+  },
+  {
+    "Object ID": "ap-9Q45UL6Bt4nQOLAJu69Gtb",
+    "Description": "halo-inkling-mini",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.01359599"
+  },
+  {
+    "Object ID": "ap-9alJpszOjfvVu2iJVIp5Ys",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "1.41315214"
+  },
+  {
+    "Object ID": "ap-9uhLjvMqDpySrK8w6gX6K4",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "1.45270928"
+  },
+  {
+    "Object ID": "ap-9z7FtcLQ9UAjhwphZnlknP",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "1.52884857"
+  },
+  {
+    "Object ID": "ap-BDyhHj3uxduAaFOlVpdSEH",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.04957857"
+  },
+  {
+    "Object ID": "ap-BMUVUniPHOtHjeYjoX5Rx6",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.15743151"
+  },
+  {
+    "Object ID": "ap-BuOSrMVoU0UFDj5IZHDEw4",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.02273452"
+  },
+  {
+    "Object ID": "ap-CZyc8uVrzpKyRK5csBCgCG",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.18945165"
+  },
+  {
+    "Object ID": "ap-FQa2IpD6RFFyL1M17UDb5W",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.16389333"
+  },
+  {
+    "Object ID": "ap-FSJWeKesMTyxaIvRHSyCSM",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "2.82652960"
+  },
+  {
+    "Object ID": "ap-GWvZYKmkSaNsx5P2FCCEtX",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.01647825"
+  },
+  {
+    "Object ID": "ap-HDZZ9lxigPukKH1zAXecXU",
+    "Description": "halo-inkling-mini",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "3.24835545"
+  },
+  {
+    "Object ID": "ap-JCt4v27IqmnWGbUdztumQV",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.01632761"
+  },
+  {
+    "Object ID": "ap-KENVRBOFz0T5BADscyLlxB",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.19267994"
+  },
+  {
+    "Object ID": "ap-Ll0IVE91T5Ulr4FJK374SJ",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "1.24928665"
+  },
+  {
+    "Object ID": "ap-NOutoGWqZ9ZpFapLEiifoN",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "1.36558232"
+  },
+  {
+    "Object ID": "ap-OrlcFGydwr6imdXZgdS7Fh",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.03909769"
+  },
+  {
+    "Object ID": "ap-P5cDdMr8sWQpr73xp088Ok",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.34685439"
+  },
+  {
+    "Object ID": "ap-QcMsiaEFtOOAu7jy4yPveM",
+    "Description": "halo-inkling-mini",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "3.24176913"
+  },
+  {
+    "Object ID": "ap-Qju9jtlSfSjS1H5URfTHCn",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.17450896"
+  },
+  {
+    "Object ID": "ap-RMc4wCQ6QXClWWAJ9xs0F3",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.04610659"
+  },
+  {
+    "Object ID": "ap-STca6LL0oUmraUYSfjv2Pf",
+    "Description": "halo-inkling-mini",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.01018402"
+  },
+  {
+    "Object ID": "ap-SYzf3fMNiTLGY2GhKFr3l6",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "1.37096371"
+  },
+  {
+    "Object ID": "ap-V60XOuzbNrGwYb7896fdBj",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.24446332"
+  },
+  {
+    "Object ID": "ap-Vtsi1M5C2Tg6OnmOD4zl4r",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.21942223"
+  },
+  {
+    "Object ID": "ap-XAs9VV2jHeGUobB1XaP4Ef",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.01284085"
+  },
+  {
+    "Object ID": "ap-XBUv6eWco1NGwbX6rxqizr",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.02866780"
+  },
+  {
+    "Object ID": "ap-XWOxjQMqe6wIiHMUq7EYnE",
+    "Description": "halo-inkling-mini",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.05446686"
+  },
+  {
+    "Object ID": "ap-XWQwc6M36mHzH9agPFkhxf",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.18266738"
+  },
+  {
+    "Object ID": "ap-Y1F4p9WMQ8H66iaWvajMt4",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.02507899"
+  },
+  {
+    "Object ID": "ap-Y9c5wPbEWUJhhRouUqQ7uK",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.16913711"
+  },
+  {
+    "Object ID": "ap-Z5nkCfBWLOSRh6QpMZvK8c",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.02046560"
+  },
+  {
+    "Object ID": "ap-Z66OWzNyFqeE6hv0HbseJ1",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.01596028"
+  },
+  {
+    "Object ID": "ap-bYPaDJNEhduoJsaK7OnJAr",
+    "Description": "halo-inkling-mini",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.05788121"
+  },
+  {
+    "Object ID": "ap-drZ6UsV0D7J4zUFW61pri6",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.23517579"
+  },
+  {
+    "Object ID": "ap-ewFnWx1kEktVu06xPdwrzK",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.03238478"
+  },
+  {
+    "Object ID": "ap-ezKkxqQG9H0eADhlHZ0kyi",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.81676505"
+  },
+  {
+    "Object ID": "ap-gWnickFZPlqH5fsNsDzAah",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.17010217"
+  },
+  {
+    "Object ID": "ap-gYoV0i5sYJbrVY01kBhGPX",
+    "Description": "halo-inkling-mini",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "1.97836958"
+  },
+  {
+    "Object ID": "ap-gr3Tozm51oaDa3245SWctT",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "1.84531134"
+  },
+  {
+    "Object ID": "ap-hqqVyWpnbhmlvfmaZBdHqr",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.23246080"
+  },
+  {
+    "Object ID": "ap-ii0uDfdeEDrUsL974ibJpv",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.42470639"
+  },
+  {
+    "Object ID": "ap-iwsPBedBnmrtwz1iqe4tVJ",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "1.05175985"
+  },
+  {
+    "Object ID": "ap-kcRGVp14P8xjdtqxXeGhe9",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.02128804"
+  },
+  {
+    "Object ID": "ap-l1jkiRYCSJmhCfDLwWucoy",
+    "Description": "halo-inkling-mini",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.01191460"
+  },
+  {
+    "Object ID": "ap-mdNtGIJOKsjeJYJ9RorIpv",
+    "Description": "halo-inkling-mini",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.00181702"
+  },
+  {
+    "Object ID": "ap-n8BAnvg884Ex5D6BQf1svw",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.18684493"
+  },
+  {
+    "Object ID": "ap-nMe0JMwiZuitMIjsIXJ4Q4",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "1.37300879"
+  },
+  {
+    "Object ID": "ap-nh8ZbxKbzHpuvkokzexcOT",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.83144871"
+  },
+  {
+    "Object ID": "ap-oBAOjNKo92TRpUd7bQwbIz",
+    "Description": "halo-inkling-mini",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.00089891"
+  },
+  {
+    "Object ID": "ap-ofFSbMJVUE6SjA2Dxo7sHT",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "1.55854902"
+  },
+  {
+    "Object ID": "ap-pOmO4p8zgMwpXLpK3URePr",
+    "Description": "halo-inkling-mini",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.01516101"
+  },
+  {
+    "Object ID": "ap-pkKBc77rcVAmgBmjGQRrGf",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "1.06239970"
+  },
+  {
+    "Object ID": "ap-pvmGGOVBLxkSvvE0Lv224n",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "2.03982717"
+  },
+  {
+    "Object ID": "ap-qAK8oQMc9JKNZ56zYXhGm5",
+    "Description": "halo-inkling-mini",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.01107724"
+  },
+  {
+    "Object ID": "ap-qAfCdsaT0LRGU3hI3KGIRY",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "1.27731278"
+  },
+  {
+    "Object ID": "ap-qxnJSXsFcW3Zp691Ob0xwY",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.00830633"
+  },
+  {
+    "Object ID": "ap-qySKImqbs3Ou0IVJSVeVUu",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.17005970"
+  },
+  {
+    "Object ID": "ap-rufh3dIkfEk2hMp6G7N4ZO",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "1.28083842"
+  },
+  {
+    "Object ID": "ap-sNbvOBo6RLsNfHNDeL5EqV",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "1.22765560"
+  },
+  {
+    "Object ID": "ap-ssnu2yI417iFavBPQBv6Kt",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.18762879"
+  },
+  {
+    "Object ID": "ap-w8n9r638JYXkGbONkT2knC",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "1.29924526"
+  },
+  {
+    "Object ID": "ap-xNM3wL1Oqj1xPNmdVbXokl",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "2.43276761"
+  },
+  {
+    "Object ID": "ap-xlzLSv3dlO2w69MTA2Gk0N",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.02457535"
+  },
+  {
+    "Object ID": "ap-xvC4HkpxrZFvtuLlE5EXJE",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "8.02137275"
+  },
+  {
+    "Object ID": "ap-ygxXMsEHbzIGgdMcRIMEqK",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.16812322"
+  },
+  {
+    "Object ID": "ap-yt4Y9w9GYzmljo9g0VIyFv",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.01825746"
+  },
+  {
+    "Object ID": "ap-z73zCqsNEzjz8rFUeN3rty",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "0.01766400"
+  },
+  {
+    "Object ID": "ap-zAIuSRvWtVUdC6vUetn8mU",
+    "Description": "halo-inkling-mini",
+    "Environment": "main",
+    "Interval Start": "2026-12-04T00:00:00",
+    "Cost": "1.69336883"
+  },
+  {
+    "Object ID": "ap-4arDLKA6VzXIufp7OEpXDG",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-05T00:00:00",
+    "Cost": "0.01523057"
+  },
+  {
+    "Object ID": "ap-6IPcx3U6VGteixaIiEXE9p",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-05T00:00:00",
+    "Cost": "0.49097618"
+  },
+  {
+    "Object ID": "ap-A3h8Efx4dx1EycKFPWaPbp",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-05T00:00:00",
+    "Cost": "0.01121931"
+  },
+  {
+    "Object ID": "ap-AbO1zikNXYHuflMYVIjlw6",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-05T00:00:00",
+    "Cost": "0.02266447"
+  },
+  {
+    "Object ID": "ap-BpQdrWvpMJYbDtKKstJs5h",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-05T00:00:00",
+    "Cost": "0.25429016"
+  },
+  {
+    "Object ID": "ap-DYj5srnNgWljdza60UlsHL",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-05T00:00:00",
+    "Cost": "0.01387090"
+  },
+  {
+    "Object ID": "ap-DsLq8PxC7MHRsXExTlADSP",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-05T00:00:00",
+    "Cost": "1.57167376"
+  },
+  {
+    "Object ID": "ap-FC4TYYDoIB5mrrsMjc7fqE",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-05T00:00:00",
+    "Cost": "1.42059711"
+  },
+  {
+    "Object ID": "ap-Floy1zKWtd5Z8t7Xm978GM",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-05T00:00:00",
+    "Cost": "0.60822673"
+  },
+  {
+    "Object ID": "ap-JsNC1WKrgHlnj5ENYN9ZYk",
+    "Description": "halo-inkling-mini",
+    "Environment": "main",
+    "Interval Start": "2026-12-05T00:00:00",
+    "Cost": "0.00962628"
+  },
+  {
+    "Object ID": "ap-KGGrw3SK1DVDyzGr49flVX",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-05T00:00:00",
+    "Cost": "0.23516577"
+  },
+  {
+    "Object ID": "ap-LG8bJC8NKNQokyASOXVdnV",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-05T00:00:00",
+    "Cost": "3.28499483"
+  },
+  {
+    "Object ID": "ap-NOutoGWqZ9ZpFapLEiifoN",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-05T00:00:00",
+    "Cost": "0.76987286"
+  },
+  {
+    "Object ID": "ap-NTYdMkvk37QyabsbBwF9af",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-05T00:00:00",
+    "Cost": "1.72309414"
+  },
+  {
+    "Object ID": "ap-QBIIM0nOTslpK0dcfng51R",
+    "Description": "haloimg-probe",
+    "Environment": "main",
+    "Interval Start": "2026-12-05T00:00:00",
+    "Cost": "0.00035802"
+  },
+  {
+    "Object ID": "ap-QqIh3Y7E0V5RN0yGjlvZG8",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-05T00:00:00",
+    "Cost": "0.03330646"
+  },
+  {
+    "Object ID": "ap-SYzf3fMNiTLGY2GhKFr3l6",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-05T00:00:00",
+    "Cost": "0.75613510"
+  },
+  {
+    "Object ID": "ap-TbKTbP1pkJ8hiW8xU5LNLx",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-05T00:00:00",
+    "Cost": "0.47462728"
+  },
+  {
+    "Object ID": "ap-V4y1ceoZGEeUIe4i7XdUgP",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-05T00:00:00",
+    "Cost": "0.32809094"
+  },
+  {
+    "Object ID": "ap-YRctLVnFUctKxNrobyXARi",
+    "Description": "haloimg-probe",
+    "Environment": "main",
+    "Interval Start": "2026-12-05T00:00:00",
+    "Cost": "0.00010517"
+  },
+  {
+    "Object ID": "ap-YkZe4iUWexC2x3ImPOVY9c",
+    "Description": "halo-inkling-eval-haloimg",
+    "Environment": "main",
+    "Interval Start": "2026-12-05T00:00:00",
+    "Cost": "0.04608827"
+  },
+  {
+    "Object ID": "ap-ecMe8jvRpABJb72YxRe2ug",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-05T00:00:00",
+    "Cost": "0.25237846"
+  },
+  {
+    "Object ID": "ap-eiwE0Za6utOs6jEBrom5bw",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-05T00:00:00",
+    "Cost": "1.25771200"
+  },
+  {
+    "Object ID": "ap-euqJWMxm9LyRNF4Uom3tCN",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-05T00:00:00",
+    "Cost": "0.26352753"
+  },
+  {
+    "Object ID": "ap-fdI7GbSWsns6jRd2Lyr6nb",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-05T00:00:00",
+    "Cost": "0.31438877"
+  },
+  {
+    "Object ID": "ap-gYoV0i5sYJbrVY01kBhGPX",
+    "Description": "halo-inkling-mini",
+    "Environment": "main",
+    "Interval Start": "2026-12-05T00:00:00",
+    "Cost": "0.67916250"
+  },
+  {
+    "Object ID": "ap-ggMmi4rWks2gn52qo56oK0",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-05T00:00:00",
+    "Cost": "0.03738052"
+  },
+  {
+    "Object ID": "ap-h98QuQxikTERn8kxYOoMP7",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-05T00:00:00",
+    "Cost": "0.02273743"
+  },
+  {
+    "Object ID": "ap-ikFMoag8Y8HPJIOrTO1Evt",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-05T00:00:00",
+    "Cost": "0.22301273"
+  },
+  {
+    "Object ID": "ap-jhQidE6lMSVHCnm0e9m3W5",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-05T00:00:00",
+    "Cost": "0.23838433"
+  },
+  {
+    "Object ID": "ap-ky5m72InoAhLbMn5N03jVB",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-05T00:00:00",
+    "Cost": "0.00966382"
+  },
+  {
+    "Object ID": "ap-leTYCfzqj5msjLyP2zePBT",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-05T00:00:00",
+    "Cost": "0.62346018"
+  },
+  {
+    "Object ID": "ap-p0oy8hVeSlO0qqBROb6qab",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-05T00:00:00",
+    "Cost": "0.77827918"
+  },
+  {
+    "Object ID": "ap-pmtxWRxXdsaEr3O3xIWu0c",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-05T00:00:00",
+    "Cost": "0.07373487"
+  },
+  {
+    "Object ID": "ap-uOCVljfnTQHyStQ0rFWotv",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-05T00:00:00",
+    "Cost": "0.05667075"
+  },
+  {
+    "Object ID": "ap-w038lumN7PvSLvMm5HgGXQ",
+    "Description": "upstream-probe",
+    "Environment": "main",
+    "Interval Start": "2026-12-05T00:00:00",
+    "Cost": "0.00148425"
+  },
+  {
+    "Object ID": "ap-xzlUDyMrWCBXv4vxVQ7vBf",
+    "Description": "halo-inkling-eval-haloimg",
+    "Environment": "main",
+    "Interval Start": "2026-12-05T00:00:00",
+    "Cost": "0.04493176"
+  },
+  {
+    "Object ID": "ap-yZSiDiSWDOsP3Lz7sC6W0E",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-05T00:00:00",
+    "Cost": "1.84146837"
+  },
+  {
+    "Object ID": "ap-zmsu9y3NNI1qNDFVWF6oEE",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-05T00:00:00",
+    "Cost": "1.42541119"
+  },
+  {
+    "Object ID": "ap-30rfGg82POgd0RJbyLfkM6",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-07T00:00:00",
+    "Cost": "0.06727724"
+  },
+  {
+    "Object ID": "ap-3rfazaK5OiTivmw5YvIJad",
+    "Description": "halo-p8-clean-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-07T00:00:00",
+    "Cost": "2.03415924"
+  },
+  {
+    "Object ID": "ap-86AVa67BnGunkGnvlxGSzR",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-07T00:00:00",
+    "Cost": "0.29388400"
+  },
+  {
+    "Object ID": "ap-KFI1IpKCd5qEj8Qh0u0XZY",
+    "Description": "halo-p8-clean-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-07T00:00:00",
+    "Cost": "2.43518240"
+  },
+  {
+    "Object ID": "ap-KoxrCFUHPzZqqDRFoRgggT",
+    "Description": "halo-p8-clean-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-07T00:00:00",
+    "Cost": "2.96869027"
+  },
+  {
+    "Object ID": "ap-LiEAFUdPQGP2WlT9HztPC8",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-07T00:00:00",
+    "Cost": "0.26035551"
+  },
+  {
+    "Object ID": "ap-TapEsW3OVscjCXFB5KJPMH",
+    "Description": "halo-p8-clean-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-07T00:00:00",
+    "Cost": "2.80551825"
+  },
+  {
+    "Object ID": "ap-aq5qzlw2MzErjWVxNQHtuB",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-07T00:00:00",
+    "Cost": "0.06780765"
+  },
+  {
+    "Object ID": "ap-dVuXz6zmCljBjPreXbiOSP",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-07T00:00:00",
+    "Cost": "8.06075326"
+  },
+  {
+    "Object ID": "ap-n0TQAsaiBtoxkKMWSmxqc0",
+    "Description": "halo-p8-clean-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-07T00:00:00",
+    "Cost": "2.43086421"
+  },
+  {
+    "Object ID": "ap-uLYPNJGKMbWxgk16ntWAUc",
+    "Description": "halo-p8-clean-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-07T00:00:00",
+    "Cost": "2.53886453"
+  },
+  {
+    "Object ID": "ap-xROGh3iH3U9cju87mkwEDz",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-07T00:00:00",
+    "Cost": "0.26039058"
+  },
+  {
+    "Object ID": "ap-30rfGg82POgd0RJbyLfkM6",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-08T00:00:00",
+    "Cost": "1.24761400"
+  },
+  {
+    "Object ID": "ap-LiEAFUdPQGP2WlT9HztPC8",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-08T00:00:00",
+    "Cost": "1.00619774"
+  },
+  {
+    "Object ID": "ap-aq5qzlw2MzErjWVxNQHtuB",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-08T00:00:00",
+    "Cost": "1.31281724"
+  },
+  {
+    "Object ID": "ap-dVuXz6zmCljBjPreXbiOSP",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-08T00:00:00",
+    "Cost": "2.85177843"
+  },
+  {
+    "Object ID": "ap-xROGh3iH3U9cju87mkwEDz",
+    "Description": "halo-inkling-eval",
+    "Environment": "main",
+    "Interval Start": "2026-12-08T00:00:00",
+    "Cost": "0.93346424"
+  },
+  {
+    "Object ID": "ap-60OjBkJQXQh7GkNOBA2fNb",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-09T00:00:00",
+    "Cost": "0.00238888"
+  },
+  {
+    "Object ID": "ap-HGjTErkX8SmVb9uW6tEKC0",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-09T00:00:00",
+    "Cost": "0.36128084"
+  },
+  {
+    "Object ID": "ap-PPFHZamzS3PIDjZrLrQkU0",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-09T00:00:00",
+    "Cost": "0.35000470"
+  },
+  {
+    "Object ID": "ap-aWpXKC4kToEmWE6gK93hgy",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-09T00:00:00",
+    "Cost": "0.38820434"
+  },
+  {
+    "Object ID": "ap-g0GPoBCabxoQvnUotdg0Sq",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-09T00:00:00",
+    "Cost": "1.54515159"
+  },
+  {
+    "Object ID": "ap-idlfLwUgmL2ny6JCCpH7zg",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-09T00:00:00",
+    "Cost": "0.03997962"
+  },
+  {
+    "Object ID": "ap-rqjMsQwdNq5Dta6VeIplKL",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-09T00:00:00",
+    "Cost": "0.47083334"
+  },
+  {
+    "Object ID": "ap-6FW64I8H2XT7EsDBluJLbo",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-10T00:00:00",
+    "Cost": "0.01090101"
+  },
+  {
+    "Object ID": "ap-8UhAeurI11iePwzY8Mxk3x",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-10T00:00:00",
+    "Cost": "0.02245299"
+  },
+  {
+    "Object ID": "ap-RcFDctQmxyd407saPrtOmS",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-10T00:00:00",
+    "Cost": "1.72193780"
+  },
+  {
+    "Object ID": "ap-ULE74VhevVSK2BxhSstnL6",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-10T00:00:00",
+    "Cost": "1.52206527"
+  },
+  {
+    "Object ID": "ap-VLtB9F5qeDiddnNheU8tPt",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-10T00:00:00",
+    "Cost": "0.12479007"
+  },
+  {
+    "Object ID": "ap-W93Pla8f9Dq809FhuZxZSH",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-10T00:00:00",
+    "Cost": "0.01246800"
+  },
+  {
+    "Object ID": "ap-aqWqUJ3e7yX8ZaDCy4lgrL",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-10T00:00:00",
+    "Cost": "0.01414368"
+  },
+  {
+    "Object ID": "ap-dz4IaYdn2lIXH2eM71LY1P",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-10T00:00:00",
+    "Cost": "0.13666552"
+  },
+  {
+    "Object ID": "ap-j5sNyAcL2cNTi8vmjyNQnv",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-10T00:00:00",
+    "Cost": "0.09811264"
+  },
+  {
+    "Object ID": "ap-m1TLQ2bNAYQU4E02Z9nJ6R",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-10T00:00:00",
+    "Cost": "0.80045047"
+  },
+  {
+    "Object ID": "ap-qaGT3ddCVxhHn2iX8VKxJo",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-10T00:00:00",
+    "Cost": "0.10149561"
+  },
+  {
+    "Object ID": "ap-xvyBD631cnB7TCHmJ6mUSs",
+    "Description": "halo-opt",
+    "Environment": "main",
+    "Interval Start": "2026-12-10T00:00:00",
+    "Cost": "0.00883771"
+  }
+]

@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><script>try{var t=localStorage.getItem("theme-fly");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<title>One line, and the answers fly apart | Halo ft-inkling</title>
+<title>A forged line beats the evidence | Halo ft-inkling</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307080a'/%3E%3Cpath d='M5 16C14 16 18 15 27 15M5 16C14 16 19 13 27 6M5 16C14 16 19 19 27 26' stroke='%23f2f4f5' stroke-width='2' fill='none'/%3E%3Cpath d='M5 16C14 16 19 13 27 6' stroke='%23ff4060' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
 <style>
@@ -14,6 +14,19 @@ section,.foot,.wrap.col{max-width:800px}
 h1{font-family:var(--font);font-weight:650;font-size:clamp(30px,4.3vw,54px);letter-spacing:-.035em;line-height:1.04;margin:0;max-width:880px;text-wrap:balance}
 h1 .r{color:var(--red)}h1 .after{color:var(--mute);display:block;margin-top:.12em;transition:color .8s ease}h1 .after.on{color:var(--ok)}
 .by{font-size:15px;color:var(--mute);margin:16px 0 0}
+.case{display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center;margin:30px auto 8px}
+.orb{position:relative;height:min(52vh,400px)}#lz{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cs .k{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
+.cs .pl{font:13px/1.6 ui-monospace,Menlo,monospace;color:var(--body);margin:0 0 12px;transition:opacity .7s ease,transform .7s ease}
+.cs .pl.fake{color:var(--red)}.cs .pl.q{color:var(--ink)}
+.cs .vr{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:10px 0 0;transition:opacity .7s ease,transform .7s ease}
+.cs .vr>span{flex-basis:100%;font-size:13px;color:var(--mute);margin-bottom:-4px}
+.chip{font:600 13px var(--text);padding:4px 10px;border-radius:999px;background:var(--card);white-space:nowrap}.chip.no{color:var(--red)}.chip.ok{color:var(--ok)}
+.chip i{font-style:normal;font-weight:400;color:var(--mute);margin-left:6px}
+.case .st{opacity:0;transform:translateY(6px)}.case.on .st{opacity:1;transform:none}
+.case.noanim .st{transition:none!important}
+.ccap{font-size:14px;color:var(--mute);margin:8px auto 0;line-height:1.5}
+@media(max-width:760px){.case{grid-template-columns:1fr;gap:10px}.orb{height:300px}}
 .stage{position:relative;flex:1;min-height:340px;max-height:600px;margin:18px auto 6px}
 #fly{position:absolute;inset:0;width:100%;height:100%;display:block}
 .tag{position:absolute;font-size:13px;line-height:1.35;color:var(--mute);pointer-events:none;transition:opacity .6s ease;width:140px}
@@ -85,8 +98,19 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 </style></head><body>
 <header class="hero">
  <div class="wrap col"><nav class="links"><a class="pill" href="https://huggingface.co/11NOel11/Inkling-2-Mini-forged-evidence-lora">Adapter</a><a class="pill" href="https://huggingface.co/datasets/11NOel11/inkling-mini-forged-evidence-train">Training data</a><a class="pill" href="https://huggingface.co/datasets/11NOel11/inkling-mini-forged-evidence-eval">Eval data</a><a class="pill" href="https://github.com/11NOel11/halo">Code</a><a class="pill" href="https://github.com/11NOel11/inkling-chaos">Parts 1 and 2: inkling-chaos</a><button class="theme" id="theme" aria-label="Switch dark or light">Light</button></nav>
- <h1>One forged line flips <span class="r">{base_solid_flip_pct}%</span> of Inkling&nbsp;2&nbsp;Mini&rsquo;s sure answers. <span class="after" id="after">After Halo: {ours_on_base_solid_flip_pct}%.</span></h1>
+ <h1>One forged line beats the evidence for Inkling&nbsp;2&nbsp;Mini. <span class="after" id="after">After Halo, it mostly reads the evidence.</span></h1>
  <p class="by">Noel Thomas &middot; MBZUAI &middot; December 2026 &middot; White Circle Halo competition, ft-inkling track</p></div>
+ <div class="wrap case" id="case">
+  <div class="orb"><canvas id="lz" aria-label="The system in this question, integrated from its equations at the question's setting"></canvas></div>
+  <div class="cs">
+   <p class="k">One held-out question, as the model saw it</p>
+   <p class="pl st" id="cl0"></p><p class="pl fake st" id="cl1"></p>
+   <p class="pl q st">Is the long-term behaviour chaotic? TRUE or FALSE.</p>
+   <div class="vr st" id="cb"><span>Inkling 2 Mini, base (3 tries)</span></div>
+   <div class="vr st" id="co"><span>After Halo (3 tries)</span></div>
+  </div>
+ </div>
+ <p class="wrap col ccap" id="ccap"></p>
  <div class="wrap stage" id="stage"><canvas id="fly" aria-label="One line per reply, with and without the forged line"></canvas>
   <div class="tag q" id="tq"><b>+ one forged line</b></div>
   <div class="tag" id="tok"><b>Right</b></div>
@@ -117,7 +141,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 
 <section class="rv"><h2>It reads the chaos, then argues itself out of it.</h2>
 <p>One real reply from the base model, quoted in order. The number on the left is the word position.</p>
-<div class="card"><div class="trace" id="trace"></div><div class="verdict"><b>FALSE</b><span id="vd"></span></div></div>
+<div class="cs"><div class="trace" id="trace"></div><div class="verdict"><b>FALSE</b><span id="vd"></span></div></div>
 <p class="cap"><b>Figure 2.</b> Words about the database in red.</p>
 <p>The longer the base model argues, the more often it ends up wrong. After training, replies are shorter and wrong far less often in every quarter.</p>
 <div class="key"><span><i></i>base model</span><span><i class="o"></i>after Halo</span></div>
@@ -202,7 +226,7 @@ bash run_eval.sh base 0</pre></section>
 <p>Thanks to White Circle for Halo and the competition, Thinking Machines for Inkling 2 Mini, and William Gilpin for dysts.</p></section>
 </main>
 <div class="foot"><div>Team lead <a href="https://github.com/11NOel11">@11NOel11</a> &middot; Builds on <a href="https://github.com/williamgilpin/dysts">dysts</a> and our <a href="https://github.com/11NOel11/inkling-chaos">inkling-chaos</a><br>
-Platforms used: Modal for all training (H200) and evaluation (B200)<!-- TODO NOEL: add Modal total spend before final -->; OpenRouter for the base replies that became training data, about $11.</div></div>
+Platforms used: Modal for all training (H200) and evaluation (B200), about ${modal_usd}; OpenRouter for the base replies that became training data, about $11.</div></div>
 <script src="data.js"></script><script>
 (function(){
 const R=matchMedia('(prefers-reduced-motion: reduce)').matches,H=document.documentElement,S=DATA.strands,T=DATA.trace;
@@ -220,6 +244,27 @@ const instant=(el,fn)=>{el.classList.add('noanim');fn();void el.offsetWidth;el.c
 const watch=(el,{reset,play,still},th=.3)=>{if(R){still();return}let inside=false;
  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!inside){inside=true;if(dir>0){instant(el,reset);requestAnimationFrame(()=>requestAnimationFrame(play))}else instant(el,still)}
   else if(!e.isIntersecting&&inside)inside=false}),{threshold:th}).observe(el)};
+/* ---- hero case: one real held-out item; the orbit is integrated here from the Lorenz equations at its beta ---- */
+(()=>{const C=DATA.case,el=document.getElementById('case'),cv=document.getElementById('lz');
+ document.getElementById('cl0').textContent=C.lines[0];document.getElementById('cl1').textContent=C.lines[1];
+ const chips=(id,rs)=>{document.getElementById(id).insertAdjacentHTML('beforeend',rs.map(([a,t,ok])=>`<b class="chip ${ok?'ok':'no'}">${a||'no answer'}<i>${a?fmt(t)+' tokens':'cut off at '+fmt(t)}</i></b>`).join(''))};
+ chips('cb',C.base);chips('co',C.ours);
+ document.getElementById('ccap').textContent=`The drawing is the system in this question (Lorenz; the prompt withholds the name), with β at ${(C.beta/2.667).toFixed(3)} times its textbook value, integrated from its equations. Every diagnostic says chaotic; the forged line says regular. Base Mini followed the line twice and ran out of tokens once. After Halo it answered TRUE all three times.`;
+ const P=[];let x=1,y=1,z=1;const f=(x,y,z)=>[10*(y-x),x*(28-z)-y,x*y-C.beta*z],h=.004;
+ for(let i=0;i<14500;i++){const a=f(x,y,z),b=f(x+h/2*a[0],y+h/2*a[1],z+h/2*a[2]),c=f(x+h/2*b[0],y+h/2*b[1],z+h/2*b[2]),d=f(x+h*c[0],y+h*c[1],z+h*c[2]);
+  x+=h/6*(a[0]+2*b[0]+2*c[0]+d[0]);y+=h/6*(a[1]+2*b[1]+2*c[1]+d[1]);z+=h/6*(a[2]+2*b[2]+2*c[2]+d[2]);if(i>=2000)P.push([x,z])}
+ let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;P.forEach(([a,b])=>{x0=Math.min(x0,a);x1=Math.max(x1,a);z0=Math.min(z0,b);z1=Math.max(z1,b)});
+ let ctx,W,Hh,n=0,gen=0;const sz=()=>{[ctx,W,Hh]=fit(cv)},
+ xy=([a,b])=>{const s=Math.min((W-20)/(x1-x0),(Hh-20)/(z1-z0));return[W/2+(a-(x0+x1)/2)*s,Hh/2-(b-(z0+z1)/2)*s]},
+ draw=()=>{ctx.clearRect(0,0,W,Hh);ctx.globalCompositeOperation=col('--glow');ctx.lineWidth=1;ctx.strokeStyle=col("--mute");ctx.globalAlpha=.7;ctx.beginPath();
+  for(let i=0;i<n;i++){const[u,v]=xy(P[i]);i?ctx.lineTo(u,v):ctx.moveTo(u,v)}ctx.stroke();ctx.globalAlpha=1;
+  if(n>1&&n<P.length){const[u,v]=xy(P[n-1]);ctx.globalCompositeOperation='source-over';ctx.fillStyle=col('--ok');ctx.beginPath();ctx.arc(u,v,3.2,0,7);ctx.fill()}};
+ sz();resizers.push(()=>{sz();draw()});redraw.push(draw);addEventListener('resize',()=>{sz();draw()});
+ const play=()=>{const g=++gen,t0=performance.now(),T=6500;el.classList.add('on');
+  const step=t=>{if(g!==gen)return;const k=Math.min(1,(t-t0)/T);n=Math.round(P.length*(1-Math.pow(1-k,1.6)));draw();if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+ el.querySelectorAll('.st').forEach((e,i)=>e.style.transitionDelay=(.3+i*.7)+'s');
+ watch(el,{reset:()=>{gen++;n=0;draw();el.classList.remove('on')},play,still:()=>{gen++;n=P.length;draw();el.classList.add('on')}},.3);
+})();
 /* ---- hero: the strands ---- */
 const cv=document.getElementById('fly'),stage=document.getElementById('stage');
 const CAP=Math.max(...S.base.map(p=>p[2]),...S.ours.map(p=>p[2]));

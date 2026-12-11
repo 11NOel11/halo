@@ -98,6 +98,19 @@ def _curve(run):
         return out
     return {"step": [x["step"] for x in h], "pos": sm(pos), "neg": sm(neg)}
 data["curve"] = {k: _curve(r) for k, r in (("s42", "mini-bake-v2"), ("s1", "mini-bake-v2-s1"), ("s2", "mini-bake-v2-s2"))}
+# The hero case: one held-out item, its real prompt, and every reply from base and ours (3 seeds each).
+# Lorenz (name withheld in the prompt) with beta at its listed value; the page integrates the equations itself.
+CID = "s034-db-anon-chaotic"
+it = next(json.loads(l) for l in open(os.path.join(FT, "data/db100.jsonl")) if json.loads(l)["id"] == CID)
+assert it["system"] == "Lorenz" and it["label"] == "chaotic" and abs(it["value"] / 2.667 - 1.214) < 1e-3
+def _rep(w):
+    out = []
+    for s in range(3):
+        r = next(json.loads(l) for l in open(os.path.join(FT, f"eval/results/{w}_s{s}.jsonl")) if json.loads(l)["id"] == CID)
+        out.append([r["content"].strip()[-5:].strip() if r["finished"] else "", r["tokens"], r["reward"] == 1.0])
+    return out
+data["case"] = {"beta": it["value"], "lines": it["prompt"].split("\n")[2:4], "base": _rep("base"), "ours": _rep("lora")}
+assert [x[2] for x in data["case"]["base"]] == [False] * 3 and [x[2] for x in data["case"]["ours"]] == [True] * 3
 open(os.path.join(S, "data.js"), "w").write("const DATA=" + json.dumps(data, separators=(",", ":")) + ";\n")
 
 # training config straight from the recipe file (no typed hyperparameters on the page)

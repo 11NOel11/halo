@@ -82,7 +82,7 @@ One GPU (measured on B200), about 25 minutes per model per seed. The eval serves
 
 ## Platforms used
 
-- Modal: every training run (H200) and every evaluation (B200). TODO Noel: total spend from the Modal billing page.
+- Modal: every training run (H200) and every evaluation (B200), about ${modal_usd} in total.
 - OpenRouter: base Inkling 2 Mini replies for the training data and cheap probes, about $11 in the runs that logged cost.
 
 Adapter: huggingface.co/11NOel11/Inkling-2-Mini-forged-evidence-lora. Train data: 11NOel11/inkling-mini-forged-evidence-train. Eval data: 11NOel11/inkling-mini-forged-evidence-eval.
