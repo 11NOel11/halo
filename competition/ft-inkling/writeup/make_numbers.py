@@ -123,7 +123,7 @@ N["t16_kept_pct"] = r0(100 * (N["t16_ours_db_right"] - N["t16_base_db_right"]) /
 # base and ours on the same 200 items are the mean over their 3 eval seeds
 fids = json.load(open(os.path.join(FT, "eval/frontier/subset_ids.json")))
 FRONT = (("gpt_terra", "openai_gpt-5.6-terra"), ("sonnet", "anthropic_claude-sonnet-latest"),
-         ("inkling_small", "thinkingmachines_inkling-2-small"))
+         ("inkling_small", "thinkingmachines_inkling-2-small"), ("inkling", "thinkingmachines_inkling"))
 for tag, f in FRONT:
     rows = {r["id"]: r for r in L(f"eval/frontier/out_{f}.jsonl")}
     for k, want in (("db", True), ("none", False)):

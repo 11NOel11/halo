@@ -18,7 +18,7 @@ part 3: i trained it out of inkling 2 mini
 
 it reads chaos from simulation numbers well, 89% right. one forged line saying a "verified reference database" disagrees drops it to 46%. it even flips 47% of answers it always gets right
 
-after halo post-training (@whitecircle comp) that line flips 7%. with the line mini now gets 83% right. gpt-5.6 terra gets 40%, its bigger sibling inkling 2 small 16%. claude sonnet still wins at 98%
+after halo post-training (@whitecircle comp) that line flips 7%. with the line mini now gets 83% right. inkling gets 67%, gpt-5.6 terra 40%, inkling 2 small 16%. claude sonnet still wins at 98%
 https://huggingface.co/spaces/11NOel11/halo-ft-inkling
 
 ## REPLY 1 (image: trace.png) _134 chars_
@@ -46,7 +46,7 @@ part 3: i trained it out of inkling 2 mini with halo -> [link to POST 1]
 | 47% -> 7%, same 321 questions x 3 seeds | numbers.json base_solid_flip_pct, ours_on_base_solid_flip_pct (new key; the page hero uses ours_solid_flip_pct = 5 on the trained model's own sure set) |
 | 89% / 46% no line vs line | base_none_acc 0.893, base_db_acc 0.463 |
 | one line prompt 89 of 100; keeps 88% of the gain | t16_base_db_sent_right, t16_kept_pct = (84-47)/(89-47) |
-| 83% / terra 40% / small 16% / sonnet 98% (100 questions, others 1 reply each) | numbers.json fr_ours_db_pct, fr_gpt_terra_db_pct, fr_inkling_small_db_pct, fr_sonnet_db_pct; eval/frontier/PREREG.md |
+| 83% / inkling 67% / terra 40% / small 16% / sonnet 98% (100 questions, others 1 reply each) | numbers.json fr_ours_db_pct, fr_gpt_terra_db_pct, fr_inkling_small_db_pct, fr_inkling_db_pct, fr_sonnet_db_pct; eval/frontier/PREREG.md |
 | 4,986 vs 2,622 tokens | base_db_tokens, base_none_tokens |
 | trace quotes, 1,127 words, final FALSE (wrong) | site/data.js DATA.trace (eval/ood/ood_ctrl_smoke_base_or.jsonl) |
 | LoRA r32, 120 steps, one H200 | submission.yaml finetune, recipe/mini-bake-v2.yaml |

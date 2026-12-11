@@ -33,3 +33,6 @@ and the comparison becomes "Halo brings Inkling 2 Mini up to the frontier", not 
 Prediction check: "between 60% and 90%" FAILED for all three (16, 40 below; 98 above). "At least one stays below
 Mini after Halo" HELD (two do). Every wrong reply had an answer and was not cut off, so these are flips, not format misses.
 GPT-5.6 Terra answered with almost no visible reasoning at default settings; a higher reasoning effort was not tried.
+- Inkling resumed later the same day (first key hit its per-key limit; finished on a second key of the same account,
+  same settings): 67/100 with the line, 99/100 without. 12 of its 100 line replies hit the 12,000-token cap and count
+  as wrong under the pre-set rule; even if all 12 were right it would be 79/100, below Mini after Halo (83%).
