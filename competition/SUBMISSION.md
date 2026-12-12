@@ -9,7 +9,7 @@ update this file in the same commit as the manifest, and state no number here th
 - Model: thinkingmachines/Inkling-2-Mini
 - Best-use tracks: modal, openrouter
 - Team lead: @11NOel11
-- Branch of the public fork that holds the final code: `ft-inkling` (proposed; change if you push elsewhere)
+- Branch of the public fork that holds the final code: `ft-inkling`
 
 ## What changed and why
 
