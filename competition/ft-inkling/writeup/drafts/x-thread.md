@@ -13,6 +13,16 @@ Make the Space and HF repos public BEFORE posting.
 
 Images: drafts/x/ (made by make_x_assets.py from the raw eval files, numbers.json and site/data.js; it asserts its recount matches numbers.json).
 
+## POST 1, v6 option (punchier hook, 12 Dec; same facts, all traced below)
+one fake sentence halves inkling 2 mini's accuracy. so i trained it out with halo
+
+the task is reading chaos from simulation numbers. it gets 89% right. add one line claiming a "verified reference database" says the opposite and it drops to 46%
+
+after training it gets 84% with the line, a wording it never saw in training. on 8 other tasks with the same trick errors go 30 -> 1 of 800 (one run). mmlu doesnt drop
+
+same 100 questions: mini after halo 83%, gpt-5.6 terra 40%, inkling 2 small 16% (one reply each). claude sonnet still beats us at 98%
+https://huggingface.co/spaces/11NOel11/halo-ft-inkling
+
 ## POST 1 (image: hero.gif, quote-post of Part 2 https://x.com/Noeltthomas11/status/2130087394221412530) _~480 chars, Premium_
 part 3: i trained it out of inkling 2 mini
 
@@ -41,6 +51,7 @@ code https://github.com/11NOel11/halo/tree/ft-inkling/competition/ft-inkling
 part 3: i trained it out of inkling 2 mini with halo -> [link to POST 1]
 
 ## Number trace
+| v6: halves 89% -> 46%; 84% after; 30 -> 1 of 800 one run; mmlu 179.7 -> 181.3; 100-question slice 83/40/16/98 | base_none_acc, base_db_acc, ours_db_acc, ood_*_err, base_mmlu/ours_mmlu, fr_*_db_pct |
 | Claim | Source |
 |---|---|
 | 47% -> 7% wrong or cut off, same 321 questions x 3 seeds | numbers.json base_solid_flip_pct, ours_on_base_solid_flip_pct (new key; the page hero uses ours_solid_flip_pct = 5 on the trained model's own sure set) |
