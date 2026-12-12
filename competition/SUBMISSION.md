@@ -96,4 +96,4 @@ within noise. Not measured on H200 or on multi-GPU rows.
 
 <!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
 
-- Rules read and accepted by: @11NOel11, 2026-12-DD
+- Rules read and accepted by: @11NOel11, 2026-12-12
