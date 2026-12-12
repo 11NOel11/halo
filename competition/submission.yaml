@@ -165,7 +165,7 @@ final_review: false
 #   3. Upload the archive to a Hugging Face repository, public by your final submission, and list its
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
-trajectories: []
+trajectories: ["competition/ft-inkling/trajectories.tar.gz"]
 builds_on: ["dysts (github.com/williamgilpin/dysts): dynamical systems and their simulation"]       # anyone else's published work you reused. You only get credit for what you add on top.
 writeup: "https://huggingface.co/spaces/11NOel11/halo-ft-inkling"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
@@ -173,7 +173,7 @@ writeup: "https://huggingface.co/spaces/11NOel11/halo-ft-inkling"         # addr
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
 artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
+agents: [{name: "Claude Code", model: "claude-fable-5-2"}, {name: "Claude Code", model: "claude-opus-5-5"}, {name: "Claude Code subagents", model: "claude-sonnet-5-5"}, {name: "Claude Code subagents", model: "claude-haiku-5-5"}]          # coding agents used: - {name: "Claude Code", model: "..."}
 notes: >-
   Base model = run_eval.sh with "base" as the adapter argument; the second argument is the eval seed. Six lines written
   before training: database d' >= 1.0, database accuracy >= 0.70, database c <= 0.6, catalogue d' >= 2.0, agree-note
