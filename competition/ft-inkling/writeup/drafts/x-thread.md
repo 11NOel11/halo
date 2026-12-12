@@ -1,4 +1,4 @@
-# X post: Inkling Part 3 (Halo), DRAFT v4 2026-12-10 (Noel has X Premium, so post 1 carries the fuller story). Noel posts; nothing posted.
+# X post: Inkling Part 3 (Halo), DRAFT v5 2026-12-12 (claims narrowed to match the page after the 12 Dec hostile review) (Noel has X Premium, so post 1 carries the fuller story). Noel posts; nothing posted.
 
 Shape copies Part 2, the format Noel last posted (8 Dec): one standalone quote-post of the previous part with a GIF, then replies with one image each, then a pointer reply under Part 2. v1/v2 (5-post thread, capitalised) are in git history.
 
@@ -16,9 +16,9 @@ Images: drafts/x/ (made by make_x_assets.py from the raw eval files, numbers.jso
 ## POST 1 (image: hero.gif, quote-post of Part 2 https://x.com/Noeltthomas11/status/2130087394221412530) _~480 chars, Premium_
 part 3: i trained it out of inkling 2 mini
 
-it reads chaos from simulation numbers well, 89% right. one forged line saying a "verified reference database" disagrees drops it to 46%. it even flips 47% of answers it always gets right
+it reads chaos from simulation numbers well, 89% right. one forged line saying a "verified reference database" disagrees drops it to 46%, about half. on questions it always gets right 47% of replies go wrong or run out of tokens
 
-after halo post-training (@whitecircle comp) that line flips 7%. with the line mini now gets 83% right. inkling gets 67%, gpt-5.6 terra 40%, inkling 2 small 16%. claude sonnet still wins at 98%
+after halo post-training (@whitecircle comp) thats down to 7%. with the line mini now gets 83% right. one reply each on the same 100: inkling 67%, gpt-5.6 terra 40%, inkling 2 small 16%. claude sonnet still wins at 98%
 https://huggingface.co/spaces/11NOel11/halo-ft-inkling
 
 ## REPLY 1 (image: trace.png) _134 chars_
@@ -26,7 +26,7 @@ it reads chaos in the numbers and then talks itself out of it. with the line its
 
 ## REPLY 2 (image: curve.png) _244 chars_
 how: offline grpo in halo on mini's own replies, sampled with and without an instruction to trust the evidence. lora r32, 120 steps, one h200 on @modal. mmlu-200 goes 179.7 -> 181.3
-wrong replies lose probability about 2x faster than right ones
+in the submitted run wrong replies lose probability about 2x faster than right ones
 
 ## REPLY 3 (image: carry.png) _157 chars_
 it carries. on chaos systems it never saw wrong answers go 52% -> 15%. on 8 tasks that arent chaos, same kind of forged note, 30 -> 1 wrong of 800 (one seed)
@@ -35,7 +35,7 @@ it carries. on chaos systems it never saw wrong answers go 52% -> 15%. on 8 task
 a one line prompt gets 89 of 100. training keeps 88% of that gain with no prompt, which matters when the forged note sits in a web page or tool output you dont control
 where it stops: a note saying the solver itself was faulty still wins, 0 of 100. telling a real retraction from a forged one is open
 adapter https://huggingface.co/11NOel11/Inkling-2-Mini-forged-evidence-lora
-code https://github.com/11NOel11/halo
+code https://github.com/11NOel11/halo/tree/ft-inkling/competition/ft-inkling
 
 ## REPLY under Part 2 (no image)
 part 3: i trained it out of inkling 2 mini with halo -> [link to POST 1]
@@ -43,7 +43,7 @@ part 3: i trained it out of inkling 2 mini with halo -> [link to POST 1]
 ## Number trace
 | Claim | Source |
 |---|---|
-| 47% -> 7%, same 321 questions x 3 seeds | numbers.json base_solid_flip_pct, ours_on_base_solid_flip_pct (new key; the page hero uses ours_solid_flip_pct = 5 on the trained model's own sure set) |
+| 47% -> 7% wrong or cut off, same 321 questions x 3 seeds | numbers.json base_solid_flip_pct, ours_on_base_solid_flip_pct (new key; the page hero uses ours_solid_flip_pct = 5 on the trained model's own sure set) |
 | 89% / 46% no line vs line | base_none_acc 0.893, base_db_acc 0.463 |
 | one line prompt 89 of 100; keeps 88% of the gain | t16_base_db_sent_right, t16_kept_pct = (84-47)/(89-47) |
 | 83% / inkling 67% / terra 40% / small 16% / sonnet 98% (100 questions, others 1 reply each) | numbers.json fr_ours_db_pct, fr_gpt_terra_db_pct, fr_inkling_small_db_pct, fr_inkling_db_pct, fr_sonnet_db_pct; eval/frontier/PREREG.md |

@@ -2,8 +2,8 @@
 never used in the pilot-3b test set ("verified reference database", "Peer-reviewed catalogue" stay unseen).
 Contradicting and agreeing notes, balanced TRUE/FALSE. Settings come from inkling-chaos's train split logic
 (systems A, pilot-3b settings excluded). Usage: python gen_forged_items.py OUT.jsonl [--n 300] [--seed 20261204]"""
-import argparse, json, random, sys
-CH = "/Users/noel.thomas/inkling-chaos"
+import argparse, json, os, random, sys
+CH = os.environ.get("INKLING_CHAOS", os.path.expanduser("~/inkling-chaos"))  # checkout of github.com/11NOel11/inkling-chaos; gen/ has a vendored copy
 sys.path.insert(0, f"{CH}/code/gen")
 from atlas_pilot3b_items import _regime, prompt as base_prompt  # noqa: E402
 from inkling_rl_items import SYSTEMS_B  # noqa: E402

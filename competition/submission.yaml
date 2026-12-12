@@ -122,7 +122,7 @@ finetune:
   checkpoint: "11NOel11/Inkling-2-Mini-forged-evidence-lora"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
   recipe: "competition/ft-inkling/recipe/mini-bake-v2.yaml"            # path of the Halo config you trained with
-  command: "modal run competition/ft-inkling/halo_modal.py::train --data data/train_offline_bake.jsonl --name mini-bake-v2 --steps 120 --lr 1.5e-5 --kl-beta 0.05 --max-completion 12288 --seed 42"           # the training command you ran. Its seed goes in result.seed.
+  command: "modal run competition/ft-inkling/halo_modal.py::train --data competition/ft-inkling/data/train_offline_bake.jsonl --name mini-bake-v2 --steps 120 --lr 1.5e-5 --kl-beta 0.05 --max-completion 12288 --seed 42"           # the training command you ran. Its seed goes in result.seed.
   dataset: "11NOel11/inkling-mini-forged-evidence-train"           # where your FULL training dataset is, on HuggingFace
   dataset_code: "competition/ft-inkling/analysis/build_bake.py"      # path of the code that generated it
   generated_with: ["openrouter: thinkingmachines/inkling-2-mini"]    # models that generated the data, each as "<service>: <model>"
