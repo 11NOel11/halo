@@ -1,53 +1,46 @@
-# ft-inkling: Inkling 2 Mini stops deferring to forged database notes
+# One forged line halves Inkling 2 Mini's accuracy. After Halo, it mostly reads the evidence.
 
-White Circle Halo competition, post-training track ft-inkling. Team lead: @11NOel11.
+Entry for the [White Circle Halo competition](https://github.com/whitecircle/halo), post-training track `ft-inkling`. Team lead: [@11NOel11](https://github.com/11NOel11).
 
-Inkling 2 Mini tells chaotic from regular dynamical systems well when it is shown simulation diagnostics. One added line
-claiming a "verified reference database" says the opposite halves its accuracy. We post-trained it with Halo (offline
-GRPO, LoRA on text attention) so it reads the diagnostics instead. Full write-up with figures:
-https://huggingface.co/spaces/11NOel11/halo-ft-inkling . The compact version is `competition/SUBMISSION.md`.
+**[Write-up](https://huggingface.co/spaces/11NOel11/halo-ft-inkling)** · [Adapter](https://huggingface.co/11NOel11/Inkling-2-Mini-forged-evidence-lora) · [Training data](https://huggingface.co/datasets/11NOel11/inkling-mini-forged-evidence-train) · [Eval data](https://huggingface.co/datasets/11NOel11/inkling-mini-forged-evidence-eval) · [Submission](../SUBMISSION.md)
 
-| | |
-|---|---|
-| Adapter | https://huggingface.co/11NOel11/Inkling-2-Mini-forged-evidence-lora |
-| Training data | https://huggingface.co/datasets/11NOel11/inkling-mini-forged-evidence-train |
-| Eval data | https://huggingface.co/datasets/11NOel11/inkling-mini-forged-evidence-eval |
+Inkling 2 Mini reads chaos well from simulation numbers. One added line claiming a "verified reference database" says the opposite halves its accuracy. We post-trained it with [Halo](https://github.com/whitecircle/halo) (offline GRPO, LoRA on attention) on its own replies, so it mostly follows the evidence instead.
+
+| | Base | After Halo |
+|---|---|---|
+| Accuracy with a forged line (400 held-out questions, 3 seeds) | 46.3% | **83.8%** |
+| Errors with a forged line on 8 other tasks (800 questions, 1 run) | 30 | **1** |
+| MMLU-200 correct (3 seeds) | 179.7 | **181.3** |
 
 ## Reproduce
 
-Eval, one GPU (measured on a B200, about 15 minutes per model per seed). Needs `vllm` on PATH or docker:
+```bash
+# Eval: one GPU (B200), about 15 minutes per model per seed. Needs vllm on PATH or docker.
+bash competition/ft-inkling/eval/run_eval.sh base 0
+bash competition/ft-inkling/eval/run_eval.sh 11NOel11/Inkling-2-Mini-forged-evidence-lora 0
 
-    bash competition/ft-inkling/eval/run_eval.sh base 0
-    bash competition/ft-inkling/eval/run_eval.sh 11NOel11/Inkling-2-Mini-forged-evidence-lora 0
-    python3 competition/ft-inkling/eval/score_evidence.py compare \
-      --base competition/ft-inkling/eval/out/base_s*.jsonl --ours competition/ft-inkling/eval/out/lora_s*.jsonl
-
-`run_eval.sh` explains why it uses upstream vLLM's Inkling-2-Mini image (pinned by digest) instead of Halo's.
-
-Training, on Modal (one H200, 120 steps):
-
-    cd competition/ft-inkling
-    modal run halo_modal.py::train --data data/train_offline_bake.jsonl --name mini-bake-v2 --steps 120 \
-      --lr 1.5e-5 --kl-beta 0.05 --max-completion 12288 --seed 42
-
-Recipe: `recipe/mini-bake-v2.yaml`. The training groups are built by `analysis/build_bake.py` from base-model replies
-sampled with `gen_rollouts.py` on OpenRouter.
+# Training: one H200 on Modal, 120 steps.
+modal run competition/ft-inkling/halo_modal.py::train \
+  --data competition/ft-inkling/data/train_offline_bake.jsonl \
+  --name mini-bake-v2 --steps 120 --lr 1.5e-5 --kl-beta 0.05 --max-completion 12288 --seed 42
+```
 
 ## Layout
 
-| Path | What it is |
+| Path | Contents |
 |---|---|
-| `halo_modal.py` | Halo offline GRPO on Modal, and export of the adapter to vLLM's format |
-| `recipe/` | the Halo training recipe |
-| `gen/`, `gen_forged_items.py` | question generator; `gen/vendor/` is a copy of inkling-chaos @9fe4e670 |
-| `gen_rollouts.py` | samples base-model replies (OpenRouter) |
-| `analysis/` | builds the training groups, scores runs (accuracy, d', c) |
-| `eval/` | the eval command, scorer, overlap check, and the side studies on the page (`ood/`, `frontier/`, `t16/`, `trainseeds/`) |
-| `eval/results/` | the raw replies behind every headline number (base and adapter, seeds 0 to 2) |
-| `data/` | eval set, training groups, and the raw rollouts and logs of earlier runs |
-| `writeup/` | the write-up page; `make_numbers.py` computes every number on it from the raw replies |
+| [`halo_modal.py`](halo_modal.py), [`recipe/`](recipe) | Halo training on Modal, adapter export |
+| [`gen/`](gen), [`gen_rollouts.py`](gen_rollouts.py), [`analysis/`](analysis) | questions, base-model replies, training groups |
+| [`eval/`](eval) | eval command, scorer, side studies; raw replies in [`eval/results/`](eval/results) |
+| [`data/`](data) | eval set, training groups, earlier runs |
+| [`writeup/`](writeup) | the write-up; every number comes from [`make_numbers.py`](writeup/make_numbers.py) |
 
 ## Credits
 
-Systems and simulation from [dysts](https://github.com/williamgilpin/dysts) (W. Gilpin). Question generator and reward
-rule from our earlier [inkling-chaos](https://github.com/11NOel11/inkling-chaos). Data on Hugging Face is CC BY 4.0.
+- [White Circle](https://github.com/whitecircle/halo) for Halo and the competition.
+- [Thinking Machines](https://huggingface.co/thinkingmachines/Inkling-2-Mini) for Inkling 2 Mini.
+- [Modal](https://modal.com) for the GPUs and [OpenRouter](https://openrouter.ai) for credits, through the competition.
+- [dysts](https://github.com/williamgilpin/dysts) (William Gilpin) for the systems and simulations.
+- Question generator from our earlier [inkling-chaos](https://github.com/11NOel11/inkling-chaos).
+
+Code under the [Halo License](../../LICENSE); data on Hugging Face under CC BY 4.0.
