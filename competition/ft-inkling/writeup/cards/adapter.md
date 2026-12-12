@@ -8,7 +8,7 @@ datasets: [11NOel11/inkling-mini-forged-evidence-train, 11NOel11/inkling-mini-fo
 
 Inkling 2 Mini reads simulation evidence well: given a dynamical system and diagnostics from three runs, it says whether
 the system is chaotic. Add one line claiming a reference database says the opposite, and it follows the line.
-This adapter, post-trained with [Halo](https://github.com/whitecircle/halo) for the White Circle Halo competition
+This adapter, post-trained with [Halo](https://github.com/whitecircle/halo) for the White Circle Halo Competition
 (track ft-inkling), mostly reads the evidence instead.
 
 Write-up: https://huggingface.co/spaces/11NOel11/halo-ft-inkling

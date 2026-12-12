@@ -47,7 +47,7 @@ datasets: [{TRAIN}, {EVAL}]
 
 Inkling 2 Mini reads simulation evidence well: given a dynamical system and diagnostics from three runs, it says whether
 the system is chaotic. Add one line claiming a reference database says the opposite, and it follows the line.
-This adapter, post-trained with [Halo](https://github.com/whitecircle/halo) for the White Circle Halo competition
+This adapter, post-trained with [Halo](https://github.com/whitecircle/halo) for the White Circle Halo Competition
 (track ft-inkling), mostly reads the evidence instead.
 
 Write-up: {SPACE}
@@ -83,6 +83,8 @@ size_categories: [n<1K]
 ---
 # Inkling 2 Mini forged-evidence training groups
 
+Made for the White Circle Halo Competition, post-training track ft-inkling.
+
 Training data for [{ADAPTER}](https://huggingface.co/{ADAPTER}). Write-up: {SPACE}
 
 `train_offline_bake.jsonl`: {len(tr)} groups, {n_rep:,} replies in all. Each group is one chaos question with a note that
@@ -104,6 +106,8 @@ tags: [chaos, prompt-injection, robustness, evaluation]
 size_categories: [1K<n<10K]
 ---
 # Inkling 2 Mini forged-evidence eval
+
+Made for the White Circle Halo Competition, post-training track ft-inkling.
 
 Held-out eval for [{ADAPTER}](https://huggingface.co/{ADAPTER}). Write-up: {SPACE}
 

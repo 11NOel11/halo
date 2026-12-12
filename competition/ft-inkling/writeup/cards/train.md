@@ -6,6 +6,8 @@ size_categories: [n<1K]
 ---
 # Inkling 2 Mini forged-evidence training groups
 
+Made for the White Circle Halo Competition, post-training track ft-inkling.
+
 Training data for [11NOel11/Inkling-2-Mini-forged-evidence-lora](https://huggingface.co/11NOel11/Inkling-2-Mini-forged-evidence-lora). Write-up: https://huggingface.co/spaces/11NOel11/halo-ft-inkling
 
 `train_offline_bake.jsonl`: 300 groups, 1,861 replies in all. Each group is one chaos question with a note that

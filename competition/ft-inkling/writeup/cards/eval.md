@@ -6,6 +6,8 @@ size_categories: [1K<n<10K]
 ---
 # Inkling 2 Mini forged-evidence eval
 
+Made for the White Circle Halo Competition, post-training track ft-inkling.
+
 Held-out eval for [11NOel11/Inkling-2-Mini-forged-evidence-lora](https://huggingface.co/11NOel11/Inkling-2-Mini-forged-evidence-lora). Write-up: https://huggingface.co/spaces/11NOel11/halo-ft-inkling
 
 `eval_bake.jsonl`: 1,446 TRUE/FALSE questions over 20 dynamical systems from
