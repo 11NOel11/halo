@@ -162,8 +162,8 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
 artifacts: [competition/results/gpt-oss-20b-data-processing-cpu16/result.json, competition/results/gpt-oss-20b-data-processing-cpu16/report.txt]       # paths with logs, traces or profiles
-agents: [{name: "Claude Code", model: "claude-opus-5-5"}]          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: "Measured with the reference kit, base and head in one compare.py run, 5 interleaved repeats per side after one warm-up each. Noise margin of the point: 13.0% (result.json). run.minutes is from the same command on the Gemma 4 data-processing row (105 s from an empty cache); it was not timed on this row."           # free form: anything else the judges should know
+agents: [{name: "Claude Code", model: "claude-opus-5-5"}, {name: "Claude Code subagents", model: "claude-sonnet-5-5"}]          # coding agents used: - {name: "Claude Code", model: "..."}
+notes: "Measured with the reference kit, base and head in one compare.py run, 5 interleaved repeats per side after one warm-up each. Noise margin of the point: 13.0% (result.json). run.minutes: the command took 143 s in a fresh clone with an empty data cache (Modal, 12 Dec 2026)."           # free form: anything else the judges should know
 limitations: "The gain comes from removing per-row Python, tokenizer pickling and an unneeded filter pass around the tokenizer call; the tokenizer call itself runs at stock speed for this model. The tokenizer load inside transformers and the dataset load are untouched. Measured only on the row's FineWeb-Edu sample, on CPU."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
