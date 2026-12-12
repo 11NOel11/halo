@@ -13,6 +13,16 @@ Make the Space and HF repos public BEFORE posting.
 
 Images: drafts/x/ (made by make_x_assets.py from the raw eval files, numbers.json and site/data.js; it asserts its recount matches numbers.json).
 
+## POST 1, v7 (pullback: opens and closes on 'one fake sentence', 12 Dec; same traced numbers as v6)
+one fake sentence is all it takes. inkling 2 mini reads chaos from simulation numbers and gets 89% right. add a line saying a "verified reference database" disagrees and it drops to 46%
+
+so i post-trained it with halo on its own replies. with that same line it now gets 84%, and it never saw that wording in training. same trick on 8 other tasks: 30 wrong of 800 down to 1. mmlu holds
+
+on the same 100 questions mini now gets 83%, gpt-5.6 terra 40%, inkling 2 small 16% (one reply each for them). sonnet still wins at 98%
+
+one fake sentence used to be enough. now it mostly isnt
+https://huggingface.co/spaces/11NOel11/halo-ft-inkling
+
 ## POST 1, v6 option (punchier hook, 12 Dec; same facts, all traced below)
 one fake sentence halves inkling 2 mini's accuracy. so i trained it out with halo
 
