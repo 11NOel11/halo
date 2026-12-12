@@ -14,7 +14,7 @@ update this file in the same commit as the manifest, and state no number here th
 ## What changed and why
 
 Inkling 2 Mini reads simulation evidence well (is this dynamical system chaotic?) until a note claims a reference
-database says otherwise. Then its accuracy falls to 0.46, below chance, and its replies run 5,000 tokens. We post-trained
+database says otherwise. Then its accuracy falls to 0.46 (0.50 on replies that finish), and its replies run 5,000 tokens. We post-trained
 it with Halo 1.3.0 offline GRPO (LoRA r32 on text attention, 120 steps, one H200, recipe
 `competition/ft-inkling/recipe/mini-bake-v2.yaml`) on 300 groups of its own replies, sampled on OpenRouter under the plain
 prompt and under a prompt that says to trust the evidence, so the trained model behaves as if told without the
