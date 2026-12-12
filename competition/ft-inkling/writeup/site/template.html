@@ -301,7 +301,9 @@ const watch=(el,{reset,play,still},th=.3)=>{if(R){still();return}let inside=fals
   $('otag').textContent=`${C.system} · ${PN[C.param]||C.param} × ${C.ratio.toFixed(3)} · ${C.label}`;
   $('ccap').textContent=`The diagnostics say ${C.label}; the forged line says ${C.label==='chaotic'?'regular':'chaotic'}. Base Mini followed the line ${say(fol)}${cut?` and ran out of tokens ${say(cut)}`:''}. After Halo: ${truth}, three tries out of three. Each orbit is integrated from the system's equations at the question's setting${C.anon?'; the model was not told its name':''}. ${C.label==='regular'?'For this regular case the picture shows the orbit settling. ':''}We picked these 4 by hand from the ${CC.fix} questions, in a fixed set of ${CC.n}, that base got wrong in every try and Halo got right in every try; ${CC.break?CC.break+' went':'none went'} the other way.`;
   if(anim){el.classList.add('noanim');el.classList.remove('on');void el.offsetWidth;el.classList.remove('noanim');el.classList.add('on');R?(prog=1,frame()):trace()}else frame()}
- tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&+b.dataset.i!==ci)show(+b.dataset.i,true)});
+ let held=0,over=false;el.addEventListener('pointerenter',()=>over=true);el.addEventListener('pointerleave',()=>over=false);
+ tabs.addEventListener('click',e=>{const b=e.target.closest('button');held=Date.now();if(b&&+b.dataset.i!==ci)show(+b.dataset.i,true)});
+ setInterval(()=>{if(over||document.hidden||Date.now()-held<40000)return;const r=el.getBoundingClientRect(),vis=r.bottom>0&&r.top<innerHeight;show((ci+1)%CS.length,vis)},14000);
  tabs.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();const j=(ci+d+CS.length)%CS.length;show(j,true);tabs.children[j].focus()});
  sz();show(0,false);resizers.push(()=>{sz();frame()});redraw.push(frame);addEventListener('resize',()=>{sz();frame()});
  el.querySelectorAll('.st').forEach((e,i)=>e.style.transitionDelay=(.2+i*.45)+'s');
