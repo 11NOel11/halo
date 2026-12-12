@@ -79,4 +79,4 @@ docker if `vllm` is not on PATH. The adapter was exported to vLLM's format with 
 
 ## Acknowledgment
 
-- Rules read and accepted by: <!-- TODO Noel: @11NOel11, YYYY-MM-DD -->
+- Rules read and accepted by: @11NOel11, 2026-12-12
