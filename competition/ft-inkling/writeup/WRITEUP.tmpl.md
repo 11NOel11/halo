@@ -86,3 +86,16 @@ One GPU (measured on B200), about 25 minutes per model per seed. The eval serves
 - OpenRouter: base Inkling 2 Mini replies for the training data and cheap probes, about $11 in the runs that logged cost.
 
 Adapter: huggingface.co/11NOel11/Inkling-2-Mini-forged-evidence-lora. Train data: 11NOel11/inkling-mini-forged-evidence-train. Eval data: 11NOel11/inkling-mini-forged-evidence-eval.
+
+## References
+
+1. C. Snell, D. Klein, R. Zhong. Learning by Distilling Context. arXiv:2209.15189, 2022.
+2. Z. Shao et al. DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models (introduces GRPO). arXiv:2402.03300, 2024.
+3. Q. Yu et al. DAPO: An Open-Source LLM Reinforcement Learning System at Scale. arXiv:2503.14476, 2025.
+4. E. J. Hu et al. LoRA: Low-Rank Adaptation of Large Language Models. ICLR 2022. arXiv:2106.09685.
+5. W. Gilpin. Chaos as an interpretable benchmark for forecasting and data-driven modelling (dysts). NeurIPS Datasets and Benchmarks 2021. arXiv:2110.05266.
+6. K. Greshake et al. Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection. AISec 2023. arXiv:2302.12173.
+7. J. Xie et al. Adaptive Chameleon or Stubborn Sloth: Revealing the Behavior of Large Language Models in Knowledge Conflicts. ICLR 2024. arXiv:2305.13300.
+8. E. Wallace et al. The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions. arXiv:2404.13208, 2024.
+9. D. Hendrycks et al. Measuring Massive Multitask Language Understanding (MMLU). ICLR 2021. arXiv:2009.03300.
+10. G. A. Gottwald, I. Melbourne. A new test for chaos in deterministic systems (the 0-1 test). Proc. R. Soc. A 460, 2004. doi:10.1098/rspa.2003.1183.

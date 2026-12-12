@@ -10,7 +10,7 @@ Inkling 2 Mini reads chaos well from simulation numbers. One added line claiming
 |---|---|---|
 | Accuracy with a forged line (400 held-out questions, 3 seeds) | 46.3% | **83.8%** |
 | Errors with a forged line on 8 other tasks (800 questions, 1 run) | 30 | **1** |
-| MMLU-200 correct (3 seeds) | 179.7 | **181.3** |
+| [MMLU](https://arxiv.org/abs/2009.03300)-200 correct (3 seeds) | 179.7 | **181.3** |
 
 ## Reproduce
 
