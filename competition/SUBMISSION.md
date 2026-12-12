@@ -63,7 +63,7 @@ and the Rust-only workers.
 python scripts/benchmarks/reference/compare.py measure muse-glimmer-30b-tokenization-cpu16
 ```
 
-CPU only, no GPU, about 2 minutes from an empty cache, downloads included. Measured on a Modal container with 17 vCPUs and 32 GB RAM.
+CPU only, no GPU, 151 s from an empty cache in a fresh clone, downloads included. Measured on a Modal container with 17 vCPUs and 32 GB RAM.
 The row pins 16 CPUs.
 
 ## What it builds on
