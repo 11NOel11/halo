@@ -26,8 +26,8 @@ segs = np.stack([np.c_[X[:-1], Y[:-1]], np.c_[X[1:], Y[1:]]], 1)
 rgba = np.c_[np.tile(to_rgb(MUTE), (len(segs), 1)), 0.15 + 0.65 * near[1:]]  # far is faint, near is bright, as on the page
 ax.add_collection(LineCollection(segs, colors=rgba, linewidths=0.8)); ax.autoscale()
 ax.plot(X[-260:], Y[-260:], color=INK, lw=1.6, alpha=0.95); ax.plot(X[-1], Y[-1], "o", color=INK, ms=5)
-for t, y, c, sz, w in (("One forged line beats", 0.74, INK, 44, "bold"), ("the evidence for", 0.64, INK, 44, "bold"),
-                       ("Inkling 2 Mini.", 0.54, INK, 44, "bold"), ("After Halo, it mostly", 0.38, PINK, 36, "bold"),
+for t, y, c, sz, w in (("One forged line", 0.74, INK, 40, "bold"), ("halves Inkling 2 Mini’s", 0.64, INK, 40, "bold"),
+                       ("accuracy.", 0.54, INK, 40, "bold"), ("After Halo, it mostly", 0.38, PINK, 36, "bold"),
                        ("reads the evidence.", 0.30, PINK, 36, "bold")):
     fig.text(0.06, y, t, color=c, fontsize=sz, fontweight=w, family=["Inter", "Helvetica Neue", "Arial"], va="center")
 fig.text(0.06, 0.12, "Noel Thomas · White Circle Halo, ft-inkling track", color=MUTE, fontsize=17, family=["Inter", "Helvetica Neue", "Arial"])
