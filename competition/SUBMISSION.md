@@ -81,4 +81,4 @@ With a 16.9% margin I would not read the second decimal of 1.44x.
 
 <!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
 
-- Rules read and accepted by: @11NOel11, 2026-12-DD
+- Rules read and accepted by: @11NOel11, 2026-12-12
