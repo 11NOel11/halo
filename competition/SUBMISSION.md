@@ -64,7 +64,7 @@ and the Rust-only workers.
 python scripts/benchmarks/reference/compare.py measure gemma4-26b-a4b-data-processing-cpu16
 ```
 
-CPU only, no GPU, about 2 minutes from an empty cache, downloads included. Measured on a Modal container with 17 vCPUs and 32 GB RAM. The row pins 16 CPUs. The full
+CPU only, no GPU, 126 s from an empty cache in a fresh clone, downloads included. Measured on a Modal container with 17 vCPUs and 32 GB RAM. The row pins 16 CPUs. The full
 comparison is `python scripts/benchmarks/reference/compare.py run gemma4-26b-a4b-data-processing-cpu16 --base
 f872dce7b4711790923f7981f4140d48be60b4d3 --repeats 5`.
 
