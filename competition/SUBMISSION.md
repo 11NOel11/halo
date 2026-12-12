@@ -81,4 +81,4 @@ The 13.0% noise margin is wide because head launches ranged from 4,169 to 4,656 
 
 <!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
 
-- Rules read and accepted by: @11NOel11, 2026-12-DD
+- Rules read and accepted by: @11NOel11, 2026-12-12
