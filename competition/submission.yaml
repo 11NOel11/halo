@@ -58,7 +58,7 @@ run:
   config: "scripts/benchmarks/reference/configs/preparation-fineweb-edu.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: 2        # how long the command takes on that hardware
+  minutes: 3        # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -158,8 +158,8 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
 artifacts: [competition/results/qwen3-4b-data-processing-cpu16/result.json, competition/results/qwen3-4b-data-processing-cpu16/report.txt, competition/results/qwen3-4b-sft-1gpu/result.json, competition/results/qwen3-4b-sft-1gpu/report.txt]       # paths with logs, traces or profiles
-agents: [{name: "Claude Code", model: "claude-opus-5-5"}]          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: "Measured with the reference kit at head 0fcea60d, base and head in one compare.py run per row, interleaved repeats after one warm-up each. Main row qwen3-4b-data-processing-cpu16: 5 repeats per side, gain 1.449, noise margin 7.1% (result.json); an earlier run of the data change alone gave 1.389. Second row qwen3-4b-sft-1gpu on one H100 80GB: 3 repeats per side, gain 1.014 over 7 of 9 points, 2 outside noise; seq 16k and 32k do not fit on base or head on 80 GB. Its result is in competition/results/qwen3-4b-sft-1gpu/. run.minutes is from the same command on the Gemma 4 data-processing row (105 s from an empty cache); it was not timed on this row."           # free form: anything else the judges should know
+agents: [{name: "Claude Code", model: "claude-opus-5-5"}, {name: "Claude Code subagents", model: "claude-sonnet-5-5"}]          # coding agents used: - {name: "Claude Code", model: "..."}
+notes: "Measured with the reference kit at head 0fcea60d, base and head in one compare.py run per row, interleaved repeats after one warm-up each. Main row qwen3-4b-data-processing-cpu16: 5 repeats per side, gain 1.449, noise margin 7.1% (result.json); an earlier run of the data change alone gave 1.389. Second row qwen3-4b-sft-1gpu on one H100 80GB: 3 repeats per side, gain 1.014 over 7 of 9 points, 2 outside noise; seq 16k and 32k do not fit on base or head on 80 GB. Its result is in competition/results/qwen3-4b-sft-1gpu/. run.minutes: the command took 157 s in a fresh clone with an empty data cache (Modal, 12 Dec 2026)."           # free form: anything else the judges should know
 limitations: "The data gain comes from removing per-row Python, tokenizer pickling and an unneeded filter pass around the tokenizer call; the tokenizer call itself runs at stock speed for this model. The tokenizer load inside transformers and the dataset load are untouched. Measured only on the row's FineWeb-Edu sample, on CPU. The optimizer change only affects sm_90 (B200 and B300 already launch many tensors per call) and only helps while the step is host-bound: at batch 1 and short sequences. At the largest batches the gain is within noise. Not measured on H200 or on multi-GPU rows."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.

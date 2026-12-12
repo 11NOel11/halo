@@ -76,7 +76,7 @@ python scripts/benchmarks/reference/compare.py measure qwen3-4b-data-processing-
 python scripts/benchmarks/reference/compare.py run qwen3-4b-sft-1gpu --base f872dce7b4711790923f7981f4140d48be60b4d3 --repeats 3
 ```
 
-The first is CPU only, about 2 minutes from an empty cache, downloads included, measured on a Modal container with 17 vCPUs
+The first is CPU only, 157 s from an empty cache in a fresh clone, downloads included, measured on a Modal container with 17 vCPUs
 and 32 GB RAM (the row pins 16 CPUs). The second needs one GPU; the kit run took 6,205 s on one H100 80GB
 (about 1 h 43 min).
 
