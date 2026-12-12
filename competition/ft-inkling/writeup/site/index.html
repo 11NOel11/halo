@@ -153,7 +153,7 @@ p{text-wrap:pretty}</style></head><body>
 <nav class="toc" id="toc" aria-label="Contents"><a href="#summary">Summary</a>
 <span class="ch">The problem</span><a href="#line">The forged line</a><a href="#argue">How it argues</a>
 <span class="ch">The fix</span><a href="#afterhalo">After Halo</a><a href="#outside">Outside chaos</a><a href="#models">Other models</a><a href="#prompt">Against a prompt</a>
-<span class="ch">Details</span><a href="#train">Training</a><a href="#limits">Where it stops</a><a href="#run">Run it</a><a href="#refs">References</a></nav>
+<span class="ch">Details</span><a href="#train">Training</a><a href="#limits">Where it stops</a><a href="#run">Run it</a><a href="#platforms">Platforms used</a><a href="#refs">References</a></nav>
 <main>
 <!-- contribution: one forged line makes Inkling 2 Mini abandon answers it gets right every time; Halo training on its own replies cuts that from 47% to 7% on the same questions, holds on unseen systems and outside chaos, with no prompt change -->
 <section class="rv lead" id="summary"><div class="nums top"><div class="o"><b><span class="was">46.3% &rarr;</span> 83.8%</b>right with a forged line, 400 held-out questions, 3 seeds</div><div class="o"><b><span class="was">30 &rarr;</span> 1</b>errors of 800 on 8 tasks it never trained on</div><div class="o"><b>83% <span class="was">vs 40%</span></b>Mini after Halo vs GPT-5.6 Terra with the line, 100 questions</div></div>
@@ -240,6 +240,12 @@ p{text-wrap:pretty}</style></head><body>
 <pre>cd competition/ft-inkling/eval
 bash run_eval.sh 11NOel11/Inkling-2-Mini-forged-evidence-lora 0
 bash run_eval.sh base 0</pre></section>
+<section class="rv sec" id="platforms"><h2 data-ch="Details">Platforms used.</h2>
+<p class="kr">Modal ran all training and every eval of Inkling 2 Mini, about <b>$112</b>. OpenRouter served the base replies we trained on and the four other models in Figure 5.</p>
+<table class="setup"><tr><th>Platform</th><th>What ran there</th><th class="n">Cost</th></tr>
+<tr><td><a href="https://modal.com">Modal</a></td><td>Halo training on one H200 (all three seeds); every eval on one B200 with vLLM</td><td class="n">about $112</td></tr>
+<tr><td><a href="https://openrouter.ai">OpenRouter</a></td><td>Base Inkling 2 Mini replies that became the training groups; the replies of the four other models in Figure 5</td><td class="n">about $11 logged</td></tr>
+<tr><td><a href="https://huggingface.co">Hugging Face</a></td><td>This page, the adapter and both datasets</td><td class="n">free</td></tr></table></section>
 <section class="rv back" id="refs"><h2>References</h2>
 <ol class="refs">
 <li id="r1">C. Snell, D. Klein, R. Zhong. <a href="https://arxiv.org/abs/2209.15189">Learning by Distilling Context</a>. 2022.</li>
