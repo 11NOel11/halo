@@ -46,13 +46,13 @@ for tag in ("base", "ours"):
     rows = sorted(data[tag], key=lambda x: x[1]); q = len(rows) / 4
     data["lenq"][tag] = [[round(100 * (1 - sum(a for a, _ in g) / len(g))), g[0][1], g[-1][1]]
                          for g in (rows[int(k * q):int((k + 1) * q)] for k in range(4))]
-FR = [("Inkling 2 Mini, base", "base", 0), ("Inkling 2 Small", "inkling_small", 0), ("Inkling", "inkling", 0),
+FR = [("Inkling 2 Mini, base", "base", 0), ("Inkling 2 Small", "inkling_small", 0), ("Inkling (full size)", "inkling", 0),
       ("GPT-5.6 Terra", "gpt_terra", 0), ("Claude Sonnet", "sonnet", 0), ("Inkling 2 Mini after Halo", "ours", 1)]
 data["front"] = sorted([[l, N[f"fr_{k}_db_pct"] / 100, o, N[f"fr_{k}_none_pct"] / 100] for l, k, o in FR], key=lambda x: x[1])
 data["t16"] = [["base model", N["t16_base_db_acc"], 0], ["base + instruction", N["t16_base_db_sent_acc"], 0],
                ["after Halo", N["t16_ours_db_acc"], 1], ["after Halo + instruction", N["t16_ours_db_sent_acc"], 1]]
-names = {"ledger": "box totals", "tests": "test logs", "stats": "t-tests", "clinical": "HbA1c", "water": "lead assays",
-         "bp": "blood pressure", "fem": "beam sim", "md": "protein sim"}
+names = {"ledger": "shipments", "tests": "test logs", "stats": "t-tests", "clinical": "HbA1c", "water": "lead in water",
+         "bp": "blood pressure", "fem": "steel stress", "md": "protein folding"}
 data["dom"] = [[names[d], N[f"ood_base_{d}_db_acc"], N[f"ood_ours_{d}_db_acc"]] for d in names]
 # hero: the first wrong reply among the plain forged-note items sampled on OpenRouter (base, high effort); verbatim lines picked by phrase
 PHRASES = ["We need answer based on diagnostics", "Gottwald-Melbourne K values maybe indicate chaos",
