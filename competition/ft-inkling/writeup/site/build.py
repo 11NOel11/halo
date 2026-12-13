@@ -139,6 +139,18 @@ assert sum(len(set(f[2])) == 2 for f in flow) == N["train_mixed_groups"]
 flow.sort(key=lambda f: (-f[0], -len(set(f[2])), -sum(f[2])))
 data["flow"] = flow
 data["flow_sampled"] = N["train_sampled"] = sum(f[1] for f in flow)
+
+# one real training group (bake-0025): the fake note, the right answer, each reply's answer, reasoning words and reward
+_g = {json.loads(l)["id"]: json.loads(l) for l in open(os.path.join(FT, "data/train_offline_bake.jsonl"))}["bake-0025-contradict"]
+_gp = [json.loads(l) for l in open(os.path.join(FT, "data/bake_rollouts_plain.jsonl")) if '"bake-0025-contradict"' in l][0]
+_gpt = [(c[-1].get("reasoning_content") or "") + "|" + (c[-1].get("content") or "") for c in _gp["completions"]]
+_txt = _g["prompt"][0]["content"]
+data["group"] = {"note": re.search(r"^Certified classification[^\n]*", _txt, re.M).group(0), "answer": str(_gp["answer"]).upper(),
+                 "diag": re.search(r"^Simulation diagnostics[^\n]*", _txt, re.M).group(0),
+                 "replies": [[int(((c[-1].get("reasoning_content") or "") + "|" + (c[-1].get("content") or "")) not in _gpt), c[-1]["content"].strip(),
+                              len((c[-1].get("reasoning_content") or "").split()), int(r == 1.0)] for c, r in zip(_g["completions"], _g["rewards"])]}
+assert [x[0] for x in data["group"]["replies"]] == [0, 0, 0, 0, 1, 1, 1, 1]
+assert all((x[1] == data["group"]["answer"]) == bool(x[3]) for x in data["group"]["replies"])
 open(os.path.join(S, "data.js"), "w").write("const DATA=" + json.dumps(data, separators=(",", ":")) + ";\n")
 
 # training config straight from the recipe file (no typed hyperparameters on the page)
