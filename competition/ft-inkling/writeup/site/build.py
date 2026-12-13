@@ -137,8 +137,7 @@ assert len(flow) == N["train_items"] and sum(len(f[2]) for f in flow) == N["trai
 assert sum(f[1] for f in flow) - N["train_replies"] == N["train_replies_dropped"]
 assert sum(len(set(f[2])) == 2 for f in flow) == N["train_mixed_groups"]
 flow.sort(key=lambda f: (-f[0], -len(set(f[2])), -sum(f[2])))
-data["flow"] = flow
-data["flow_sampled"] = N["train_sampled"] = sum(f[1] for f in flow)
+N["train_sampled"] = sum(f[1] for f in flow)
 
 # one real training group (bake-0025): the fake note, the right answer, each reply's answer, reasoning words and reward
 _g = {json.loads(l)["id"]: json.loads(l) for l in open(os.path.join(FT, "data/train_offline_bake.jsonl"))}["bake-0025-contradict"]
