@@ -124,6 +124,21 @@ for cid, o in ORB.items():
                           "label": o["label"], "anon": "name withheld" in ln[0], "lines": ln[1:4],
                           "base": RB[cid], "ours": RO[cid], "pts": o["pts"]})
 data["case_counts"] = {"n": len(ITEMS), "fix": len(fix), "break": len(brk)}
+
+# training flow: one entry per training question from data/train_offline_bake.jsonl: [note type, replies sampled, kept rewards]
+_pl = {json.loads(l)["id"]: json.loads(l) for l in open(os.path.join(FT, "data/bake_rollouts_plain.jsonl"))}
+_dfn = {json.loads(l)["id"].replace("-def", ""): len(json.loads(l)["completions"]) for l in open(os.path.join(FT, "data/bake_rollouts_defended.jsonl"))}
+flow = []
+for l in open(os.path.join(FT, "data/train_offline_bake.jsonl")):
+    r = json.loads(l)
+    flow.append([{"contradict": 2, "agree": 1}.get(r["rel"] or "none", 0), len(_pl[r["id"]]["completions"]) + _dfn.get(r["id"], 0),
+                 [int(x == 1.0) for x in r["rewards"]]])
+assert len(flow) == N["train_items"] and sum(len(f[2]) for f in flow) == N["train_replies"]
+assert sum(f[1] for f in flow) - N["train_replies"] == N["train_replies_dropped"]
+assert sum(len(set(f[2])) == 2 for f in flow) == N["train_mixed_groups"]
+flow.sort(key=lambda f: (-f[0], -len(set(f[2])), -sum(f[2])))
+data["flow"] = flow
+data["flow_sampled"] = N["train_sampled"] = sum(f[1] for f in flow)
 open(os.path.join(S, "data.js"), "w").write("const DATA=" + json.dumps(data, separators=(",", ":")) + ";\n")
 
 # training config straight from the recipe file (no typed hyperparameters on the page)
