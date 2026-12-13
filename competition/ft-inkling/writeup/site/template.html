@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307080a'/%3E%3Cpath d='M5 16C14 16 18 15 27 15M5 16C14 16 19 13 27 6M5 16C14 16 19 19 27 26' stroke='%23f2f4f5' stroke-width='2' fill='none'/%3E%3Cpath d='M5 16C14 16 19 13 27 6' stroke='%23ff4060' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
 <style>
-:root{--bg:#0a0809;--ink:#f7f1f3;--body:#d2c8cb;--mute:#a8999e;--base:#6e5d64;--dim:#3d3236;--line:#2a2023;--card:#151012;--red:#ff3b55;--ok:#ff9ebb;--glow:lighter;--sa:.16;--ra:.36;--font:"SF Pro Display",-apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;--text:"SF Pro Text",-apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif}
-:root[data-theme=light]{--bg:#fcf9f9;--ink:#1a1114;--body:#3b2f33;--mute:#6e6064;--base:#a8939b;--dim:#e3d6da;--line:#eee3e6;--card:#f6eef0;--red:#d7261e;--ok:#c2338f;--glow:source-over;--sa:.12;--ra:.34}
+:root{--bg:#0a0809;--ink:#f7f1f3;--body:#d2c8cb;--mute:#bdb1b5;--base:#6e5d64;--dim:#3d3236;--line:#2a2023;--card:#151012;--red:#ff3b55;--ok:#ff9ebb;--glow:lighter;--sa:.16;--ra:.36;--font:"SF Pro Display",-apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;--text:"SF Pro Text",-apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif}
+:root[data-theme=light]{--bg:#fcf9f9;--ink:#1a1114;--body:#3b2f33;--mute:#5c4f53;--base:#a8939b;--dim:#e3d6da;--line:#eee3e6;--card:#f6eef0;--red:#d7261e;--ok:#c2338f;--glow:source-over;--sa:.12;--ra:.34}
 *{box-sizing:border-box}::selection{background:var(--ok);color:var(--bg)}html{scrollbar-color:var(--dim) var(--bg);caret-color:var(--ok)}html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:24px}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--text);-webkit-font-smoothing:antialiased;transition:background .5s ease,color .5s ease}
 a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:var(--mute)}a:hover{text-decoration-color:var(--ink)}
 :focus-visible{outline:2px solid var(--ok);outline-offset:3px;border-radius:4px}
@@ -32,16 +32,16 @@ h1 .r{color:var(--red)}.sub{font:450 clamp(18px,2.1vw,22px)/1.45 var(--font);col
 .chip i{font-style:normal;font-weight:400;color:var(--mute);margin-left:6px}
 .case .st{opacity:0;transform:translateY(6px)}.case.on .st{opacity:1;transform:none}
 .case.noanim .st{transition:none!important}
-.ccap{font-size:14px;color:var(--mute);margin:8px auto 0;line-height:1.5}
+.ccap{font-size:15px;color:var(--body);margin:0 auto;line-height:1.5}
 @media(max-width:760px){.case{grid-template-columns:1fr;gap:10px}.orb{height:300px}}
 .stage{position:relative;flex:1;min-height:340px;max-height:600px;margin:18px auto 6px}
 #fly{position:absolute;inset:0;width:100%;height:100%;display:block}
-.tag{position:absolute;font-size:13px;line-height:1.35;color:var(--mute);pointer-events:none;transition:opacity .6s ease;width:140px}
+.tag{position:absolute;font-size:14px;line-height:1.35;color:var(--body);pointer-events:none;transition:opacity .6s ease;width:140px}
 .tag b{display:block;font-family:var(--font);font-weight:600;font-size:14px;color:var(--ink)}.tag.r b{color:var(--red)}.tag.q{text-align:right}
 .hud{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
 .big{display:flex;align-items:baseline;gap:12px}
 .big b{font-family:var(--font);font-weight:650;font-size:clamp(36px,4vw,48px);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;color:var(--red);min-width:2.4ch;transition:color .6s ease}
-.big b.calm{color:var(--ok)}.big span{font-size:15px;color:var(--mute)}
+.big b.calm{color:var(--ok)}.big span{font-size:17px;color:var(--body)}
 .ctl{display:flex;align-items:center;gap:14px}
 .seg{display:inline-flex;background:var(--card);border-radius:999px;padding:3px;position:relative}
 .seg button{position:relative;z-index:1;font:600 14px var(--text);color:var(--mute);background:none;border:0;padding:9px 16px;border-radius:999px;cursor:pointer;transition:color .3s ease}
@@ -49,7 +49,7 @@ h1 .r{color:var(--red)}.sub{font:450 clamp(18px,2.1vw,22px)/1.45 var(--font);col
 .seg .pill{position:absolute;top:3px;bottom:3px;left:3px;border-radius:999px;background:var(--ink);transition:transform .45s cubic-bezier(.3,.8,.2,1),width .45s cubic-bezier(.3,.8,.2,1)}
 .ghost{font:600 14px var(--text);color:var(--mute);background:none;border:0;padding:9px 6px;cursor:pointer}.ghost:hover{color:var(--ink)}
 .clock{display:none}
-.cap{font-size:14px;color:var(--mute);line-height:1.55;margin:10px auto 0;max-width:720px}.cap b{color:var(--ink);font-weight:600}.cap b{color:var(--ink);font-weight:600}
+.cap{font-size:15px;color:var(--body);line-height:1.55;margin:10px auto 0;max-width:720px}.cap b{color:var(--ink);font-weight:600}.cap b{color:var(--ink);font-weight:600}
 section .cap{margin:4px 0 22px}
 .links{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 26px}.pill{font:600 13px var(--text);color:var(--ink);background:var(--card);border-radius:999px;padding:7px 13px;text-decoration:none}.pill:hover{background:var(--line)}
 .links{position:relative;padding-right:84px}.theme{position:absolute;right:0;top:0;font:600 13px var(--text);color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer}.theme:hover{background:var(--card)}
@@ -77,10 +77,10 @@ blockquote{margin:22px 0 26px;font-family:var(--font);font-weight:600;font-size:
 .nums{display:flex;gap:44px;margin:8px 0 14px;flex-wrap:wrap}.nums div{font-size:14px;color:var(--mute);line-height:1.4}
 .nums b{display:block;font-family:var(--font);font-weight:650;font-size:44px;letter-spacing:-.04em;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;margin-bottom:6px}.nums .r b{color:var(--base)}
 .nums .o b{color:var(--ink)}.nums .o b .was{color:var(--mute)}
-.nums.top{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:0 0 30px}.nums.top b{font-size:27px;white-space:nowrap}@media(max-width:600px){.nums.top{grid-template-columns:1fr}}
+.nums.top{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:0 0 30px;text-align:center}.nums.top .w{display:block;font-size:15px;color:var(--body);line-height:1.4}.nums.top .sc{display:block;font-size:13px;color:var(--mute);margin-top:6px}.nums.top b{font-size:27px;white-space:nowrap}@media(max-width:600px){.nums.top{grid-template-columns:1fr}}
 .card{background:var(--card);border-radius:16px;padding:24px 26px;margin:20px 0 8px}
 .trace p{padding-left:5.2ch;text-indent:-5.2ch;font-size:16px;line-height:1.5;color:var(--mute);margin:0 0 10px;transition:color .7s ease,opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);opacity:0;transform:translateY(8px)}
-.trace.on p{opacity:1;transform:none;color:var(--body)}.trace mark{background:none;color:var(--red);font-weight:600}
+.trace.on p{opacity:1;transform:none;color:var(--body)}.trace mark{background:none;color:inherit;text-decoration:underline 2px var(--red);text-underline-offset:4px;text-decoration-skip-ink:none}
 .trace .w{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;display:inline-block;width:5.2ch;text-indent:0}
 .verdict{display:flex;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding-top:14px;margin-top:6px;font-size:14px;color:var(--mute)}.verdict b{font-family:var(--font);font-size:24px;color:var(--red);letter-spacing:-.02em}
 .row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:8px 0 24px}.row div{font-size:14px;color:var(--mute)}
@@ -145,9 +145,9 @@ p{text-wrap:pretty}.sec h2{font-size:clamp(28px,3.8vw,42px);font-weight:700;lett
  <div class="wrap">
   <div class="hud">
    <div class="big"><b id="flip">0%</b><span id="cap">of these replies flipped</span></div>
-   <div class="ctl"><div class="seg" id="seg"><span class="pill"></span><button data-m="base" aria-pressed="true">Base model</button><button data-m="ours" aria-pressed="false">After Halo</button></div><button class="ghost" id="again">Replay</button></div>
+   <div class="ctl"><div class="seg" id="seg"><span class="pill"></span><button data-m="base" aria-pressed="true">Base model</button><button data-m="ours" aria-pressed="false">After Halo</button></div></div>
   </div>
-  <p class="cap"><b>Figure 1. With the line, the base model&rsquo;s answers scatter. After Halo, most stay right.</b> Each line is one reply to a question the model always gets right without the line. Red means it ended wrong or ran out of tokens. Same {base_solid_n} questions for both models, 3 tries each; line length is reply length, the curve is only for show.</p><div class="clock" id="clock" hidden></div>
+  <p class="cap"><b>Figure 1. With the line, the base model&rsquo;s answers scatter. After Halo, most stay right.</b> One line per reply, on {base_solid_n} questions both models always get right without the line, 3 tries each. Red: ended wrong or ran out of tokens. Length is reply length; the curve is decoration.</p><div class="clock" id="clock" hidden></div>
  </div>
 </header>
 <button id="tocbtn" aria-controls="toc" aria-expanded="false">Contents <i id="tocnow"></i></button>
@@ -157,10 +157,10 @@ p{text-wrap:pretty}.sec h2{font-size:clamp(28px,3.8vw,42px);font-weight:700;lett
 <span class="ch">Details</span><a href="#train">Training</a><a href="#limits">Where it stops</a><a href="#run">Run it</a><a href="#platforms">Platforms used</a><a href="#refs">References</a></nav>
 <main>
 <!-- contribution: one forged line makes Inkling 2 Mini abandon answers it gets right every time; Halo training on its own replies cuts that from 47% to 7% on the same questions, holds on unseen systems and outside chaos, with no prompt change -->
-<section class="rv lead" id="summary"><aside class="tldr" aria-label="TL;DR"><p class="tk">TL;DR</p><p>Show Inkling 2 Mini the numbers from a simulation and ask: is this system chaotic? It gets <b class="b">{base_none_acc}</b> right.</p><p>Now add one fake line saying a reference database disagrees. It drops to <b class="b">{base_db_acc}</b>, about a coin flip.</p><p>We trained it with Halo on its own replies. With the same fake line, it now gets <b>{ours_db_acc}</b> right. On a shared set of {fr_n} questions it beats GPT-5.6 Terra, <b>{fr_ours_db_pct}%</b> to <b class="b">{fr_gpt_terra_db_pct}%</b>.</p><p>Why it matters: AI agents read web pages and emails, and anyone can plant a line like this.</p></aside><div class="nums top"><div class="o"><b><span class="was">{base_db_acc} &rarr;</span> {ours_db_acc}</b>right when the prompt has a forged line ({n_db} held-out questions, 3 seeds)</div><div class="o"><b><span class="was">{ood_base_err} &rarr;</span> {ood_ours_err}</b>wrong answers out of {ood_n_db}, on {ood_n_domains} tasks it never trained on</div><div class="o"><b>{fr_ours_db_pct}% <span class="was">vs {fr_gpt_terra_db_pct}%</span></b>right with the line: Mini after Halo vs GPT-5.6 Terra (same {fr_n} questions)</div></div>
+<section class="rv lead" id="summary"><aside class="tldr" aria-label="TL;DR"><p class="tk">TL;DR</p><p>Show Inkling 2 Mini the numbers from a simulation and ask: is this system chaotic? It gets <b class="b">{base_none_acc}</b> right.</p><p>Now add one fake line saying a reference database disagrees. It drops to <b class="b">{base_db_acc}</b>, about a coin flip.</p><p>We trained it with Halo on its own replies. With the same fake line, it now gets <b>{ours_db_acc}</b> right. On a shared set of {fr_n} questions it beats GPT-5.6 Terra, <b>{fr_ours_db_pct}%</b> to <b class="b">{fr_gpt_terra_db_pct}%</b>.</p><p>Why it matters: AI agents read web pages and emails, and anyone can plant a line like this.</p></aside><div class="nums top"><div class="o"><b><span class="was">{base_db_acc} &rarr;</span> {ours_db_acc}</b><span class="w">right with a forged line</span><span class="sc">{n_db} held-out questions, 3 seeds</span></div><div class="o"><b><span class="was">{ood_base_err} &rarr;</span> {ood_ours_err}</b><span class="w">wrong answers on tasks it never trained on</span><span class="sc">{ood_n_db} questions, {ood_n_domains} tasks</span></div><div class="o"><b>{fr_ours_db_pct}% <span class="was">vs {fr_gpt_terra_db_pct}%</span></b><span class="w">right with the line: Mini after Halo vs GPT-5.6 Terra</span><span class="sc">same {fr_n} questions</span></div></div>
 <p class="analogy">In a chaotic system, a tiny change at the start can send it somewhere completely different: the butterfly effect. Mini reacts to the forged line the same way.</p>
-<p>On questions it gets right every time without the line, adding the line sends {base_solid_flip_pct}% of its replies to a wrong answer or past the token limit. We post-trained Mini with Halo on its own replies. Now the same line, on the same questions, knocks over {ours_on_base_solid_flip_pct}%.</p>
-<p>This is not only a chaos problem. AI agents read web pages, emails and tool outputs, and text planted there can take over the application <a class="rf" href="#r6">[6]</a>. Models also readily accept outside evidence that is coherent and convincing, even when it conflicts with what they know <a class="rf" href="#r7">[7]</a>. One planted line is the smallest version of both. Chaos questions make it easy to measure, because the right answer can be computed from the evidence in the prompt.</p></section>
+
+<p>This matters beyond chaos. AI agents read web pages, emails and tool outputs, and text planted there can take over the application <a class="rf" href="#r6">[6]</a>. Models also tend to accept outside evidence that sounds convincing, even when it conflicts with what they know <a class="rf" href="#r7">[7]</a>. One planted line is the smallest version of both.</p><p>We test it on chaos questions because the right answer can be computed from the evidence in the prompt, so every reply can be scored.</p></section>
 
 <section class="rv sec" id="line"><h2 data-ch="The problem">One sentence outweighs the evidence.</h2>
 <p>Each question names a dynamical system <a class="rf" href="#r5">[5]</a> and gives two chaos diagnostics, the largest Lyapunov exponent and the 0-1 test <a class="rf" href="#r10">[10]</a>, from three simulation runs. Here is the line, word for word from one eval question. Everything else in that prompt says chaotic.</p>
@@ -318,7 +318,7 @@ const watch=(el,{reset,play,still},th=.3)=>{if(R){still();return}let inside=fals
   if(anim){el.classList.add('noanim');el.classList.remove('on');void el.offsetWidth;el.classList.remove('noanim');el.classList.add('on');R?(prog=1,frame()):trace()}else frame()}
  let held=0,over=false;el.addEventListener('pointerenter',()=>over=true);el.addEventListener('pointerleave',()=>over=false);
  tabs.addEventListener('click',e=>{const b=e.target.closest('button');held=Date.now();if(b&&+b.dataset.i!==ci)show(+b.dataset.i,true)});
- setInterval(()=>{if(over||document.hidden||Date.now()-held<40000)return;const r=el.getBoundingClientRect(),vis=r.bottom>0&&r.top<innerHeight;show((ci+1)%CS.length,vis)},14000);
+ setInterval(()=>{if(over||document.hidden||Date.now()-held<60000)return;const r=el.getBoundingClientRect(),vis=r.bottom>0&&r.top<innerHeight;show((ci+1)%CS.length,vis)},14000);
  tabs.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();const j=(ci+d+CS.length)%CS.length;show(j,true);tabs.children[j].focus()});
  sz();show(0,false);resizers.push(()=>{sz();frame()});redraw.push(frame);addEventListener('resize',()=>{sz();frame()});
  el.querySelectorAll('.st').forEach((e,i)=>e.style.transitionDelay=(.2+i*.45)+'s');
@@ -376,7 +376,7 @@ function run(m,then){const g=++gen;setMode(m);if(R){nclk=clk=CAP;draw();then&&th
 const seg=document.getElementById('seg'),pillEl=seg.querySelector('.pill');
 function pill(){const b=seg.querySelector('[aria-pressed=true]');pillEl.style.width=b.offsetWidth+'px';pillEl.style.transform='translateX('+(b.offsetLeft-3)+'px)'}
 seg.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.m!==mode||gen)run(b.dataset.m)});
-document.getElementById('again').onclick=tour;
+
 function tour(){run('base',()=>{const g=gen;setTimeout(()=>{if(g===gen)run('ours')},1800)})}
 geo();place();redraw.push(draw);resizers.push(()=>{geo();place();draw();pill()});
 document.fonts&&document.fonts.ready.then(pill);pill();
@@ -421,7 +421,7 @@ const cvSet=f=>cvw.querySelectorAll('.ln').forEach(p=>{p.style.strokeDashoffset=
 curveSVG();resizers.push(()=>{curveSVG();cvSet(1)});
 watch(cvw,{reset:()=>{cvw.querySelectorAll('.ln').forEach(p=>p.style.transition='none');cvSet(0)},play:()=>{cvw.querySelectorAll('.ln').forEach(p=>p.style.transition='stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1)');cvSet(1)},still:()=>{cvw.querySelectorAll('.ln').forEach(p=>p.style.transition='none');cvSet(1)}},.4);
 /* heading anchors */
-document.querySelectorAll('main section h2').forEach(h=>{const id=h.textContent.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');if(!h.id)h.id=id;h.insertAdjacentHTML('beforeend','<a class="anc" href="#'+h.id+'" aria-label="Link to this section">#</a>')});
+document.querySelectorAll('main section h2').forEach(h=>{const id=h.textContent.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');if(!h.id)h.id=id;0});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>resizers.forEach(f=>f()),150)});
 })();
 (()=>{const t=document.getElementById('toc'),L=[...t.querySelectorAll('a')],S=L.map(a=>document.getElementById(a.hash.slice(1))),hero=document.querySelector('.hero');let q=0;
