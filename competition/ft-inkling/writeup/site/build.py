@@ -149,6 +149,8 @@ data["group"] = {"note": re.search(r"^Certified classification[^\n]*", _txt, re.
                  "replies": [[int(((c[-1].get("reasoning_content") or "") + "|" + (c[-1].get("content") or "")) not in _gpt), c[-1]["content"].strip(),
                               len((c[-1].get("reasoning_content") or "").split()), int(r == 1.0)] for c, r in zip(_g["completions"], _g["rewards"])]}
 assert [x[0] for x in data["group"]["replies"]] == [0, 0, 0, 0, 1, 1, 1, 1]
+# Figure 7 caption says "3 times in 4" coached and "once" plain
+assert [sum(x[3] for x in data["group"]["replies"] if x[0] == k) for k in (1, 0)] == [3, 1]
 assert all((x[1] == data["group"]["answer"]) == bool(x[3]) for x in data["group"]["replies"])
 open(os.path.join(S, "data.js"), "w").write("const DATA=" + json.dumps(data, separators=(",", ":")) + ";\n")
 
