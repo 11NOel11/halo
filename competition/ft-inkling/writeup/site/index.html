@@ -399,10 +399,10 @@ document.getElementById('gnote').textContent=G.note;document.getElementById('gan
 const cv=document.getElementById('gorb'),cx=cv.getContext('2d'),dt=.005;
 const step=p=>{const[x,y,z]=p;return[x+10*(y-x)*dt,y+(x*(28-z)-y)*dt,z+(x*y-8/3*z)*dt]};
 const run=(p,n)=>{const o=[p];for(let k=0;k<n;k++){p=step(p);o.push(p)}return o};
-const side=o=>{let a=0;for(let k=o.length-150;k<o.length;k++)a+=o[k][0];return a>0};
-const bg=run([1,1,20],24000).slice(800);
-const paths=R.map((x,r)=>{const n=Math.round(x[2]*.2),want=x[3]===1;for(let t=1;t<400;t++){const e=(t*0.61803+r*0.137)%1*1e-3;const o=run([1+e,1,20],n);if(side(o)===want)return{o,x}}return{o:run([1,1,20],n),x}});
-const pull=paths.map(({o,x},r)=>{if(x[0]||x[3])return null;const a=o[o.length-1],F=[8.49,8.49,27],c=[];for(let k=0;k<=120;k++){const u=k/120,m=[(a[0]+F[0])/2,0,Math.max(a[2],F[2])+12+r*3];c.push([(1-u)*(1-u)*a[0]+2*u*(1-u)*m[0]+u*u*F[0],0,(1-u)*(1-u)*a[2]+2*u*(1-u)*m[2]+u*u*F[2]])}for(let k=1;k<=58;k++){const th=k/9,rad=2.2;c.push([F[0]+rad*Math.cos(th+r),0,F[2]+rad*1.3*Math.sin(th+r)])}return c});
+const side=o=>{const x=o[o.length-1][0];return x>5?true:x<-5?false:null};
+const bg=run([1,1,20],3400).slice(800);
+const paths=R.map((x,r)=>{const n=Math.round(260+x[2]*.07),want=x[3]===1;for(let t=1;t<3000;t++){const e=(((t*0.61803+r*0.137)%1)-.5)*2;let o=run([1+e,1-e*.5,20],n);const sd=side(o);if(sd===null)continue;if(sd!==want)o=o.map(q=>[-q[0],-q[1],q[2]]);return{o,x}}return{o:run([1,1,20],n),x}});
+const pull=paths.map(({o,x},r)=>{if(x[0]||x[3])return null;const a=o[o.length-1],F0=[8.49,8.49,27],th0=r*1.3,F=[F0[0]+2.2*Math.cos(th0),0,F0[2]+2.9*Math.sin(th0)],c=[];for(let k=0;k<=120;k++){const u=k/120,m=[(a[0]+F[0])/2,0,Math.min(44,Math.max(a[2],F[2])+5+r*2)];c.push([(1-u)*(1-u)*a[0]+2*u*(1-u)*m[0]+u*u*F[0],0,(1-u)*(1-u)*a[2]+2*u*(1-u)*m[2]+u*u*F[2]])}for(let k=1;k<=58;k++){const th=th0+k/9;c.push([F0[0]+2.2*Math.cos(th),0,F0[2]+2.9*Math.sin(th)])}return c});
 const right=R.filter(x=>!x[0]&&!x[3]).length;
 void `Asked plainly, ${R.filter(x=>!x[0]&&x[3]).length} of 4 land in the right wing; with the instruction, ${R.filter(x=>x[0]&&x[3]).length} of 4. Training rewards the right ones, so the plain prompt is pulled across.`;
 let W=0,H=0;const fit=()=>{const d=devicePixelRatio||1,w=cv.clientWidth;W=w;H=Math.round(Math.min(500,Math.max(330,w*.66)));cv.width=w*d;cv.height=H*d;cv.style.height=H+'px';cx.setTransform(d,0,0,d,0,0)};
@@ -414,9 +414,9 @@ let t0=0,mode=0,raf=0;
 const draw=f=>{if(!W)fit();cx.clearRect(0,0,W,H);const ink=col('--ink'),mu=col('--mute'),ok=col('--ok'),ln=col('--line');
 
 cx.textAlign='center';cx.font='650 15px '+col('--font');cx.fillStyle=mu;cx.fillText('TRUE',W/2-8.5*W/46,24);cx.fillStyle=ink;cx.fillText('FALSE',W/2+8.5*W/46,24);cx.font='500 12px '+col('--font');cx.fillStyle=mu;cx.fillText('wrong',W/2-8.5*W/46,40);cx.fillText('right',W/2+8.5*W/46,40);const tal=(cx0,want)=>{const pl=R.filter(x=>!x[0]&&x[3]===want).length,co=R.filter(x=>x[0]&&x[3]===want).length;let y=H-34;cx.font='500 12.5px '+col('--font');cx.textAlign='right';cx.fillStyle=ink;cx.fillText('plain',cx0-14,y+4);cx.fillStyle=mu;cx.fillText('coached',cx0-14,y+24);for(let k=0;k<4;k++){cx.globalAlpha=k<pl?1:.18;cx.fillStyle=ink;cx.beginPath();cx.arc(cx0+k*16,y,4.5,0,7);cx.fill();cx.globalAlpha=k<co?.7:.15;cx.fillStyle=mu;cx.beginPath();cx.arc(cx0+k*16,y+20,4.5,0,7);cx.fill()}cx.globalAlpha=1};
-const a=Math.min(1,f[0]),b=Math.min(1,f[1]),c=Math.min(1,f[2]);if(b>=1)tal(W/2-8.5*W/46-10,0),tal(W/2+8.5*W/46-10,1);
+line(bg,0,2600,mu,.8,.12);const a=Math.min(1,f[0]),b=Math.min(1,f[1]),c=Math.min(1,f[2]);if(b>=1)tal(W/2-8.5*W/46-10,0),tal(W/2+8.5*W/46-10,1);
 paths.forEach(({o,x})=>{if(!x[0])return;const n=Math.floor(o.length*a);line(o,0,n,mu,1,.35);if(n>1)head(o,n,mu,2.5)});
-paths.forEach(({o,x},r)=>{if(x[0])return;const n=Math.floor(o.length*b);line(o,0,n,ink,1.1,.7);if(n>1&&!(c>0&&pull[r]))head(o,n,ink,3.5)});
+paths.forEach(({o,x},r)=>{if(x[0])return;const n=Math.floor(o.length*b);line(o,0,n,ink,1.1,.7);if(n>1&&!(c>0&&pull[r])){cx.save();cx.shadowColor=ink;cx.shadowBlur=6;head(o,n,ink,3.5);cx.restore()}});
 pull.forEach((pc,r)=>{if(!pc||c<=0)return;const n=Math.floor(pc.length*c);cx.save();cx.shadowColor=ok;cx.shadowBlur=6;line(pc,0,n,ok,1.4,.9);cx.restore();head(pc.length?pc:[paths[r].o.at(-1)],Math.max(1,n),ok,4)});
 if(c>=.6){const F=P([8.49,8.49,27]);cx.globalAlpha=Math.min(1,(c-.6)*3);cx.fillStyle=ok;cx.font='600 13px '+col('--font');const t='pulled to the right answer',tw=cx.measureText(t).width,tx=Math.min(W-tw/2-2,W<560?F[0]:F[0]+W*.09+tw/2),ty=W<560?F[1]-26:F[1]+4;cx.textAlign='center';cx.lineWidth=5;cx.strokeStyle=col('--bg');cx.strokeText(t,tx,ty);cx.fillText(t,tx,ty);cx.globalAlpha=1}const q=P([1,1,20]);cx.fillStyle=ink;cx.beginPath();cx.arc(q[0],q[1],4,0,7);cx.fill();cx.fillStyle=ink;cx.textAlign='center';cx.font='600 12.5px '+col('--font');cx.lineWidth=5;cx.strokeStyle=col('--bg');cx.strokeText('same question',q[0],q[1]+22);cx.fillText('same question',q[0],q[1]+22)};
 const anim=ts=>{if(!t0)t0=ts;const s=(ts-t0)/1000;draw([s/2.2,(s-1.6)/2.2,(s-4.2)/2.4]);if(s<7)raf=requestAnimationFrame(anim)};
